@@ -241,9 +241,10 @@ export function HomeCatalog({ tools }: { tools: ToolMeta[] }) {
         </section>
       )}
 
-      {/* Category Filter */}
-      <section className="mb-6">
-        <div className="flex flex-wrap gap-2">
+      {/* Category Filter + Hub Links */}
+      <section className="mb-6 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={() => setSelectedCategory("all")}
@@ -291,7 +292,19 @@ export function HomeCatalog({ tools }: { tools: ToolMeta[] }) {
               </button>
             );
           })}
+          </div>
         </div>
+        {selectedCategory !== "all" && (
+          <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-600">
+            <span>{CATEGORY_MAP[selectedCategory]?.description}</span>
+            <Link
+              href={`/nhom/${selectedCategory}`}
+              className="ml-3 shrink-0 font-semibold text-blue-600 hover:underline"
+            >
+              Mở trang nhóm {CATEGORY_MAP[selectedCategory]?.shortName} →
+            </Link>
+          </div>
+        )}
       </section>
 
       {/* Sort bar */}

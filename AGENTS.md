@@ -6,15 +6,15 @@ Dự án này được thiết kế theo kiến trúc **mỗi công cụ là 1 t
 
 1. **Chỉ tạo/sửa file trong thư mục công cụ được giao**:
    `src/tools/<category>/<slug>/`
-   (với `<category>` thuộc: `finance | calendar | image | pdf | text-data | seller | dev | life`).
+   (với `<category>` thuộc: `office | finance | seller | image | pdf | text-data | dev | calendar | life`).
 2. **Không sửa các file dùng chung** khi chạy song song trên worktree:
    - Không sửa `src/app/**`, `src/components/**`, `src/lib/tool-types.ts`.
    - Không sửa tay `src/lib/registry.generated.ts` (file này tự sinh bởi script).
-   - Các thư viện đã được cài sẵn dùng chung (không cần cài lại): `lucide-react`, `pdf-lib`, `jszip`, `qrcode`. Ưu tiên Web API hoặc các thư viện sẵn có này để chạy 100% client-side.
+   - Các thư viện đã được cài sẵn dùng chung (không cần cài lại): `lucide-react`, `pdf-lib`, `jszip`, `qrcode`, `xlsx` (SheetJS). Ưu tiên Web API hoặc các thư viện sẵn có này để chạy 100% client-side.
 3. **Cấu trúc bắt buộc của mỗi công cụ**:
    - `meta.ts`: Export `meta: ToolMeta` (xem mẫu ở `src/tools/finance/currency-converter/meta.ts`).
      - `slug` phải trùng tên thư mục `<slug>` và là duy nhất toàn repo.
-     - Có `howTo` (3 bước ngắn tiếng Việt dễ hiểu).
+     - Có `howTo` (3 bước ngắn tiếng Việt dễ hiểu), khuyến khích bổ sung `formulaNote`, `seoSections` (2–3 đoạn giải thích chi tiết chuẩn SEO ~300–500 chữ) và `faq` (2–3 câu hỏi thường gặp).
    - `Tool.tsx`: Export `default function ...({ onStart, onComplete }: ToolProps)`.
      - Đánh dấu `"use client";` ở dòng đầu tiên.
      - Gọi `onStart()` khi người dùng bắt đầu tương tác/nhập dữ liệu.

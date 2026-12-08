@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ChevronRight, HelpCircle, ShieldCheck } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  Calculator,
+  ChevronRight,
+  HelpCircle,
+  ShieldCheck,
+} from "lucide-react";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { ToolRunner } from "@/components/ToolRunner";
 import { TOOL_METAS, TOOL_META_BY_SLUG } from "@/lib/registry.generated";
@@ -58,9 +65,51 @@ export default async function ToolPage({
       ? related
       : TOOL_METAS.filter((item) => item.slug !== tool.slug).slice(0, 3);
 
+  const webAppJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: tool.name,
+    description: tool.shortDesc,
+    url: `${SITE_CONFIG.url}/tools/${tool.slug}`,
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "All",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "VND",
+    },
+  };
+
+  const faqJsonLd =
+    tool.faq && tool.faq.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: tool.faq.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: item.a,
+            },
+          })),
+        }
+      : null;
+
   return (
     <div className="mx-auto w-full max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
-      {/* Breadcrumb */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppJsonLd) }}
+      />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
+
+      {/* Breadcrumb Hub & Spoke */}
       <nav
         aria-label="Breadcrumb"
         className="mb-4 flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-500"
@@ -69,10 +118,13 @@ export default async function ToolPage({
           Trang chủ
         </Link>
         <ChevronRight className="h-3.5 w-3.5" />
-        <span className="inline-flex items-center gap-1 text-slate-700">
+        <Link
+          href={`/nhom/${tool.category}`}
+          className="inline-flex items-center gap-1 text-slate-700 hover:text-blue-700"
+        >
           <CategoryIcon category={tool.category} className="h-3.5 w-3.5" />
           {category?.name ?? tool.category}
-        </span>
+        </Link>
         <ChevronRight className="h-3.5 w-3.5" />
         <span className="text-slate-900">{tool.name}</span>
       </nav>
@@ -80,14 +132,15 @@ export default async function ToolPage({
       {/* Title & Trust Pill */}
       <header className="mb-6">
         <div className="flex flex-wrap items-center gap-2">
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold ${
+          <Link
+            href={`/nhom/${tool.category}`}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition hover:opacity-85 ${
               category?.accentClass ?? "border-slate-200 bg-slate-100 text-slate-700"
             }`}
           >
             <CategoryIcon category={tool.category} className="h-3.5 w-3.5" />
             {category?.shortName ?? tool.category}
-          </span>
+          </Link>
 
           {tool.clientOnly !== false && (
             <span className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800">
@@ -106,9 +159,20 @@ export default async function ToolPage({
       {/* Interactive Tool */}
       <ToolRunner slug={tool.slug} />
 
+      {/* Formula / Technical Note */}
+      {tool.formulaNote && (
+        <section className="mt-6 rounded-2xl border border-blue-200 bg-blue-50/50 p-5">
+          <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-blue-900">
+            <Calculator className="h-4 w-4 text-blue-700" />
+            Nguyên lý & Công thức áp dụng
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-700">{tool.formulaNote}</p>
+        </section>
+      )}
+
       {/* How-to & FAQ */}
       {(tool.howTo?.length || tool.faq?.length) && (
-        <div className="mt-8 grid gap-6 sm:grid-cols-2">
+        <div className="mt-6 grid gap-6 sm:grid-cols-2">
           {tool.howTo && tool.howTo.length > 0 && (
             <section className="rounded-2xl border border-slate-200 bg-white p-5">
               <h2 className="text-sm font-bold uppercase tracking-wide text-slate-700">
@@ -146,10 +210,34 @@ export default async function ToolPage({
         </div>
       )}
 
+      {/* Detailed SEO Article Sections */}
+      {tool.seoSections && tool.seoSections.length > 0 && (
+        <article className="mt-6 space-y-4 rounded-2xl border border-slate-200 bg-white p-6">
+          <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-slate-700">
+            <BookOpen className="h-4 w-4 text-blue-600" />
+            <span>Thông tin chi tiết & Lưu ý sử dụng</span>
+          </div>
+          {tool.seoSections.map((sec, idx) => (
+            <div key={idx} className="space-y-1.5">
+              <h2 className="text-base font-bold text-slate-900">{sec.heading}</h2>
+              <p className="text-sm leading-relaxed text-slate-600">{sec.content}</p>
+            </div>
+          ))}
+        </article>
+      )}
+
       {/* Related tools */}
       {otherTools.length > 0 && (
         <section className="mt-8">
-          <h2 className="mb-3 text-base font-bold text-slate-900">Công cụ khác bạn có thể cần</h2>
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="text-base font-bold text-slate-900">Công cụ khác bạn có thể cần</h2>
+            <Link
+              href={`/nhom/${tool.category}`}
+              className="text-xs font-semibold text-blue-600 hover:underline"
+            >
+              Xem tất cả nhóm {category?.shortName} →
+            </Link>
+          </div>
           <div className="grid gap-3 sm:grid-cols-3">
             {otherTools.map((item) => (
               <Link

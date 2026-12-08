@@ -10,7 +10,8 @@ import { TOOL_META_BY_SLUG } from "@/lib/registry.generated";
 const VALID_EVENTS = new Set<AnalyticsEventName>(["open", "start", "complete"]);
 
 export async function GET() {
-  return NextResponse.json(getAnalyticsSummary(), {
+  const summary = await getAnalyticsSummary();
+  return NextResponse.json(summary, {
     headers: { "Cache-Control": "no-store" },
   });
 }
@@ -29,7 +30,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Invalid event name" }, { status: 400 });
     }
 
-    recordAnalyticsEvent(body.slug, body.event);
+    await recordAnalyticsEvent(body.slug, body.event);
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ error: "Invalid JSON payload" }, { status: 400 });
@@ -37,6 +38,6 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE() {
-  resetAnalyticsData();
+  await resetAnalyticsData();
   return NextResponse.json({ ok: true });
 }

@@ -2,6 +2,7 @@ import {
   BadgeDollarSign,
   CalendarDays,
   Code2,
+  FileSpreadsheet,
   FileText,
   HeartPulse,
   Image as ImageIcon,
@@ -18,6 +19,8 @@ export function CategoryIcon({
   className?: string;
 }) {
   switch (category) {
+    case "office":
+      return <FileSpreadsheet className={className} />;
     case "finance":
       return <BadgeDollarSign className={className} />;
     case "calendar":
