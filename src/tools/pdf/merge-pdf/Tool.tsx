@@ -106,8 +106,8 @@ export default function MergePdfTool({ onStart, onComplete }: ToolProps) {
     onStart();
     setError("");
     const sample = await PDFDocument.create();
-    sample.addPage([595, 842]).drawText("Tài liệu mẫu thứ nhất", { x: 56, y: 780, size: 20 });
-    sample.addPage([595, 842]).drawText("Tài liệu mẫu thứ hai", { x: 56, y: 780, size: 20 });
+    sample.addPage([595, 842]).drawText("Sample PDF Page 1 - VietTools", { x: 56, y: 780, size: 20 });
+    sample.addPage([595, 842]).drawText("Sample PDF Page 2 - VietTools", { x: 56, y: 780, size: 20 });
     const bytes = await sample.save();
     const file = new File([new Uint8Array(bytes)], "tai-lieu-mau.pdf", { type: "application/pdf" });
     await addFiles([file]);
