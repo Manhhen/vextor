@@ -2,7 +2,17 @@
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { ArrowRight, Clock, Search, ShieldCheck, Sparkles, X } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpDown,
+  Clock,
+  Flame,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  X,
+} from "lucide-react";
+import type { AnalyticsSummary, ToolStats } from "@/lib/analytics-types";
 import {
   CATEGORY_MAP,
   TOOL_CATEGORIES,
@@ -55,9 +65,16 @@ function getServerRecentSnapshot(): string[] {
   return EMPTY_RECENT;
 }
 
+function getUsageScore(stat?: ToolStats): number {
+  if (!stat) return 0;
+  return stat.complete * 3 + stat.start * 2 + stat.open;
+}
+
 export function HomeCatalog({ tools }: { tools: ToolMeta[] }) {
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<ToolCategoryId | "all">("all");
+  const [sortMode, setSortMode] = useState<"popular" | "name">("popular");
+  const [statsBySlug, setStatsBySlug] = useState<Record<string, ToolStats>>({});
   const recentSlugs = useSyncExternalStore(
     subscribeStorage,
     getRecentSnapshot,
@@ -66,6 +83,18 @@ export function HomeCatalog({ tools }: { tools: ToolMeta[] }) {
   const searchRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
+    let cancelled = false;
+    fetch("/api/analytics", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: AnalyticsSummary | null) => {
+        if (!cancelled && data && Array.isArray(data.tools)) {
+          setStatsBySlug(Object.fromEntries(data.tools.map((item) => [item.slug, item])));
+        }
+      })
+      .catch(() => {
+        // Ignore non-critical popularity fetch failures
+      });
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (
         e.key === "/" &&
@@ -77,7 +106,10 @@ export function HomeCatalog({ tools }: { tools: ToolMeta[] }) {
       }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, []);
 
   const countsByCategory = useMemo(() => {
@@ -91,9 +123,21 @@ export function HomeCatalog({ tools }: { tools: ToolMeta[] }) {
     return counts;
   }, [tools]);
 
+  const topPopularRank = useMemo(() => {
+    const ranked = tools
+      .map((tool) => ({ slug: tool.slug, score: getUsageScore(statsBySlug[tool.slug]) }))
+      .filter((item) => item.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3);
+    return Object.fromEntries(ranked.map((item, idx) => [item.slug, idx + 1])) as Record<
+      string,
+      number
+    >;
+  }, [tools, statsBySlug]);
+
   const filteredTools = useMemo(() => {
     const q = normalizeVietnamese(query);
-    return tools.filter((tool) => {
+    const matching = tools.filter((tool) => {
       if (selectedCategory !== "all" && tool.category !== selectedCategory) {
         return false;
       }
@@ -105,7 +149,22 @@ export function HomeCatalog({ tools }: { tools: ToolMeta[] }) {
       );
       return haystack.includes(q);
     });
-  }, [tools, query, selectedCategory]);
+
+    if (sortMode === "name") {
+      return [...matching].sort((a, b) => a.name.localeCompare(b.name, "vi"));
+    }
+
+    const badgeWeight = (badge?: ToolMeta["badge"]) =>
+      badge === "Phổ biến" ? 2 : badge === "Nổi bật" ? 1 : 0;
+
+    return [...matching].sort((a, b) => {
+      const scoreDiff = getUsageScore(statsBySlug[b.slug]) - getUsageScore(statsBySlug[a.slug]);
+      if (scoreDiff !== 0) return scoreDiff;
+      const openDiff = (statsBySlug[b.slug]?.open ?? 0) - (statsBySlug[a.slug]?.open ?? 0);
+      if (openDiff !== 0) return openDiff;
+      return badgeWeight(b.badge) - badgeWeight(a.badge);
+    });
+  }, [tools, query, selectedCategory, sortMode, statsBySlug]);
 
   const recentTools = useMemo(() => {
     const map = new Map(tools.map((t) => [t.slug, t]));
@@ -235,6 +294,44 @@ export function HomeCatalog({ tools }: { tools: ToolMeta[] }) {
         </div>
       </section>
 
+      {/* Sort bar */}
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <div className="flex items-center gap-1.5">
+          <Flame className="h-3.5 w-3.5 text-orange-500" />
+          <span>
+            {sortMode === "popular"
+              ? "Đang tự động đưa công cụ được dùng nhiều lên đầu"
+              : "Đang sắp xếp theo bảng chữ cái"}
+          </span>
+        </div>
+        <div className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white p-0.5">
+          <button
+            type="button"
+            onClick={() => setSortMode("popular")}
+            className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-semibold transition ${
+              sortMode === "popular"
+                ? "bg-slate-900 text-white"
+                : "text-slate-600 hover:text-slate-900"
+            }`}
+          >
+            <Flame className="h-3 w-3" />
+            <span>Dùng nhiều nhất</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setSortMode("name")}
+            className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-semibold transition ${
+              sortMode === "name"
+                ? "bg-slate-900 text-white"
+                : "text-slate-600 hover:text-slate-900"
+            }`}
+          >
+            <ArrowUpDown className="h-3 w-3" />
+            <span>A–Z</span>
+          </button>
+        </div>
+      </div>
+
       {/* Tool Grid */}
       {filteredTools.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
@@ -261,6 +358,8 @@ export function HomeCatalog({ tools }: { tools: ToolMeta[] }) {
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filteredTools.map((tool) => {
             const cat = CATEGORY_MAP[tool.category];
+            const stat = statsBySlug[tool.slug];
+            const rank = topPopularRank[tool.slug];
             return (
               <Link
                 key={tool.slug}
@@ -278,10 +377,21 @@ export function HomeCatalog({ tools }: { tools: ToolMeta[] }) {
                       <span>{cat?.shortName ?? tool.category}</span>
                     </span>
 
-                    {tool.badge && (
-                      <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700">
-                        {tool.badge}
+                    {rank ? (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2.5 py-0.5 text-xs font-semibold text-orange-700">
+                        <Flame className="h-3 w-3" />
+                        <span>Top {rank} · {stat?.open ?? 0} lượt</span>
                       </span>
+                    ) : stat && stat.open > 0 ? (
+                      <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
+                        {stat.open} lượt dùng
+                      </span>
+                    ) : (
+                      tool.badge && (
+                        <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700">
+                          {tool.badge}
+                        </span>
+                      )
                     )}
                   </div>
 
