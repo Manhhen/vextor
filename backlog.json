@@ -3,7 +3,7 @@
     "category": "finance",
     "slug": "loan-emi-calculator",
     "name": "Tính trả góp & lịch trả nợ vay",
-    "prompt": "Tạo công cụ tính khoản trả góp hàng tháng (theo cả dư nợ giảm dần và trả đều) kèm bảng lịch trả nợ từng tháng và biểu đồ tổng gốc/lãi."
+    "prompt": "Tạo công cụ tính khoản trả góp hàng tháng (theo cả dư nợ giảm dần và trả đều) kèm bảng lịch trả nợ từng tháng và tổng gốc/lãi."
   },
   {
     "category": "finance",
@@ -24,6 +24,12 @@
     "prompt": "Tạo công cụ tính nhanh giá sau khuyến mãi (%) và tách hoặc cộng thuế VAT 8% / 10%."
   },
   {
+    "category": "finance",
+    "slug": "saving-goal-calc",
+    "name": "Tính kế hoạch tiết kiệm mục tiêu",
+    "prompt": "Tạo công cụ nhập số tiền mục tiêu, số vốn hiện có, lãi suất kỳ vọng và thời gian để tính số tiền cần để dành mỗi tháng."
+  },
+  {
     "category": "calendar",
     "slug": "days-between-dates",
     "name": "Đếm số ngày & Cộng trừ ngày",
@@ -34,6 +40,12 @@
     "slug": "age-zodiac-calc",
     "name": "Tính tuổi, Cung hoàng đạo & Con giáp",
     "prompt": "Tạo công cụ tính tuổi chính xác theo năm/tháng/ngày, ngày sinh nhật tiếp theo, cung hoàng đạo và con giáp."
+  },
+  {
+    "category": "calendar",
+    "slug": "countdown-timer",
+    "name": "Đồng hồ đếm ngược & Hẹn giờ",
+    "prompt": "Tạo công cụ đếm ngược giờ/phút/giây hoặc đến một ngày sự kiện cụ thể, hỗ trợ chế độ phóng to dễ nhìn và chuông báo Web Audio khi hết giờ."
   },
   {
     "category": "calendar",
@@ -51,13 +63,13 @@
     "category": "image",
     "slug": "batch-image-compress",
     "name": "Nén & Resize ảnh hàng loạt",
-    "prompt": "Tạo công cụ nén và đổi kích thước nhiều ảnh cùng lúc bằng HTML5 Canvas ngay trên trình duyệt, hiển thị % dung lượng giảm được và tải từng ảnh hoặc đóng gói ZIP (nếu chưa có jszip thì tải từng file hoặc dùng JS ZIP không dependency)."
+    "prompt": "Tạo công cụ nén và đổi kích thước nhiều ảnh cùng lúc bằng HTML5 Canvas, hiển thị % dung lượng giảm được và tải từng ảnh hoặc đóng gói ZIP bằng thư viện jszip đã cài sẵn."
   },
   {
     "category": "image",
     "slug": "image-to-webp",
     "name": "Chuyển ảnh sang WebP hàng loạt",
-    "prompt": "Tạo công cụ chuyển đổi ảnh JPG/PNG sang định dạng WebP bằng Canvas API, cho phép chỉnh chất lượng 10-100% và xem trước dung lượng trước/sau."
+    "prompt": "Tạo công cụ chuyển đổi ảnh JPG/PNG sang định dạng WebP bằng Canvas API, cho phép chỉnh chất lượng 10-100%, xem trước dung lượng trước/sau và tải ZIP bằng jszip."
   },
   {
     "category": "image",
@@ -67,15 +79,75 @@
   },
   {
     "category": "image",
+    "slug": "signature-pad-generator",
+    "name": "Tạo chữ ký điện tử online (PNG trong suốt)",
+    "prompt": "Tạo công cụ cho phép vẽ chữ ký bằng chuột/cảm ứng hoặc nhập tên chọn font chữ viết tay nghệ thuật, chỉnh màu mực/độ dày nét và tải ảnh PNG nền trong suốt."
+  },
+  {
+    "category": "image",
+    "slug": "batch-image-watermark",
+    "name": "Đóng dấu bản quyền ảnh hàng loạt",
+    "prompt": "Tạo công cụ chèn chữ watermark (tùy chỉnh nội dung, màu, độ mờ, góc xoay, vị trí) lên nhiều ảnh sản phẩm cùng lúc và tải về dạng ZIP bằng jszip."
+  },
+  {
+    "category": "image",
     "slug": "color-picker-palette",
     "name": "Lấy mã màu từ ảnh & Tạo bảng màu",
-    "prompt": "Tạo công cụ tải ảnh lên để chấm/trích xuất bảng màu chủ đạo (HEX, RGB, HSL) và sao chép 1 click."
+    "prompt": "Tạo công cụ tải ảnh lên để chấm màu trực tiếp trên ảnh hoặc trích xuất bảng màu chủ đạo (HEX, RGB, HSL) và sao chép 1 click."
+  },
+  {
+    "category": "image",
+    "slug": "svg-png-base64",
+    "name": "Chuyển SVG sang PNG & Ảnh sang Base64",
+    "prompt": "Tạo công cụ dán mã SVG hoặc tải file SVG để xuất sang PNG theo kích thước tùy chọn, đồng thời hỗ trợ chuyển ảnh sang chuỗi Data URL Base64."
+  },
+  {
+    "category": "image",
+    "slug": "code-snippet-image",
+    "name": "Tạo ảnh code đẹp (Code to Image)",
+    "prompt": "Tạo công cụ dán đoạn code, chọn nền gradient, bo góc, padding và xuất ra file PNG sắc nét để chia sẻ lên mạng xã hội."
+  },
+  {
+    "category": "pdf",
+    "slug": "merge-pdf",
+    "name": "Ghép nhiều file PDF",
+    "prompt": "Tạo công cụ chọn nhiều file PDF, sắp xếp lại thứ tự lên/xuống và ghép thành 1 file PDF duy nhất bằng thư viện pdf-lib đã cài sẵn."
+  },
+  {
+    "category": "pdf",
+    "slug": "split-pdf",
+    "name": "Tách & Trích xuất trang PDF",
+    "prompt": "Tạo công cụ tải 1 file PDF, hiển thị tổng số trang, cho phép nhập khoảng trang (vd: 1-3, 5) để tách ra file PDF mới bằng pdf-lib."
+  },
+  {
+    "category": "pdf",
+    "slug": "rotate-delete-pdf",
+    "name": "Xoay & Xóa trang PDF",
+    "prompt": "Tạo công cụ liệt kê các trang PDF, cho phép xoay từng trang 90/180/270 độ hoặc đánh dấu xóa trang thừa rồi xuất file PDF mới bằng pdf-lib."
+  },
+  {
+    "category": "pdf",
+    "slug": "images-to-pdf",
+    "name": "Gộp ảnh JPG/PNG thành file PDF",
+    "prompt": "Tạo công cụ chọn nhiều ảnh JPG/PNG, sắp xếp thứ tự, chọn khổ A4 hoặc khớp kích thước ảnh rồi gộp thành 1 file PDF bằng pdf-lib."
+  },
+  {
+    "category": "pdf",
+    "slug": "pdf-metadata-cleaner",
+    "name": "Xem & Xóa Metadata PDF",
+    "prompt": "Tạo công cụ đọc thông tin ẩn (Title, Author, Creator, Producer, ngày tạo) trong file PDF và cho phép xóa sạch metadata rồi tải bản sạch bằng pdf-lib."
+  },
+  {
+    "category": "text-data",
+    "slug": "number-to-words-vn",
+    "name": "Đọc số tiền thành chữ (Việt & Anh)",
+    "prompt": "Tạo công cụ chuyển dãy số hoặc số tiền bất kỳ thành chữ tiếng Việt chuẩn (có tùy chọn đồng/VNĐ, nghìn/ngàn, lẻ/linh) và tiếng Anh để chép vào hóa đơn/hợp đồng."
   },
   {
     "category": "text-data",
     "slug": "qr-code-generator",
     "name": "Tạo mã QR & VietQR chuyển khoản",
-    "prompt": "Tạo công cụ tạo mã QR cho link/văn bản/Wi-Fi (dùng thư viện hoặc SVG/Canvas chuẩn) kèm tạo link/QR VietQR nhanh theo ngân hàng và số tài khoản."
+    "prompt": "Tạo công cụ tạo mã QR cho link/văn bản/Wi-Fi bằng thư viện qrcode đã cài sẵn (tải PNG/SVG), kèm tab tạo QR VietQR chuyển khoản ngân hàng nhanh."
   },
   {
     "category": "text-data",
@@ -94,6 +166,12 @@
     "slug": "diff-text-checker",
     "name": "So sánh khác biệt 2 văn bản",
     "prompt": "Tạo công cụ so sánh 2 đoạn văn bản theo từng dòng, tô màu xanh các dòng thêm mới và màu đỏ các dòng bị xóa."
+  },
+  {
+    "category": "text-data",
+    "slug": "html-markdown-converter",
+    "name": "Chuyển đổi Markdown ↔ HTML",
+    "prompt": "Tạo công cụ soạn thảo và chuyển đổi qua lại giữa Markdown và HTML sạch sẽ kèm khung xem trước trực tiếp."
   },
   {
     "category": "text-data",
@@ -120,6 +198,12 @@
     "prompt": "Tạo công cụ nhập ngân sách, lượt hiển thị, lượt click, số đơn để tính tức thì CPM, CPC, CTR, tỷ lệ chuyển đổi và CPA."
   },
   {
+    "category": "seller",
+    "slug": "seo-og-preview",
+    "name": "Xem trước thẻ SEO Google & Facebook",
+    "prompt": "Tạo công cụ nhập Tiêu đề, Mô tả, URL và Ảnh đại diện để xem trước bài viết sẽ hiển thị ra sao trên Google Search và Facebook/Zalo, kèm bộ đếm ký tự chuẩn SEO."
+  },
+  {
     "category": "dev",
     "slug": "json-formatter",
     "name": "Định dạng & Kiểm tra lỗi JSON",
@@ -144,10 +228,46 @@
     "prompt": "Tạo công cụ giải mã chuỗi JWT ngay trên trình duyệt để xem Header, Payload và thời gian hết hạn (exp) dễ đọc."
   },
   {
+    "category": "dev",
+    "slug": "regex-tester",
+    "name": "Kiểm tra biểu thức Regex",
+    "prompt": "Tạo công cụ nhập mẫu Regex (với cờ g, i, m) và chuỗi kiểm tra để tô màu các đoạn khớp theo thời gian thực kèm thư viện mẫu Regex phổ biến (email, SĐT Việt Nam, URL)."
+  },
+  {
+    "category": "dev",
+    "slug": "uuid-hash-generator",
+    "name": "Tạo UUID & Băm SHA-256",
+    "prompt": "Tạo công cụ sinh hàng loạt UUID v4 và băm văn bản sang SHA-1 / SHA-256 / SHA-512 bằng Web Crypto API."
+  },
+  {
+    "category": "dev",
+    "slug": "css-gradient-glass-generator",
+    "name": "Tạo CSS Gradient & Glassmorphism",
+    "prompt": "Tạo công cụ kéo chọn màu Gradient, độ mờ nền kính (backdrop-blur) và đổ bóng Box Shadow trực quan, xuất sẵn mã CSS / Tailwind để copy."
+  },
+  {
+    "category": "dev",
+    "slug": "color-contrast-checker",
+    "name": "Kiểm tra độ tương phản màu (WCAG)",
+    "prompt": "Tạo công cụ chọn màu chữ và màu nền để tính tỷ lệ tương phản và chấm đạt chuẩn WCAG AA / AAA cho thiết kế web."
+  },
+  {
     "category": "life",
     "slug": "bmi-tdee-calculator",
     "name": "Tính BMI, BMR & Calo TDEE",
     "prompt": "Tạo công cụ tính chỉ số BMI, BMR và lượng calo TDEE cần nạp mỗi ngày theo mức độ vận động và mục tiêu tăng/giảm cân."
+  },
+  {
+    "category": "life",
+    "slug": "gpa-grade-calc",
+    "name": "Tính điểm GPA học kỳ & Tích lũy",
+    "prompt": "Tạo công cụ cho sinh viên nhập các môn học (tín chỉ, điểm hệ 10 hoặc hệ 4 / điểm chữ A-F) để tính điểm GPA trung bình và tính điểm cần đạt cho mục tiêu tích lũy."
+  },
+  {
+    "category": "life",
+    "slug": "sleep-cycle-calc",
+    "name": "Tính giờ đi ngủ & Thức dậy tỉnh táo",
+    "prompt": "Tạo công cụ tính chu kỳ giấc ngủ 90 phút để gợi ý các khung giờ đi ngủ hoặc thức dậy tối ưu tránh mệt mỏi."
   },
   {
     "category": "life",
@@ -166,5 +286,11 @@
     "slug": "electricity-bill-calc",
     "name": "Ước tính tiền điện sinh hoạt",
     "prompt": "Tạo công cụ nhập số kWh tiêu thụ (hoặc chỉ số cũ - mới) để tính tiền điện theo 6 bậc thang sinh hoạt và VAT."
+  },
+  {
+    "category": "life",
+    "slug": "fuel-trip-cost",
+    "name": "Tính chi phí xăng xe chuyến đi",
+    "prompt": "Tạo công cụ nhập quãng đường (km), mức tiêu hao nhiên liệu (lít/100km) và giá xăng để tính tổng tiền xăng và chi phí mỗi người nếu đi chung."
   }
 ]

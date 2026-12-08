@@ -10,7 +10,7 @@ Dự án này được thiết kế theo kiến trúc **mỗi công cụ là 1 t
 2. **Không sửa các file dùng chung** khi chạy song song trên worktree:
    - Không sửa `src/app/**`, `src/components/**`, `src/lib/tool-types.ts`.
    - Không sửa tay `src/lib/registry.generated.ts` (file này tự sinh bởi script).
-   - Nếu công cụ cần thư viện npm mới (ví dụ `jszip`, `pdf-lib`, `qrcode`, `papaparse`), hãy ghi chú rõ hoặc chỉ cài nếu task cho phép. Ưu tiên Web API / thư viện nhẹ chạy 100% client-side.
+   - Các thư viện đã được cài sẵn dùng chung (không cần cài lại): `lucide-react`, `pdf-lib`, `jszip`, `qrcode`. Ưu tiên Web API hoặc các thư viện sẵn có này để chạy 100% client-side.
 3. **Cấu trúc bắt buộc của mỗi công cụ**:
    - `meta.ts`: Export `meta: ToolMeta` (xem mẫu ở `src/tools/finance/currency-converter/meta.ts`).
      - `slug` phải trùng tên thư mục `<slug>` và là duy nhất toàn repo.
@@ -25,3 +25,21 @@ Dự án này được thiết kế theo kiến trúc **mỗi công cụ là 1 t
    - Chạy `npm run gen:registry`
    - Chạy `npm run build`
    - Đảm bảo TypeScript & Next.js build thành công không lỗi.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
