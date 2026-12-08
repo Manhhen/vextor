@@ -109,7 +109,7 @@ export default function MergePdfTool({ onStart, onComplete }: ToolProps) {
     sample.addPage([595, 842]).drawText("Tài liệu mẫu thứ nhất", { x: 56, y: 780, size: 20 });
     sample.addPage([595, 842]).drawText("Tài liệu mẫu thứ hai", { x: 56, y: 780, size: 20 });
     const bytes = await sample.save();
-    const file = new File([bytes], "tai-lieu-mau.pdf", { type: "application/pdf" });
+    const file = new File([new Uint8Array(bytes)], "tai-lieu-mau.pdf", { type: "application/pdf" });
     await addFiles([file]);
   };
 
@@ -129,7 +129,7 @@ export default function MergePdfTool({ onStart, onComplete }: ToolProps) {
         pages.forEach((page) => merged.addPage(page));
       }
       const bytes = await merged.save();
-      const blob = new Blob([bytes], { type: "application/pdf" });
+      const blob = new Blob([new Uint8Array(bytes)], { type: "application/pdf" });
       const url = URL.createObjectURL(blob);
       setResult((previous) => {
         if (previous) URL.revokeObjectURL(previous.url);
