@@ -36,7 +36,7 @@ if ($selected.Count -eq 0) {
 Write-Host ("Chuan bi khoi tao {0} worktree voi agent '{1}':" -f $selected.Count, $Agent)
 foreach ($item in $selected) {
   $worktreeName = "tool-" + $item.slug
-  $prompt = "Doc file AGENTS.md va tool mau trong src/tools/finance/currency-converter/. Tao cong cu '$($item.name)' tai src/tools/$($item.category)/$($item.slug)/ (meta.ts va Tool.tsx). Yeu cau: $($item.prompt) Chi sua file trong thu muc tool moi nay. Chay 'npm run gen:registry' va 'npm run build' de dam bao pass."
+  $prompt = "Doc file AGENTS.md va tool mau trong src/tools/finance/currency-converter/. Neu worktree chua co node_modules thi chay 'cmd /c mklink /J node_modules C:\Users\Admin\viettools-hub\node_modules'. Tao cong cu '$($item.name)' tai src/tools/$($item.category)/$($item.slug)/ (meta.ts va Tool.tsx). Yeu cau: $($item.prompt) Chi sua file trong thu muc tool moi nay. Chay 'npm run gen:registry', 'npm run lint' va 'npm run build:worktree'. Sau do chay 'git checkout -- src/lib/registry.generated.ts' va commit thu muc tool moi."
 
   if ($Execute) {
     Write-Host "-> Dang tao worktree $worktreeName ..."

@@ -21,10 +21,11 @@ Dự án này được thiết kế theo kiến trúc **mỗi công cụ là 1 t
      - Gọi `onComplete()` khi tạo ra kết quả hoặc bấm sao chép/tải xuống thành công.
      - Giao diện tiếng Việt tự nhiên, sạch sẽ, dễ sử dụng trên cả điện thoại và máy tính (Tailwind CSS giống các tool mẫu).
      - Luôn có nút **Dữ liệu mẫu** hoặc giá trị mặc định hợp lý để người dùng thử được ngay trong 1 giây.
-4. **Kiểm tra trước khi hoàn tất task**:
-   - Chạy `npm run gen:registry`
-   - Chạy `npm run build`
-   - Đảm bảo TypeScript & Next.js build thành công không lỗi.
+4. **Kiểm tra trước khi hoàn tất task (trong Orca worktree)**:
+   - Nếu worktree chưa có `node_modules`, tạo junction nhanh: `cmd /c mklink /J node_modules C:\Users\Admin\viettools-hub\node_modules`
+   - Chạy `npm run gen:registry` và `npm run lint`
+   - Chạy `npm run build:worktree` (dùng Webpack để không vướng giới hạn symlink của Turbopack trên worktree)
+   - Trước khi commit, chạy `git checkout -- src/lib/registry.generated.ts` để giữ nguyên file registry chung và tránh conflict khi merge về `main`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

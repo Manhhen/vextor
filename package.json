@@ -8,6 +8,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/gen-registry.mjs",
     "build": "next build",
+    "build:worktree": "npm run gen:registry && next build --webpack",
     "start": "next start",
     "lint": "eslint",
     "check:sitemap": "node scripts/check-sitemap.mjs"
