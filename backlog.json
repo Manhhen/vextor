@@ -1,0 +1,170 @@
+[
+  {
+    "category": "finance",
+    "slug": "loan-emi-calculator",
+    "name": "Tính trả góp & lịch trả nợ vay",
+    "prompt": "Tạo công cụ tính khoản trả góp hàng tháng (theo cả dư nợ giảm dần và trả đều) kèm bảng lịch trả nợ từng tháng và biểu đồ tổng gốc/lãi."
+  },
+  {
+    "category": "finance",
+    "slug": "compound-interest",
+    "name": "Tính lãi suất kép",
+    "prompt": "Tạo công cụ tính lãi suất kép khi gửi tiết kiệm hoặc đầu tư định kỳ hàng tháng/năm, hiển thị bảng tăng trưởng từng năm."
+  },
+  {
+    "category": "finance",
+    "slug": "vn-pit-tax",
+    "name": "Tính thuế TNCN & Lương Gross Net",
+    "prompt": "Tạo công cụ quy đổi lương Gross sang Net và ngược lại theo mức giảm trừ gia cảnh Việt Nam, hiển thị chi tiết BHXH, BHYT, BHTN và từng bậc thuế TNCN."
+  },
+  {
+    "category": "finance",
+    "slug": "discount-vat-calc",
+    "name": "Tính giảm giá & Thuế VAT",
+    "prompt": "Tạo công cụ tính nhanh giá sau khuyến mãi (%) và tách hoặc cộng thuế VAT 8% / 10%."
+  },
+  {
+    "category": "calendar",
+    "slug": "days-between-dates",
+    "name": "Đếm số ngày & Cộng trừ ngày",
+    "prompt": "Tạo công cụ đếm số ngày, tuần, tháng giữa 2 mốc ngày và tính ngày kết quả khi cộng/trừ N ngày (có tùy chọn chỉ tính ngày làm việc T2-T6)."
+  },
+  {
+    "category": "calendar",
+    "slug": "age-zodiac-calc",
+    "name": "Tính tuổi, Cung hoàng đạo & Con giáp",
+    "prompt": "Tạo công cụ tính tuổi chính xác theo năm/tháng/ngày, ngày sinh nhật tiếp theo, cung hoàng đạo và con giáp."
+  },
+  {
+    "category": "calendar",
+    "slug": "world-time-converter",
+    "name": "Quy đổi múi giờ thế giới",
+    "prompt": "Tạo công cụ so sánh và quy đổi nhanh giờ Việt Nam (UTC+7) với Nhật, Hàn, Singapore, Mỹ, Anh, Úc."
+  },
+  {
+    "category": "calendar",
+    "slug": "pomodoro-focus",
+    "name": "Đồng hồ Pomodoro tập trung",
+    "prompt": "Tạo công cụ đếm giờ Pomodoro (25p làm việc / 5p nghỉ) tùy chỉnh thời gian, có âm thanh Web Audio nhẹ khi hết giờ và đếm số phiên hoàn thành."
+  },
+  {
+    "category": "image",
+    "slug": "batch-image-compress",
+    "name": "Nén & Resize ảnh hàng loạt",
+    "prompt": "Tạo công cụ nén và đổi kích thước nhiều ảnh cùng lúc bằng HTML5 Canvas ngay trên trình duyệt, hiển thị % dung lượng giảm được và tải từng ảnh hoặc đóng gói ZIP (nếu chưa có jszip thì tải từng file hoặc dùng JS ZIP không dependency)."
+  },
+  {
+    "category": "image",
+    "slug": "image-to-webp",
+    "name": "Chuyển ảnh sang WebP hàng loạt",
+    "prompt": "Tạo công cụ chuyển đổi ảnh JPG/PNG sang định dạng WebP bằng Canvas API, cho phép chỉnh chất lượng 10-100% và xem trước dung lượng trước/sau."
+  },
+  {
+    "category": "image",
+    "slug": "square-crop-avatar",
+    "name": "Cắt ảnh vuông & Tạo ảnh đại diện",
+    "prompt": "Tạo công cụ cắt ảnh tỷ lệ 1:1 / 16:9 / 4:3 hoặc thêm nền mờ/viền trắng cho ảnh vuông bằng Canvas ngay trên trình duyệt."
+  },
+  {
+    "category": "image",
+    "slug": "color-picker-palette",
+    "name": "Lấy mã màu từ ảnh & Tạo bảng màu",
+    "prompt": "Tạo công cụ tải ảnh lên để chấm/trích xuất bảng màu chủ đạo (HEX, RGB, HSL) và sao chép 1 click."
+  },
+  {
+    "category": "text-data",
+    "slug": "qr-code-generator",
+    "name": "Tạo mã QR & VietQR chuyển khoản",
+    "prompt": "Tạo công cụ tạo mã QR cho link/văn bản/Wi-Fi (dùng thư viện hoặc SVG/Canvas chuẩn) kèm tạo link/QR VietQR nhanh theo ngân hàng và số tài khoản."
+  },
+  {
+    "category": "text-data",
+    "slug": "csv-json-converter",
+    "name": "Chuyển đổi CSV ↔ JSON",
+    "prompt": "Tạo công cụ chuyển đổi qua lại giữa CSV và JSON hoàn toàn bằng TypeScript thuần (hỗ trợ dấu ngoặc kép, dấu phẩy trong ô), có xem trước dạng bảng và tải file."
+  },
+  {
+    "category": "text-data",
+    "slug": "remove-duplicate-lines",
+    "name": "Xóa dòng trùng & Sắp xếp danh sách",
+    "prompt": "Tạo công cụ lọc bỏ các dòng trùng lặp, xóa dòng trống, sắp xếp A-Z / Z-A và đếm số dòng trước/sau."
+  },
+  {
+    "category": "text-data",
+    "slug": "diff-text-checker",
+    "name": "So sánh khác biệt 2 văn bản",
+    "prompt": "Tạo công cụ so sánh 2 đoạn văn bản theo từng dòng, tô màu xanh các dòng thêm mới và màu đỏ các dòng bị xóa."
+  },
+  {
+    "category": "text-data",
+    "slug": "random-picker-wheel",
+    "name": "Chọn ngẫu nhiên & Chia nhóm",
+    "prompt": "Tạo công cụ nhập danh sách tên để quay/chọn ngẫu nhiên người trúng hoặc chia đều thành N nhóm."
+  },
+  {
+    "category": "seller",
+    "slug": "shopee-profit-calc",
+    "name": "Tính phí sàn & Lãi đơn Shopee",
+    "prompt": "Tạo công cụ tính chi tiết phí thanh toán, phí cố định, Freeship Xtra, Voucher Xtra và lợi nhuận ròng mỗi đơn Shopee."
+  },
+  {
+    "category": "seller",
+    "slug": "utm-builder",
+    "name": "Tạo link UTM Marketing",
+    "prompt": "Tạo công cụ gắn các tham số utm_source, utm_medium, utm_campaign, utm_content vào URL chuẩn chỉnh và sao chép nhanh."
+  },
+  {
+    "category": "seller",
+    "slug": "ads-cpm-cpc-calc",
+    "name": "Tính chỉ số Ads (CPM, CPC, CTR, CPA)",
+    "prompt": "Tạo công cụ nhập ngân sách, lượt hiển thị, lượt click, số đơn để tính tức thì CPM, CPC, CTR, tỷ lệ chuyển đổi và CPA."
+  },
+  {
+    "category": "dev",
+    "slug": "json-formatter",
+    "name": "Định dạng & Kiểm tra lỗi JSON",
+    "prompt": "Tạo công cụ làm đẹp (format 2/4 space), thu gọn (minify), kiểm tra lỗi cú pháp JSON và chỉ rõ vị trí lỗi."
+  },
+  {
+    "category": "dev",
+    "slug": "password-generator",
+    "name": "Tạo mật khẩu mạnh ngẫu nhiên",
+    "prompt": "Tạo công cụ sinh mật khẩu an toàn bằng crypto.getRandomValues, tùy chỉnh độ dài, ký tự đặc biệt, tạo nhiều mật khẩu cùng lúc và đánh giá độ mạnh."
+  },
+  {
+    "category": "dev",
+    "slug": "base64-url-codec",
+    "name": "Mã hóa Base64 & URL Encode",
+    "prompt": "Tạo công cụ Encode/Decode Base64 (hỗ trợ đầy đủ tiếng Việt UTF-8) và URL Encode/Decode 2 chiều."
+  },
+  {
+    "category": "dev",
+    "slug": "jwt-decoder",
+    "name": "Giải mã JWT Token",
+    "prompt": "Tạo công cụ giải mã chuỗi JWT ngay trên trình duyệt để xem Header, Payload và thời gian hết hạn (exp) dễ đọc."
+  },
+  {
+    "category": "life",
+    "slug": "bmi-tdee-calculator",
+    "name": "Tính BMI, BMR & Calo TDEE",
+    "prompt": "Tạo công cụ tính chỉ số BMI, BMR và lượng calo TDEE cần nạp mỗi ngày theo mức độ vận động và mục tiêu tăng/giảm cân."
+  },
+  {
+    "category": "life",
+    "slug": "unit-converter",
+    "name": "Quy đổi đơn vị đo lường",
+    "prompt": "Tạo công cụ quy đổi nhanh các nhóm đơn vị phổ biến: độ dài, khối lượng, diện tích, thể tích, nhiệt độ và tốc độ."
+  },
+  {
+    "category": "life",
+    "slug": "split-bill-group",
+    "name": "Chia tiền nhóm đi ăn / du lịch",
+    "prompt": "Tạo công cụ nhập danh sách thành viên và các khoản chi để tự động tính ai cần trả cho ai ít giao dịch nhất."
+  },
+  {
+    "category": "life",
+    "slug": "electricity-bill-calc",
+    "name": "Ước tính tiền điện sinh hoạt",
+    "prompt": "Tạo công cụ nhập số kWh tiêu thụ (hoặc chỉ số cũ - mới) để tính tiền điện theo 6 bậc thang sinh hoạt và VAT."
+  }
+]
