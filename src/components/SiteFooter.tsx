@@ -11,19 +11,26 @@ export function SiteFooter() {
           <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
           <span>
             <strong className="font-semibold text-slate-700">{SITE_CONFIG.name}</strong> ·{" "}
-            {TOOL_METAS.length} công cụ miễn phí, ưu tiên xử lý trực tiếp trên trình duyệt.
+            {TOOL_METAS.length} công cụ miễn phí, xử lý trực tiếp trên trình duyệt — bảo mật dữ liệu
+            người dùng.
           </span>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4">
           <Link href="/" className="hover:text-slate-800">
             Trang chủ
           </Link>
-          <Link href="/dashboard" className="hover:text-slate-800">
-            Dashboard
+          <Link href="/nhom/office" className="hover:text-slate-800">
+            Văn phòng
           </Link>
-          <a href="/sitemap.xml" target="_blank" rel="noreferrer" className="hover:text-slate-800">
-            Sitemap ({TOOL_METAS.length + 1} URL)
-          </a>
+          <Link href="/nhom/finance" className="hover:text-slate-800">
+            Tài chính
+          </Link>
+          <Link href="/nhom/seller" className="hover:text-slate-800">
+            Bán hàng
+          </Link>
+          <Link href="/nhom/pdf" className="hover:text-slate-800">
+            PDF & Ảnh
+          </Link>
         </div>
       </div>
     </footer>

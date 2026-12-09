@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import { DashboardClient } from "@/components/DashboardClient";
 
 export const metadata: Metadata = {
-  title: "Dashboard thống kê công cụ",
-  description:
-    "Theo dõi lượt mở, lượt bắt đầu, lượt hoàn thành theo từng nhóm công cụ và kiểm tra sitemap.",
+  title: "Quản trị thống kê",
+  description: "Trang theo dõi nội bộ dành cho quản trị viên VietTools.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function DashboardPage() {

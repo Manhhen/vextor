@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import {
   getAnalyticsSummary,
@@ -38,6 +39,13 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE() {
+  const requiredKey = process.env.DASHBOARD_KEY?.trim();
+  if (requiredKey) {
+    const cookieStore = await cookies();
+    if (cookieStore.get("vt_dash_key")?.value !== requiredKey) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+  }
   await resetAnalyticsData();
   return NextResponse.json({ ok: true });
 }

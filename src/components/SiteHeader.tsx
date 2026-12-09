@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BarChart3, Grid2x2, Map, Wrench } from "lucide-react";
+import { Grid2x2, Layers, Wrench } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { TOOL_METAS } from "@/lib/registry.generated";
 
@@ -35,24 +35,27 @@ export function SiteHeader() {
             className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-slate-700 transition hover:bg-slate-100 hover:text-slate-950"
           >
             <Grid2x2 className="h-4 w-4" />
-            <span>Công cụ</span>
+            <span>Tất cả công cụ</span>
           </Link>
           <Link
-            href="/dashboard"
-            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-slate-700 transition hover:bg-slate-100 hover:text-slate-950"
+            href="/nhom/office"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-slate-700 transition hover:bg-slate-100 hover:text-slate-950"
           >
-            <BarChart3 className="h-4 w-4" />
-            <span>Dashboard</span>
+            <Layers className="h-4 w-4" />
+            <span>Văn phòng</span>
           </Link>
-          <a
-            href="/sitemap.xml"
-            target="_blank"
-            rel="noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-slate-600 transition hover:bg-slate-100 hover:text-slate-950"
+          <Link
+            href="/nhom/finance"
+            className="hidden md:inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-slate-700 transition hover:bg-slate-100 hover:text-slate-950"
           >
-            <Map className="h-4 w-4" />
-            <span>Sitemap</span>
-          </a>
+            <span>Tài chính</span>
+          </Link>
+          <Link
+            href="/nhom/seller"
+            className="hidden md:inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-slate-700 transition hover:bg-slate-100 hover:text-slate-950"
+          >
+            <span>Bán hàng</span>
+          </Link>
         </nav>
       </div>
     </header>

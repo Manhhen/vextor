@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   ExternalLink,
   Globe,
+  Lock,
   MousePointerClick,
   Play,
   RefreshCw,
@@ -24,6 +25,13 @@ interface SitemapCheckItem {
 }
 
 export function DashboardClient() {
+  const [authState, setAuthState] = useState<{
+    checked: boolean;
+    protected: boolean;
+    authorized: boolean;
+  }>({ checked: false, protected: false, authorized: false });
+  const [keyInput, setKeyInput] = useState("");
+  const [authError, setAuthError] = useState("");
   const [summary, setSummary] = useState<AnalyticsSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState<ToolCategoryId | "all">("all");
@@ -47,9 +55,20 @@ export function DashboardClient() {
 
   useEffect(() => {
     let cancelled = false;
-    fetchSummaryData()
-      .then((data) => {
-        if (!cancelled) setSummary(data);
+    fetch("/api/dashboard-auth", { cache: "no-store" })
+      .then((res) => res.json() as Promise<{ protected: boolean; authorized: boolean }>)
+      .then((auth) => {
+        if (cancelled) return;
+        setAuthState({
+          checked: true,
+          protected: auth.protected,
+          authorized: auth.authorized,
+        });
+        if (auth.authorized) {
+          return fetchSummaryData().then((data) => {
+            if (!cancelled) setSummary(data);
+          });
+        }
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -58,6 +77,22 @@ export function DashboardClient() {
       cancelled = true;
     };
   }, [fetchSummaryData]);
+
+  const handleUnlock = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAuthError("");
+    const res = await fetch("/api/dashboard-auth", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ key: keyInput }),
+    });
+    if (!res.ok) {
+      setAuthError("Mã quản trị không đúng.");
+      return;
+    }
+    setAuthState((prev) => ({ ...prev, authorized: true }));
+    await loadSummary();
+  };
 
   const handleReset = async () => {
     await fetch("/api/analytics", { method: "DELETE" });
@@ -112,8 +147,57 @@ export function DashboardClient() {
     )[0];
   }, [summary]);
 
+  if (!authState.checked) {
+    return (
+      <div className="mx-auto max-w-md px-4 py-16 text-center text-sm text-slate-500">
+        Đang kiểm tra quyền truy cập...
+      </div>
+    );
+  }
+
+  if (authState.protected && !authState.authorized) {
+    return (
+      <div className="mx-auto max-w-md px-4 py-16">
+        <form
+          onSubmit={(e) => void handleUnlock(e)}
+          className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+        >
+          <div className="flex items-center gap-2 text-slate-900">
+            <Lock className="h-5 w-5 text-blue-600" />
+            <h1 className="text-lg font-bold">Khu vực quản trị nội bộ</h1>
+          </div>
+          <p className="text-xs text-slate-600">
+            Nhập mã <code className="font-mono">DASHBOARD_KEY</code> để xem thống kê và kiểm tra
+            sitemap.
+          </p>
+          <input
+            type="password"
+            value={keyInput}
+            onChange={(e) => setKeyInput(e.target.value)}
+            placeholder="Nhập mã quản trị..."
+            className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none"
+          />
+          {authError && <p className="text-xs font-medium text-rose-600">{authError}</p>}
+          <button
+            type="submit"
+            className="w-full rounded-xl bg-blue-600 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+          >
+            Mở khóa Dashboard
+          </button>
+        </form>
+      </div>
+    );
+  }
+
   return (
     <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+      {!authState.protected && (
+        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-900">
+          Mẹo bảo mật: Trang này đã ẩn khỏi menu công khai và chặn Google index (
+          <code className="font-mono">noindex</code>). Để khóa thêm bằng mật khẩu, hãy đặt biến môi
+          trường <code className="font-mono">DASHBOARD_KEY</code> trên Cloudflare Workers.
+        </div>
+      )}
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>

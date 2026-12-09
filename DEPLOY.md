@@ -24,6 +24,7 @@ Dự án đã cấu hình sẵn `wrangler.jsonc` (`name: "vextor"`) và `open-ne
    - **Deploy command**: `npx wrangler deploy`
 2. Trong **Settings → Variables and Secrets**, thêm:
    - `NEXT_PUBLIC_SITE_URL` = `https://viettools.vn` *(hoặc tên miền bạn gắn)*
+   - `DASHBOARD_KEY` = `mat-khau-quan-tri-cua-ban` *(để khóa trang `/dashboard` nội bộ bằng mật khẩu)*
    - *(Tùy chọn lưu số liệu Dashboard vĩnh viễn)*: thêm `UPSTASH_REDIS_REST_URL` và `UPSTASH_REDIS_REST_TOKEN` từ [upstash.com](https://upstash.com).
 3. Bấm **Deploy**. Sau khi xong, vào **Settings → Domains & Routes** trên Worker để gắn tên miền `viettools.vn`.
 
