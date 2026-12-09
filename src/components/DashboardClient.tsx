@@ -87,11 +87,19 @@ export function DashboardClient() {
       body: JSON.stringify({ key: keyInput }),
     });
     if (!res.ok) {
-      setAuthError("Mã quản trị không đúng.");
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      setAuthError(data.error || "Mã quản trị không đúng.");
       return;
     }
+    setKeyInput("");
     setAuthState((prev) => ({ ...prev, authorized: true }));
     await loadSummary();
+  };
+
+  const handleLogout = async () => {
+    await fetch("/api/dashboard-auth", { method: "DELETE" });
+    setAuthState((prev) => ({ ...prev, authorized: false }));
+    setSummary(null);
   };
 
   const handleReset = async () => {
@@ -234,6 +242,16 @@ export function DashboardClient() {
             <RotateCcw className="h-4 w-4" />
             <span>Reset số liệu</span>
           </button>
+          {authState.protected && (
+            <button
+              type="button"
+              onClick={() => void handleLogout()}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+            >
+              <Lock className="h-4 w-4" />
+              <span>Khóa lại</span>
+            </button>
+          )}
         </div>
       </div>
 

@@ -32,14 +32,15 @@ export async function generateMetadata({
 
   return {
     title: tool.name,
-    description: tool.shortDesc,
-    keywords: tool.keywords,
+    description: `${tool.shortDesc} — Miễn phí trên ${SITE_CONFIG.name}.`,
+    keywords: [...tool.keywords, "vextor", "vextor tools", "công cụ vextor"],
     alternates: {
       canonical: `${SITE_CONFIG.url}/tools/${tool.slug}`,
     },
     openGraph: {
       title: `${tool.name} — ${SITE_CONFIG.name}`,
       description: tool.shortDesc,
+      url: `${SITE_CONFIG.url}/tools/${tool.slug}`,
       type: "website",
     },
   };
@@ -96,8 +97,37 @@ export default async function ToolPage({
         }
       : null;
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: SITE_CONFIG.name,
+        item: `${SITE_CONFIG.url}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: category?.name ?? tool.category,
+        item: `${SITE_CONFIG.url}/nhom/${tool.category}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: tool.name,
+        item: `${SITE_CONFIG.url}/tools/${tool.slug}`,
+      },
+    ],
+  };
+
   return (
     <div className="mx-auto w-full max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppJsonLd) }}

@@ -54,8 +54,31 @@ export default async function CategoryHubPage({
   const tools = TOOL_METAS.filter((t) => t.category === cat.id);
   const otherCategories = TOOL_CATEGORIES.filter((c) => c.id !== cat.id);
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: SITE_CONFIG.name,
+        item: `${SITE_CONFIG.url}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: cat.name,
+        item: `${SITE_CONFIG.url}/nhom/${cat.id}`,
+      },
+    ],
+  };
+
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <nav
         aria-label="Breadcrumb"
         className="mb-4 flex items-center gap-1.5 text-xs font-medium text-slate-500"

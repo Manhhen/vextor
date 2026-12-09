@@ -19,16 +19,27 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
+  applicationName: SITE_CONFIG.name,
   title: {
-    default: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
+    default: `${SITE_CONFIG.brandTagline}`,
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.description,
+  keywords: SITE_CONFIG.keywords,
+  alternates: {
+    canonical: SITE_CONFIG.url,
+  },
   openGraph: {
     type: "website",
     locale: SITE_CONFIG.locale,
     siteName: SITE_CONFIG.name,
-    title: SITE_CONFIG.name,
+    url: SITE_CONFIG.url,
+    title: SITE_CONFIG.brandTagline,
+    description: SITE_CONFIG.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_CONFIG.brandTagline,
     description: SITE_CONFIG.description,
   },
 };

@@ -178,14 +178,15 @@ export function HomeCatalog({ tools }: { tools: ToolMeta[] }) {
         <div className="mx-auto max-w-3xl text-center">
           <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
             <Sparkles className="h-3.5 w-3.5" />
-            <span>Bộ công cụ trực tuyến đa năng · Không cần cài đặt</span>
+            <span>Vextor Tools · Bộ công cụ trực tuyến miễn phí</span>
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-4xl">
-            Cần công cụ gì, mở là dùng ngay
+            Vextor — Cần công cụ gì, mở là dùng ngay
           </h1>
           <p className="mt-2.5 text-sm text-slate-600 sm:text-base">
-            Quy đổi ngoại tệ, đổi lịch âm dương, xử lý văn bản, ảnh, PDF và tính toán bán hàng.
-            Nhanh, dễ dùng và bảo mật ngay trên trình duyệt.
+            Kho tiện ích trực tuyến miễn phí tại Vextor: quy đổi ngoại tệ, đổi lịch âm dương, chuẩn
+            hóa Excel, tạo VietQR hàng loạt, xử lý ảnh, PDF và tính toán bán hàng ngay trên trình
+            duyệt.
           </p>
 
           <div className="relative mt-6">
