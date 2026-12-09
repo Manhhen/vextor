@@ -106,7 +106,12 @@ export default function VnExcelCleaner({ onStart, onComplete }: ToolProps) {
   };
   const download = (kind: "xlsx" | "csv") => {
     onStart();
-    const csv = "\uFEFF" + processed.map((row) => row.map((v) => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\r\n");
+    const csvValue = (value: unknown) => {
+      const text = String(value);
+      const safe = /^[=+@]/.test(text) || (/^-/.test(text) && !/^-\d+(?:\.\d+)?$/.test(text)) ? `'${text}` : text;
+      return `"${safe.replaceAll('"', '""')}"`;
+    };
+    const csv = "\uFEFF" + processed.map((row) => row.map(csvValue).join(",")).join("\r\n");
     let blob: Blob;
     let filename: string;
     if (kind === "csv") { blob = new Blob([csv], { type: "text/csv;charset=utf-8" }); filename = "du-lieu-da-chuan-hoa.csv"; }

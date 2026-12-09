@@ -50,7 +50,11 @@ function makeRow(index: number, idMode: "stt" | "uuid" = "stt"): Record<FieldKey
     company: pick(COMPANIES),
   };
 }
-function csvCell(value: string | number): string { return `"${String(value).replace(/"/g, '""')}"`; }
+function csvCell(value: string | number): string {
+  const text = String(value);
+  const safe = /^[=+@]/.test(text) || (/^-/.test(text) && !/^-\d+(?:\.\d+)?$/.test(text)) ? `'${text}` : text;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
 function sqlValue(value: string | number): string { return typeof value === "number" ? String(value) : `'${value.replace(/'/g, "''")}'`; }
 
 export default function VnMockDataGenerator({ onStart, onComplete }: ToolProps) {

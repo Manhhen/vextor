@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-img-element -- QR previews use generated data/blob URLs. */
 
 import { useEffect, useMemo, useState } from "react";
 import QRCode from "qrcode";
