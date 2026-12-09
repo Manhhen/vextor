@@ -5,12 +5,9 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpDown,
+  ArrowUpRight,
   Clock,
   Flame,
-  Search,
-  ShieldCheck,
-  Sparkles,
-  X,
 } from "lucide-react";
 import type { AnalyticsSummary, ToolStats } from "@/lib/analytics-types";
 import {
@@ -19,6 +16,7 @@ import {
   type ToolCategoryId,
   type ToolMeta,
 } from "@/lib/tool-types";
+import { CatalogHero } from "./CatalogHero";
 import { CategoryIcon } from "./CategoryIcon";
 
 const RECENT_STORAGE_KEY = "viettools_recent_slugs";
@@ -172,270 +170,230 @@ export function HomeCatalog({ tools }: { tools: ToolMeta[] }) {
   }, [tools, recentSlugs]);
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
-      {/* Hero + Search */}
-      <section className="mb-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <div className="mx-auto max-w-3xl text-center">
-          <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>Vextor Tools · Bộ công cụ trực tuyến miễn phí</span>
-          </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-4xl">
-            Vextor — Cần công cụ gì, mở là dùng ngay
-          </h1>
-          <p className="mt-2.5 text-sm text-slate-600 sm:text-base">
-            Kho tiện ích trực tuyến miễn phí tại Vextor: quy đổi ngoại tệ, đổi lịch âm dương, chuẩn
-            hóa Excel, tạo VietQR hàng loạt, xử lý ảnh, PDF và tính toán bán hàng ngay trên trình
-            duyệt.
-          </p>
+    <div className="mx-auto w-full max-w-7xl px-5 pb-16 pt-2 text-stone-900 sm:px-8 lg:px-12">
+      <CatalogHero
+        toolCount={tools.length}
+        query={query}
+        onQueryChange={setQuery}
+        searchRef={searchRef}
+      />
 
-          <div className="relative mt-6">
-            <Search className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-slate-400" />
-            <input
-              ref={searchRef}
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Tìm công cụ... (vd: ngoại tệ, âm dương, bỏ dấu, tiktok, pdf) — nhấn / để tìm"
-              className="w-full rounded-xl border border-slate-300 bg-slate-50 py-3.5 pr-11 pl-11 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:outline-none sm:text-base"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery("")}
-                aria-label="Xóa từ khóa tìm kiếm"
-                className="absolute top-1/2 right-3 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 hover:bg-slate-200 hover:text-slate-700"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* Recently used */}
       {recentTools.length > 0 && !query && selectedCategory === "all" && (
-        <section className="mb-8">
-          <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-700">
-            <Clock className="h-4 w-4 text-blue-600" />
-            <span>Bạn vừa sử dụng</span>
+        <section className="mt-4" aria-labelledby="recent-tools-title">
+          <div className="mb-2.5 flex items-center gap-2">
+            <Clock aria-hidden="true" className="h-3.5 w-3.5 text-[#a4371c]" />
+            <h2
+              id="recent-tools-title"
+              className="text-xs font-semibold uppercase tracking-[0.08em] text-stone-500"
+            >
+              Mở gần đây
+            </h2>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {recentTools.map((tool) => (
               <Link
                 key={tool.slug}
                 href={`/tools/${tool.slug}`}
-                className="group flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm transition hover:border-blue-300 hover:shadow-sm"
+                className="group flex min-w-0 items-center justify-between rounded-xl border border-[#e6e1d6] bg-white px-3.5 py-2.5 text-sm transition-colors hover:border-[#cfa899] hover:bg-[#fdfbfa] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a4371c]"
               >
-                <div className="min-w-0 pr-2">
-                  <div className="truncate font-semibold text-slate-900 group-hover:text-blue-700">
+                <span className="min-w-0 pr-3">
+                  <span className="block truncate font-medium text-stone-900 group-hover:text-[#a4371c]">
                     {tool.name}
-                  </div>
-                  <div className="truncate text-xs text-slate-500">
+                  </span>
+                  <span className="block truncate text-xs text-stone-500">
                     {CATEGORY_MAP[tool.category]?.shortName}
-                  </div>
-                </div>
-                <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-blue-600" />
+                  </span>
+                </span>
+                <ArrowRight
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5 shrink-0 text-stone-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#a4371c]"
+                />
               </Link>
             ))}
           </div>
         </section>
       )}
 
-      {/* Category Filter + Hub Links */}
-      <section className="mb-6 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => setSelectedCategory("all")}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition ${
-              selectedCategory === "all"
-                ? "border-slate-900 bg-slate-900 text-white"
-                : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
-            }`}
-          >
-            <span>Tất cả</span>
-            <span
-              className={`rounded-full px-1.5 py-0.5 text-xs ${
+      <section
+        id="thu-vien"
+        tabIndex={-1}
+        className="mt-6 scroll-mt-24 border-t border-[#e6e1d6] pt-6 focus:outline-none"
+        aria-label="Lọc công cụ theo danh mục"
+      >
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Danh mục công cụ">
+            <button
+              type="button"
+              onClick={() => setSelectedCategory("all")}
+              aria-pressed={selectedCategory === "all"}
+              className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a4371c] sm:text-sm sm:font-medium ${
                 selectedCategory === "all"
-                  ? "bg-white/20 text-white"
-                  : "bg-slate-100 text-slate-600"
+                  ? "border-[#a4371c] bg-[#a4371c] text-white"
+                  : "border-[#dcd5c7] bg-white text-stone-700 hover:border-stone-400 hover:bg-[#f2efe7]"
               }`}
             >
-              {countsByCategory.all}
-            </span>
-          </button>
-
-          {TOOL_CATEGORIES.map((cat) => {
-            const count = countsByCategory[cat.id] ?? 0;
-            const active = selectedCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition ${
-                  active
-                    ? "border-blue-600 bg-blue-600 text-white"
-                    : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
+              <span>Tất cả</span>
+              <span
+                className={`tabular-nums ${
+                  selectedCategory === "all" ? "text-[#f8dfd8]" : "text-stone-400"
                 }`}
               >
-                <CategoryIcon category={cat.id} className="h-3.5 w-3.5" />
-                <span>{cat.shortName}</span>
-                <span
-                  className={`rounded-full px-1.5 py-0.5 text-xs ${
-                    active ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600"
+                {countsByCategory.all}
+              </span>
+            </button>
+            {TOOL_CATEGORIES.map((cat) => {
+              const count = countsByCategory[cat.id] ?? 0;
+              const active = selectedCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat.id)}
+                  aria-pressed={active}
+                  className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a4371c] sm:text-sm sm:font-medium ${
+                    active
+                      ? "border-[#a4371c] bg-[#a4371c] text-white"
+                      : "border-[#dcd5c7] bg-white text-stone-700 hover:border-stone-400 hover:bg-[#f2efe7]"
                   }`}
                 >
-                  {count}
-                </span>
-              </button>
-            );
-          })}
-          </div>
+                  <CategoryIcon category={cat.id} className="h-3.5 w-3.5" />
+                  <span>{cat.shortName}</span>
+                  <span className={`tabular-nums ${active ? "text-[#f8dfd8]" : "text-stone-400"}`}>
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
         </div>
+
         {selectedCategory !== "all" && (
-          <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-600">
+          <div className="mt-2.5 flex flex-col gap-2 rounded-xl border border-[#e6e1d6] bg-white px-4 py-3 text-sm text-stone-600 sm:flex-row sm:items-center sm:justify-between">
             <span>{CATEGORY_MAP[selectedCategory]?.description}</span>
             <Link
               href={`/nhom/${selectedCategory}`}
-              className="ml-3 shrink-0 font-semibold text-blue-600 hover:underline"
+              className="shrink-0 font-medium text-[#a4371c] underline decoration-[#d6b3a6] underline-offset-4 hover:decoration-[#a4371c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a4371c]"
             >
-              Mở trang nhóm {CATEGORY_MAP[selectedCategory]?.shortName} →
+              Trang nhóm {CATEGORY_MAP[selectedCategory]?.shortName} →
             </Link>
           </div>
         )}
       </section>
 
-      {/* Sort bar */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-        <div className="flex items-center gap-1.5">
-          <Flame className="h-3.5 w-3.5 text-orange-500" />
-          <span>
-            {sortMode === "popular"
-              ? "Đang tự động đưa công cụ được dùng nhiều lên đầu"
-              : "Đang sắp xếp theo bảng chữ cái"}
-          </span>
-        </div>
-        <div className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white p-0.5">
-          <button
-            type="button"
-            onClick={() => setSortMode("popular")}
-            className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-semibold transition ${
-              sortMode === "popular"
-                ? "bg-slate-900 text-white"
-                : "text-slate-600 hover:text-slate-900"
-            }`}
-          >
-            <Flame className="h-3 w-3" />
-            <span>Dùng nhiều nhất</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setSortMode("name")}
-            className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-semibold transition ${
-              sortMode === "name"
-                ? "bg-slate-900 text-white"
-                : "text-slate-600 hover:text-slate-900"
-            }`}
-          >
-            <ArrowUpDown className="h-3 w-3" />
-            <span>A–Z</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Tool Grid */}
-      {filteredTools.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
-          <p className="text-base font-semibold text-slate-800">
-            Chưa có công cụ phù hợp với &ldquo;{query}&rdquo;
+      <section className="mt-5" aria-label="Danh sách công cụ">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#e6e1d6] pb-3">
+          <p className="text-sm text-stone-600" aria-live="polite">
+            <span className="font-semibold tabular-nums text-stone-900">{filteredTools.length}</span>{" "}
+            công cụ
+            {query ? (
+              <>
+                {" "}
+                cho <span className="font-medium text-stone-900">“{query}”</span>
+              </>
+            ) : selectedCategory !== "all" ? (
+              <> trong {CATEGORY_MAP[selectedCategory]?.shortName}</>
+            ) : null}
           </p>
-          <p className="mt-1 text-sm text-slate-500">
-            Bạn có thể thử từ khóa khác hoặc thêm công cụ này từ danh sách{" "}
-            <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">BACKLOG.md</code> bằng
-            Orca + Codex.
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setQuery("");
-              setSelectedCategory("all");
-            }}
-            className="mt-4 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
-          >
-            Xem tất cả công cụ
-          </button>
+          <div className="inline-flex shrink-0 rounded-lg border border-[#dcd5c7] bg-white p-0.5">
+            <button
+              type="button"
+              onClick={() => setSortMode("popular")}
+              aria-pressed={sortMode === "popular"}
+              className={`inline-flex min-h-8 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#a4371c] ${
+                sortMode === "popular"
+                  ? "bg-stone-900 text-white"
+                  : "text-stone-600 hover:text-stone-950"
+              }`}
+            >
+              <Flame aria-hidden="true" className="h-3.5 w-3.5" />
+              Phổ biến
+            </button>
+            <button
+              type="button"
+              onClick={() => setSortMode("name")}
+              aria-pressed={sortMode === "name"}
+              className={`inline-flex min-h-8 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#a4371c] ${
+                sortMode === "name"
+                  ? "bg-stone-900 text-white"
+                  : "text-stone-600 hover:text-stone-950"
+              }`}
+            >
+              <ArrowUpDown aria-hidden="true" className="h-3.5 w-3.5" />
+              A–Z
+            </button>
+          </div>
         </div>
-      ) : (
-        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredTools.map((tool) => {
-            const cat = CATEGORY_MAP[tool.category];
-            const stat = statsBySlug[tool.slug];
-            const rank = topPopularRank[tool.slug];
-            return (
-              <Link
-                key={tool.slug}
-                href={`/tools/${tool.slug}`}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md"
-              >
-                <div>
-                  <div className="mb-3 flex items-center justify-between gap-2">
-                    <span
-                      className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold ${
-                        cat?.accentClass ?? "bg-slate-100 text-slate-700 border-slate-200"
-                      }`}
-                    >
-                      <CategoryIcon category={tool.category} className="h-3.5 w-3.5" />
-                      <span>{cat?.shortName ?? tool.category}</span>
-                    </span>
 
-                    {rank ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2.5 py-0.5 text-xs font-semibold text-orange-700">
-                        <Flame className="h-3 w-3" />
-                        <span>Top {rank} · {stat?.open ?? 0} lượt</span>
-                      </span>
-                    ) : stat && stat.open > 0 ? (
-                      <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
-                        {stat.open} lượt dùng
-                      </span>
-                    ) : (
-                      tool.badge && (
-                        <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700">
-                          {tool.badge}
+        {filteredTools.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-[#d5cec0] bg-[#f2efe7]/60 px-5 py-12 text-center sm:px-10">
+            <p className="text-base font-semibold text-stone-900">
+              Không tìm thấy công cụ phù hợp
+            </p>
+            <p className="mx-auto mt-1.5 max-w-md text-sm leading-6 text-stone-600">
+              Thử từ khóa ngắn hơn hoặc chọn lại toàn bộ danh mục.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                setSelectedCategory("all");
+              }}
+              className="mt-4 rounded-lg bg-[#a4371c] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#7f3822] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a4371c]"
+            >
+              Xem tất cả
+            </button>
+          </div>
+        ) : (
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredTools.map((tool) => {
+              const cat = CATEGORY_MAP[tool.category];
+              const stat = statsBySlug[tool.slug];
+              const rank = topPopularRank[tool.slug];
+              return (
+                <Link
+                  key={tool.slug}
+                  href={`/tools/${tool.slug}`}
+                  className="group flex flex-col justify-between rounded-2xl border border-[#e6e1d6] bg-white p-5 transition-colors hover:border-[#cfa899] hover:bg-[#fffefa] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a4371c]"
+                >
+                  <div>
+                    <div className="mb-3.5 flex min-w-0 items-center justify-between gap-2">
+                      <span className="inline-flex min-w-0 items-center gap-2 text-xs font-medium text-stone-500">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#f2efe7] text-[#a4371c]">
+                          <CategoryIcon category={tool.category} className="h-3.5 w-3.5" />
                         </span>
-                      )
-                    )}
+                        <span className="truncate">{cat?.shortName ?? tool.category}</span>
+                      </span>
+                      <div className="flex shrink-0 items-center gap-2">
+                        {rank ? (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#f7ebe6] px-2.5 py-0.5 text-[11px] font-semibold text-[#7b3f2b] tabular-nums">
+                            Top {rank} · {stat?.open ?? 0}
+                          </span>
+                        ) : stat && stat.open > 0 ? (
+                          <span className="text-[11px] font-medium text-stone-400 tabular-nums">
+                            {stat.open} lượt
+                          </span>
+                        ) : tool.badge ? (
+                          <span className="rounded-full bg-[#f2efe7] px-2.5 py-0.5 text-[11px] font-medium text-stone-600">
+                            {tool.badge}
+                          </span>
+                        ) : null}
+                        <ArrowUpRight
+                          aria-hidden="true"
+                          className="h-4 w-4 text-stone-300 transition-colors group-hover:text-[#a4371c]"
+                        />
+                      </div>
+                    </div>
+                    <h2 className="text-[17px] font-semibold leading-snug tracking-[-0.015em] text-stone-950 group-hover:text-[#a4371c]">
+                      {tool.name}
+                    </h2>
+                    <p className="mt-1.5 line-clamp-2 text-[13.5px] leading-6 text-stone-600">
+                      {tool.shortDesc}
+                    </p>
                   </div>
-
-                  <h2 className="text-lg font-bold text-slate-900 group-hover:text-blue-700">
-                    {tool.name}
-                  </h2>
-                  <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-600">
-                    {tool.shortDesc}
-                  </p>
-                </div>
-
-                <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
-                  <span className="inline-flex items-center gap-1">
-                    {tool.clientOnly !== false && (
-                      <>
-                        <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-                        <span>Xử lý tại trình duyệt</span>
-                      </>
-                    )}
-                  </span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-blue-600">
-                    Mở công cụ
-                    <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
-                  </span>
-                </div>
-              </Link>
-            );
-          })}
-        </section>
-      )}
+                </Link>
+              );
+            })}
+          </div>
+        )}
+      </section>
     </div>
   );
 }

@@ -78,36 +78,36 @@ export default function EcommercePriceCalculator({ onStart, onComplete }: ToolPr
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 p-4">
-        <label className="flex items-center gap-3 text-sm font-semibold text-slate-700">Sàn bán hàng
-          <select value={platform} onChange={(e) => choosePlatform(e.target.value as Platform)} className="rounded-lg border border-slate-300 bg-white px-3 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#e6e1d6] bg-[#faf8f4] p-4">
+        <label className="flex items-center gap-3 text-sm font-semibold text-stone-700">Sàn bán hàng
+          <select value={platform} onChange={(e) => choosePlatform(e.target.value as Platform)} className="rounded-lg border border-[#dcd5c7] bg-white px-3 py-2 text-stone-900 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15">
             {Object.entries(PLATFORMS).map(([key, item]) => <option key={key} value={key}>{item.label}</option>)}
           </select>
         </label>
-        <button type="button" onClick={loadSample} className="rounded-lg border border-blue-200 bg-white px-3 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50">Dữ liệu mẫu</button>
+        <button type="button" onClick={loadSample} className="rounded-lg border border-[#dcd5c7] bg-white px-3 py-2 text-sm font-semibold text-stone-700 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c]">Dữ liệu mẫu</button>
       </div>
 
       <section className="space-y-4">
-        <h2 className="text-base font-bold text-slate-900">Chi phí và lợi nhuận mục tiêu</h2>
+        <h2 className="text-base font-bold text-stone-950">Chi phí và lợi nhuận mục tiêu</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <NumberField label="Giá vốn sản phẩm" value={cost} onChange={updateNumber(setCost)} suffix="₫" />
           <NumberField label="Đóng gói / nhân công" value={handling} onChange={updateNumber(setHandling)} suffix="₫" />
           <div className="space-y-2">
-            <label className="block text-sm font-semibold text-slate-700">Lợi nhuận mong muốn</label>
-            <div className="flex rounded-xl border border-slate-300 focus-within:border-blue-500">
-              <input type="number" min="0" step="any" value={profitTarget} onChange={(e) => updateNumber(setProfitTarget)(e.target.value)} className="min-w-0 flex-1 rounded-l-xl px-3 py-3 focus:outline-none" />
-              <select value={profitMode} onChange={(e) => { onStart(); setProfitMode(e.target.value as "amount" | "percent"); }} aria-label="Cách nhập lợi nhuận" className="rounded-r-xl border-l border-slate-200 bg-slate-50 px-3">
+            <label className="block text-sm font-semibold text-stone-700">Lợi nhuận mong muốn</label>
+            <div className="flex rounded-xl border border-[#dcd5c7] bg-white transition-colors focus-within:border-[#9a462c] focus-within:ring-3 focus-within:ring-[#9a462c]/15">
+              <input type="number" min="0" step="any" value={profitTarget} onChange={(e) => updateNumber(setProfitTarget)(e.target.value)} className="min-w-0 flex-1 rounded-l-xl px-3 py-3 tabular-nums text-stone-950 focus:outline-none" />
+              <select value={profitMode} onChange={(e) => { onStart(); setProfitMode(e.target.value as "amount" | "percent"); }} aria-label="Cách nhập lợi nhuận" className="rounded-r-xl border-l border-[#e6e1d6] bg-[#faf8f4] px-3 text-sm font-medium text-stone-800 focus:outline-none">
                 <option value="amount">₫</option><option value="percent">% giá vốn</option>
               </select>
             </div>
-            <p className="text-xs text-slate-500">Tương ứng {money(result.targetProfit)} trước khi trừ các khoản phí sàn.</p>
+            <p className="text-xs tabular-nums text-stone-500">Tương ứng {money(result.targetProfit)} trước khi trừ các khoản phí sàn.</p>
           </div>
           <NumberField label="Đệm giá niêm yết" value={markup} onChange={updateNumber(setMarkup)} suffix="%" hint="Khoảng đệm tham khảo trước khi tạo mã giảm giá." />
         </div>
       </section>
 
       <section className="space-y-3">
-        <div><h2 className="text-base font-bold text-slate-900">Tỷ lệ khấu trừ dự kiến</h2><p className="mt-1 text-xs text-slate-500">Mức sàn được điền tham khảo; bạn có thể tự chỉnh mọi tỷ lệ theo biểu phí shop.</p></div>
+        <div><h2 className="text-base font-bold text-stone-950">Tỷ lệ khấu trừ dự kiến</h2><p className="mt-1 text-xs text-stone-500">Mức sàn được điền tham khảo; bạn có thể tự chỉnh mọi tỷ lệ theo biểu phí shop.</p></div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <NumberField label="Phí cố định sàn" value={fixedFee} onChange={updateNumber(setFixedFee)} suffix="%" />
           <NumberField label="Phí thanh toán" value={paymentFee} onChange={updateNumber(setPaymentFee)} suffix="%" />
@@ -118,22 +118,22 @@ export default function EcommercePriceCalculator({ onStart, onComplete }: ToolPr
         </div>
       </section>
 
-      <section className="rounded-2xl border border-blue-200 bg-blue-50/70 p-5">
+      <section className="rounded-2xl border border-[#e7cfc4] bg-[#f7ebe6]/60 p-5">
         {valid ? <>
-          <p className="text-sm font-medium text-slate-600">Giá bán tối thiểu để đạt lãi mục tiêu</p>
-          <p className="mt-1 text-3xl font-bold tracking-tight text-blue-950 sm:text-4xl">{money(result.minimum)}</p>
+          <p className="text-sm font-medium text-stone-600">Giá bán tối thiểu để đạt lãi mục tiêu</p>
+          <p className="mt-1 text-3xl font-bold tracking-tight tabular-nums text-stone-950 sm:text-4xl">{money(result.minimum)}</p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-xl bg-white/80 p-3"><p className="text-xs text-slate-500">Giá niêm yết gợi ý (+{percent(parse(markup))})</p><p className="mt-1 text-xl font-bold text-slate-900">{money(suggested)}</p></div>
-            <div className="rounded-xl bg-white/80 p-3"><p className="text-xs text-slate-500">Lãi ròng ước tính tại giá tối thiểu</p><p className="mt-1 text-xl font-bold text-emerald-700">{money(result.net)} <span className="text-sm font-medium">({percent(result.minimum ? result.net / result.minimum * 100 : 0)} giá bán)</span></p></div>
+            <div className="rounded-xl border border-[#e6e1d6] bg-white p-3"><p className="text-xs text-stone-500 tabular-nums">Giá niêm yết gợi ý (+{percent(parse(markup))})</p><p className="mt-1 text-xl font-bold tabular-nums text-stone-950">{money(suggested)}</p></div>
+            <div className="rounded-xl border border-[#e6e1d6] bg-white p-3"><p className="text-xs text-stone-500">Lãi ròng ước tính tại giá tối thiểu</p><p className="mt-1 text-xl font-bold tabular-nums text-[#2c5e46]">{money(result.net)} <span className="text-sm font-medium">({percent(result.minimum ? result.net / result.minimum * 100 : 0)} giá bán)</span></p></div>
           </div>
-        </> : <p className="font-semibold text-rose-700">Nhập giá vốn lớn hơn 0 và đảm bảo tổng phí nhỏ hơn 100% để tính giá.</p>}
+        </> : <p className="font-semibold text-[#a93730]">Nhập giá vốn lớn hơn 0 và đảm bảo tổng phí nhỏ hơn 100% để tính giá.</p>}
       </section>
 
       <section>
-        <h2 className="mb-3 text-base font-bold text-slate-900">Phân tích tại giá bán tối thiểu</h2>
-        <div className="overflow-hidden rounded-xl border border-slate-200">
-          <div className="flex justify-between bg-slate-50 px-4 py-3 text-sm font-semibold"><span>Khoản mục</span><span>Số tiền ước tính</span></div>
-          <div className="divide-y divide-slate-100">
+        <h2 className="mb-3 text-base font-bold text-stone-950">Phân tích tại giá bán tối thiểu</h2>
+        <div className="overflow-hidden rounded-xl border border-[#e6e1d6] bg-white">
+          <div className="flex justify-between bg-[#faf8f4] px-4 py-3 text-sm font-semibold text-stone-800"><span>Khoản mục</span><span>Số tiền ước tính</span></div>
+          <div className="divide-y divide-[#f0ece3]">
             <Row label="Giá vốn" value={money(result.base)} />
             <Row label="Đóng gói / nhân công" value={money(result.pack)} />
             {feeRows.map(([label, amount, rate]) => <Row key={label} label={`${label} (${percent(parse(rate))})`} value={`− ${money(amount)}`} muted />)}
@@ -141,7 +141,7 @@ export default function EcommercePriceCalculator({ onStart, onComplete }: ToolPr
             <Row label="Lợi nhuận ròng ước tính" value={money(result.net)} strong />
           </div>
         </div>
-        <p className="mt-3 text-xs leading-relaxed text-slate-500">Công thức: (giá vốn + đóng gói/nhân công + lãi mục tiêu) ÷ (1 − tổng tỷ lệ phí). Các mức phí và dự phòng hoàn đơn là ước tính theo % giá bán; kết quả chưa gồm quảng cáo, chi phí cố định hoặc các khoản bạn chưa nhập.</p>
+        <p className="mt-3 text-xs leading-relaxed text-stone-500">Công thức: (giá vốn + đóng gói/nhân công + lãi mục tiêu) ÷ (1 − tổng tỷ lệ phí). Các mức phí và dự phòng hoàn đơn là ước tính theo % giá bán; kết quả chưa gồm quảng cáo, chi phí cố định hoặc các khoản bạn chưa nhập.</p>
       </section>
     </div>
   );
@@ -149,15 +149,15 @@ export default function EcommercePriceCalculator({ onStart, onComplete }: ToolPr
 
 function NumberField({ label, value, onChange, suffix, hint }: { label: string; value: string; onChange: (value: string) => void; suffix: string; hint?: string }) {
   return <div className="space-y-2">
-    <label className="block text-sm font-semibold text-slate-700">{label}</label>
-    <div className="flex rounded-xl border border-slate-300 bg-white focus-within:border-blue-500 focus-within:ring-4 focus-within:ring-blue-100">
-      <input type="number" min="0" step="any" value={value} onChange={(e) => onChange(e.target.value)} className="w-full min-w-0 rounded-l-xl px-3 py-3 text-slate-900 focus:outline-none" />
-      <span className="flex items-center rounded-r-xl border-l border-slate-200 bg-slate-50 px-3 text-sm text-slate-500">{suffix}</span>
+    <label className="block text-sm font-semibold text-stone-700">{label}</label>
+    <div className="flex rounded-xl border border-[#dcd5c7] bg-white transition-colors focus-within:border-[#9a462c] focus-within:ring-3 focus-within:ring-[#9a462c]/15">
+      <input type="number" min="0" step="any" value={value} onChange={(e) => onChange(e.target.value)} className="w-full min-w-0 rounded-l-xl px-3 py-3 tabular-nums text-stone-950 focus:outline-none" />
+      <span className="flex items-center rounded-r-xl border-l border-[#e6e1d6] bg-[#faf8f4] px-3 text-sm text-stone-500">{suffix}</span>
     </div>
-    {hint && <p className="text-xs text-slate-500">{hint}</p>}
+    {hint && <p className="text-xs text-stone-500">{hint}</p>}
   </div>;
 }
 
 function Row({ label, value, muted = false, strong = false }: { label: string; value: string; muted?: boolean; strong?: boolean }) {
-  return <div className={`flex justify-between gap-4 px-4 py-3 text-sm ${muted ? "text-slate-600" : "text-slate-800"} ${strong ? "font-bold text-emerald-700" : ""}`}><span>{label}</span><span className="shrink-0 text-right font-semibold">{value}</span></div>;
+  return <div className={`flex justify-between gap-4 px-4 py-3 text-sm ${muted ? "text-stone-600" : "text-stone-800"} ${strong ? "font-bold text-[#2c5e46]" : ""}`}><span>{label}</span><span className="shrink-0 text-right font-semibold tabular-nums">{value}</span></div>;
 }

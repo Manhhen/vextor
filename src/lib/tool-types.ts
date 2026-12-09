@@ -29,8 +29,8 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     description: "Chuẩn hóa Excel VNI/TCVN3, tách họ tên, VietQR hàng loạt, đọc số thành chữ",
     seoIntro:
       "Bộ công cụ chuyên biệt cho dân văn phòng, hành chính nhân sự và kế toán Việt Nam: xử lý dữ liệu Excel/CSV lỗi font, tách họ tên chuẩn tiếng Việt, xuất mã chuyển khoản VietQR hàng loạt và tạo chứng từ nhanh ngay trên trình duyệt.",
-    accentClass: "text-blue-700 bg-blue-50 border-blue-200",
-    badgeClass: "bg-blue-100 text-blue-800",
+    accentClass: "text-[#7b3f2b] bg-[#f6ebe5] border-[#e7cfc4]",
+    badgeClass: "bg-[#f6ebe5] text-[#7b3f2b]",
   },
   {
     id: "finance",
@@ -39,8 +39,8 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     description: "Quy đổi ngoại tệ, tính lương Gross-Net & OT, lãi vay mua nhà/xe, lãi kép",
     seoIntro:
       "Các công cụ tính toán tài chính cá nhân theo quy định và bối cảnh Việt Nam: quy đổi tỷ giá ngoại tệ, tính lương Gross ↔ Net, tiền làm thêm giờ (OT), bảo hiểm, thuế TNCN và bảng dòng tiền trả góp mua nhà, mua xe.",
-    accentClass: "text-emerald-700 bg-emerald-50 border-emerald-200",
-    badgeClass: "bg-emerald-100 text-emerald-800",
+    accentClass: "text-[#2c5e46] bg-[#ebf3ee] border-[#c8ded1]",
+    badgeClass: "bg-[#ebf3ee] text-[#2c5e46]",
   },
   {
     id: "seller",
@@ -49,8 +49,8 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     description: "Tính giá bán Shopee/TikTok/Lazada, ROAS hòa vốn, kiểm tra từ cấm Ads",
     seoIntro:
       "Trợ lý đắc lực cho nhà bán hàng online và nhà sáng tạo nội dung: tính giá bán tối thiểu sau phí sàn Shopee/TikTok Shop/Lazada, tính ROAS hòa vốn và quét từ ngữ vi phạm chính sách quảng cáo trước khi chạy Ads.",
-    accentClass: "text-orange-700 bg-orange-50 border-orange-200",
-    badgeClass: "bg-orange-100 text-orange-800",
+    accentClass: "text-[#8f491d] bg-[#faf0e6] border-[#ead3bb]",
+    badgeClass: "bg-[#faf0e6] text-[#8f491d]",
   },
   {
     id: "image",
@@ -59,8 +59,8 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     description: "Nén ảnh hàng loạt, cắt lưới 3x3, đóng dấu watermark, tạo chữ ký PNG",
     seoIntro:
       "Xử lý ảnh tốc độ cao ngay trên trình duyệt bằng Canvas API: nén dung lượng giữ nét, chuyển sang WebP, cắt ảnh lưới đăng Facebook/Instagram, tạo chữ ký điện tử nền trong suốt và đóng dấu bản quyền hàng loạt.",
-    accentClass: "text-sky-700 bg-sky-50 border-sky-200",
-    badgeClass: "bg-sky-100 text-sky-800",
+    accentClass: "text-[#2d586e] bg-[#ecf3f7] border-[#c9dce6]",
+    badgeClass: "bg-[#ecf3f7] text-[#2d586e]",
   },
   {
     id: "pdf",
@@ -69,8 +69,8 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     description: "Ghép file, tách trang, xoay/xóa trang, ảnh sang PDF bảo mật trên máy",
     seoIntro:
       "Các tiện ích xử lý PDF chạy hoàn toàn cục bộ trên trình duyệt của bạn, không tải tài liệu nhạy cảm lên máy chủ ngoài: ghép nhiều file, tách trang lẻ và tối ưu hồ sơ trực tuyến.",
-    accentClass: "text-rose-700 bg-rose-50 border-rose-200",
-    badgeClass: "bg-rose-100 text-rose-800",
+    accentClass: "text-[#8a3434] bg-[#f9eceb] border-[#e8cac8]",
+    badgeClass: "bg-[#f9eceb] text-[#8a3434]",
   },
   {
     id: "text-data",
@@ -79,8 +79,8 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     description: "Bỏ dấu tiếng Việt, đọc số thành chữ, tạo QR, CSV ↔ JSON, so sánh văn bản",
     seoIntro:
       "Công cụ xử lý văn bản và dữ liệu đa năng hỗ trợ sâu tiếng Việt: bỏ dấu chuẩn chữ đ/Đ, đọc số tiền thành chữ cho hóa đơn hợp đồng, tạo mã QR/VietQR và chuyển đổi định dạng dữ liệu tức thì.",
-    accentClass: "text-indigo-700 bg-indigo-50 border-indigo-200",
-    badgeClass: "bg-indigo-100 text-indigo-800",
+    accentClass: "text-[#4a4775] bg-[#efeff6] border-[#d4d3e6]",
+    badgeClass: "bg-[#efeff6] text-[#4a4775]",
   },
   {
     id: "dev",
@@ -89,8 +89,8 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     description: "JSON formatter, Mock Data Việt Nam, Regex, Base64, JWT, mật khẩu",
     seoIntro:
       "Bộ đồ nghề gọn nhẹ cho lập trình viên và tester: làm đẹp/kiểm tra lỗi JSON, tạo hàng nghìn dòng dữ liệu giả lập chuẩn định dạng Việt Nam (SĐT, họ tên, 63 tỉnh thành), giải mã JWT và kiểm tra Regex.",
-    accentClass: "text-slate-700 bg-slate-100 border-slate-300",
-    badgeClass: "bg-slate-200 text-slate-800",
+    accentClass: "text-[#3f3c38] bg-[#f0ede6] border-[#dad4c9]",
+    badgeClass: "bg-[#f0ede6] text-[#3f3c38]",
   },
   {
     id: "calendar",
@@ -99,8 +99,8 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     description: "Đổi ngày âm dương, đếm ngày làm việc, Pomodoro & tiếng ồn trắng",
     seoIntro:
       "Tra cứu lịch âm dương chuẩn múi giờ Việt Nam (UTC+7), xem Can Chi, tính ngày làm việc và không gian làm việc tập trung với đồng hồ Pomodoro kết hợp trộn âm thanh tiếng ồn trắng.",
-    accentClass: "text-amber-700 bg-amber-50 border-amber-200",
-    badgeClass: "bg-amber-100 text-amber-800",
+    accentClass: "text-[#805517] bg-[#f9f2e4] border-[#e7d6b5]",
+    badgeClass: "bg-[#f9f2e4] text-[#805517]",
   },
   {
     id: "life",
@@ -109,8 +109,8 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     description: "Vòng quay may mắn, chia tiền nhóm, tính BMI/TDEE, điểm GPA, tiền điện",
     seoIntro:
       "Tiện ích thiết thực cho sinh hoạt hằng ngày, lớp học và hội nhóm: vòng quay may mắn livestream/teambuilding, chia tiền nhóm thông minh, tính BMI/TDEE, tính điểm GPA và chi phí sinh hoạt.",
-    accentClass: "text-teal-700 bg-teal-50 border-teal-200",
-    badgeClass: "bg-teal-100 text-teal-800",
+    accentClass: "text-[#275e5a] bg-[#eaf4f2] border-[#c4dfdb]",
+    badgeClass: "bg-[#eaf4f2] text-[#275e5a]",
   },
 ];
 

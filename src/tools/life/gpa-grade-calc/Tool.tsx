@@ -22,8 +22,8 @@ const SAMPLE: Course[] = [
   { id: "sample-4", name: "Tiếng Anh", credits: "3", score: "", letter: "A" },
 ];
 
-const inputClass = "w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-teal-500 focus:ring-4 focus:ring-teal-100";
-const labelClass = "mb-1.5 block text-xs font-semibold text-slate-600";
+const inputClass = "w-full rounded-xl border border-[#dcd5c7] bg-white px-3 py-2.5 text-sm text-stone-950 outline-none transition-colors focus:border-[#9a462c] focus:ring-3 focus:ring-[#9a462c]/15";
+const labelClass = "mb-1.5 block text-xs font-semibold text-stone-600";
 const fmt = (value: number) => Number.isFinite(value) ? value.toFixed(2) : "0.00";
 
 export default function GpaGradeCalcTool({ onStart, onComplete }: ToolProps) {
@@ -113,51 +113,51 @@ export default function GpaGradeCalcTool({ onStart, onComplete }: ToolProps) {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+      <section className="rounded-2xl border border-[#e6e1d6] bg-white p-4 sm:p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div><h2 className="text-lg font-bold text-slate-900">Danh sách môn học</h2><p className="mt-1 text-sm text-slate-500">Nhập điểm hệ 10 hoặc chọn điểm chữ cho từng môn.</p></div>
-          <button type="button" onClick={loadSample} className="rounded-xl bg-teal-50 px-3 py-2 text-sm font-semibold text-teal-800 hover:bg-teal-100">Dữ liệu mẫu sinh viên</button>
+          <div><h2 className="text-lg font-bold text-stone-950">Danh sách môn học</h2><p className="mt-1 text-sm text-stone-500">Nhập điểm hệ 10 hoặc chọn điểm chữ cho từng môn.</p></div>
+          <button type="button" onClick={loadSample} className="rounded-xl border border-[#dcd5c7] bg-white px-3 py-2 text-sm font-semibold text-stone-700 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c]">Dữ liệu mẫu sinh viên</button>
         </div>
         <div className="space-y-3">
           {courses.map((course, index) => (
-            <div key={course.id} className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3 sm:grid-cols-[minmax(130px,1.5fr)_90px_120px_110px_40px] sm:items-end">
+            <div key={course.id} className="grid gap-3 rounded-xl border border-[#e6e1d6] bg-[#faf8f4] p-3 sm:grid-cols-[minmax(130px,1.5fr)_90px_120px_110px_40px] sm:items-end">
               <div><label className={labelClass}>Tên môn học</label><input className={inputClass} value={course.name} placeholder={`Môn học ${index + 1}`} onChange={(e) => updateCourse(course.id, { name: e.target.value })} /></div>
-              <div><label className={labelClass}>Tín chỉ</label><input className={inputClass} type="number" min="0" step="0.5" value={course.credits} onChange={(e) => updateCourse(course.id, { credits: e.target.value })} /></div>
-              <div><label className={labelClass}>Điểm hệ 10</label><input className={inputClass} type="number" min="0" max="10" step="0.1" value={course.letter ? "" : course.score} placeholder="0–10" onChange={(e) => updateCourse(course.id, { score: e.target.value, letter: "" })} /></div>
+              <div><label className={labelClass}>Tín chỉ</label><input className={`${inputClass} tabular-nums`} type="number" min="0" step="0.5" value={course.credits} onChange={(e) => updateCourse(course.id, { credits: e.target.value })} /></div>
+              <div><label className={labelClass}>Điểm hệ 10</label><input className={`${inputClass} tabular-nums`} type="number" min="0" max="10" step="0.1" value={course.letter ? "" : course.score} placeholder="0–10" onChange={(e) => updateCourse(course.id, { score: e.target.value, letter: "" })} /></div>
               <div><label className={labelClass}>Hoặc điểm chữ</label><select className={inputClass} value={course.letter} onChange={(e) => updateCourse(course.id, { letter: e.target.value as LetterGrade | "" })}><option value="">Chọn điểm</option>{Object.keys(GRADE_POINTS).map((grade) => <option key={grade} value={grade}>{grade}</option>)}</select></div>
-              <button type="button" aria-label={`Xóa môn ${index + 1}`} onClick={() => { onStart(); setCourses((items) => items.filter((item) => item.id !== course.id)); }} className="flex h-10 items-center justify-center rounded-lg text-slate-500 hover:bg-rose-50 hover:text-rose-600"><Trash2 className="h-4 w-4" /></button>
+              <button type="button" aria-label={`Xóa môn ${index + 1}`} onClick={() => { onStart(); setCourses((items) => items.filter((item) => item.id !== course.id)); }} className="flex h-10 items-center justify-center rounded-lg text-stone-500 transition-colors hover:bg-[#fdf0ef] hover:text-[#a93730]"><Trash2 className="h-4 w-4" /></button>
             </div>
           ))}
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
-          <button type="button" onClick={addCourse} className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:border-teal-400"><Plus className="h-4 w-4" />Thêm môn học</button>
-          <button type="button" onClick={saveQuick} className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Lưu nhanh</button>
-          <button type="button" onClick={downloadData} className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"><Download className="h-4 w-4" />Tải dữ liệu</button>
-          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"><Upload className="h-4 w-4" />Tải dữ liệu lên<input type="file" accept="application/json,.json" className="hidden" onChange={(e) => { void uploadData(e.target.files?.[0]); e.currentTarget.value = ""; }} /></label>
+          <button type="button" onClick={addCourse} className="inline-flex items-center gap-1.5 rounded-xl bg-[#9a462c] px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#7f3822]"><Plus className="h-4 w-4" />Thêm môn học</button>
+          <button type="button" onClick={saveQuick} className="rounded-xl border border-[#dcd5c7] bg-white px-3 py-2 text-sm font-semibold text-stone-700 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c]">Lưu nhanh</button>
+          <button type="button" onClick={downloadData} className="inline-flex items-center gap-1.5 rounded-xl border border-[#dcd5c7] bg-white px-3 py-2 text-sm font-semibold text-stone-700 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c]"><Download className="h-4 w-4" />Tải dữ liệu</button>
+          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#dcd5c7] bg-white px-3 py-2 text-sm font-semibold text-stone-700 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c]"><Upload className="h-4 w-4" />Tải dữ liệu lên<input type="file" accept="application/json,.json" className="hidden" onChange={(e) => { void uploadData(e.target.files?.[0]); e.currentTarget.value = ""; }} /></label>
         </div>
-        {notice && <p role="status" className="mt-3 text-sm text-teal-700">{notice}</p>}
+        {notice && <p role="status" className="mt-3 text-sm font-medium text-[#2c5e46]">{notice}</p>}
       </section>
 
       <section aria-live="polite" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[
-          { label: "GPA hệ 4", value: fmt(results.gpa4), detail: "Thang điểm 4" },
-          { label: "Điểm trung bình hệ 10", value: fmt(results.average10), detail: "Thang điểm 10" },
-          { label: "Tổng số tín chỉ", value: fmt(results.credits), detail: "Tín chỉ hợp lệ" },
-          { label: "Xếp loại học lực", value: results.standing, detail: "Theo GPA hệ 4" },
-        ].map((item) => <div key={item.label} className="rounded-2xl border border-teal-100 bg-teal-50/70 p-4"><p className="text-xs font-semibold text-teal-800">{item.label}</p><p className="mt-2 text-2xl font-bold tracking-tight text-slate-950">{item.value}</p><p className="mt-1 text-xs text-slate-500">{item.detail}</p></div>)}
+          { label: "GPA hệ 4", value: fmt(results.gpa4), detail: "Thang điểm 4", highlight: true },
+          { label: "Điểm trung bình hệ 10", value: fmt(results.average10), detail: "Thang điểm 10", highlight: false },
+          { label: "Tổng số tín chỉ", value: fmt(results.credits), detail: "Tín chỉ hợp lệ", highlight: false },
+          { label: "Xếp loại học lực", value: results.standing, detail: "Theo GPA hệ 4", highlight: false },
+        ].map((item) => <div key={item.label} className={`rounded-2xl border p-4 ${item.highlight ? "border-[#e7cfc4] bg-[#f7ebe6]/60" : "border-[#e6e1d6] bg-[#f7f4ee]"}`}><p className={`text-xs font-semibold ${item.highlight ? "text-[#7b3f2b]" : "text-stone-600"}`}>{item.label}</p><p className="mt-2 text-2xl font-bold tracking-tight text-stone-950 tabular-nums">{item.value}</p><p className="mt-1 text-xs text-stone-500">{item.detail}</p></div>)}
       </section>
 
-      <section className="rounded-2xl border border-blue-200 bg-blue-50/60 p-4 sm:p-5">
-        <div className="mb-4"><h2 className="text-lg font-bold text-slate-900">Tính GPA mục tiêu</h2><p className="mt-1 text-sm text-slate-600">Ước tính GPA trung bình cần đạt trong kỳ tới để chạm mục tiêu tích lũy.</p></div>
+      <section className="rounded-2xl border border-[#e6dccb] bg-[#f7f3ea] p-4 sm:p-5">
+        <div className="mb-4"><h2 className="text-lg font-bold text-stone-950">Tính GPA mục tiêu</h2><p className="mt-1 text-sm text-stone-600">Ước tính GPA trung bình cần đạt trong kỳ tới để chạm mục tiêu tích lũy.</p></div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {[["Số tín chỉ đã tích lũy", creditsDone, setCreditsDone, "0"], ["GPA hiện tại (hệ 4)", currentGpa, setCurrentGpa, "Ví dụ 3.10"], ["GPA mục tiêu", targetGpa, setTargetGpa, "Ví dụ 3.40"], ["Tín chỉ kỳ tới", nextCredits, setNextCredits, "Ví dụ 15"]].map(([label, value, setter, placeholder]) => <label key={label as string}><span className={labelClass}>{label as string}</span><input className={inputClass} type="number" min="0" step="0.01" value={value as string} placeholder={placeholder as string} onChange={(e) => { onStart(); (setter as (value: string) => void)(e.target.value); }} /></label>)}
+          {[["Số tín chỉ đã tích lũy", creditsDone, setCreditsDone, "0"], ["GPA hiện tại (hệ 4)", currentGpa, setCurrentGpa, "Ví dụ 3.10"], ["GPA mục tiêu", targetGpa, setTargetGpa, "Ví dụ 3.40"], ["Tín chỉ kỳ tới", nextCredits, setNextCredits, "Ví dụ 15"]].map(([label, value, setter, placeholder]) => <label key={label as string}><span className={labelClass}>{label as string}</span><input className={`${inputClass} tabular-nums`} type="number" min="0" step="0.01" value={value as string} placeholder={placeholder as string} onChange={(e) => { onStart(); (setter as (value: string) => void)(e.target.value); }} /></label>)}
         </div>
-        <div className="mt-4 rounded-xl bg-white p-4">
-          {!goal && <p className="text-sm text-slate-500">Nhập các giá trị hợp lệ để xem kết quả.</p>}
-          {goal !== null && <><p className="text-sm text-slate-600">GPA kỳ tới cần đạt (thang 4)</p><p className="mt-1 text-3xl font-bold text-blue-900">{fmt(goal)}</p><p className="mt-1 text-sm text-slate-600">{goal > 4 ? "Mục tiêu này chưa thể đạt trong một kỳ với thang GPA tối đa 4.0." : goal < 0 ? "Bạn đã vượt mục tiêu theo dữ liệu hiện tại." : "Đây là mức GPA trung bình cần đạt trong kỳ tới."}</p></>}
+        <div className="mt-4 rounded-xl border border-[#e6e1d6] bg-white p-4">
+          {!goal && <p className="text-sm text-stone-500">Nhập các giá trị hợp lệ để xem kết quả.</p>}
+          {goal !== null && <><p className="text-sm text-stone-600">GPA kỳ tới cần đạt (thang 4)</p><p className="mt-1 text-3xl font-bold text-[#9a462c] tabular-nums">{fmt(goal)}</p><p className="mt-1 text-sm text-stone-600">{goal > 4 ? "Mục tiêu này chưa thể đạt trong một kỳ với thang GPA tối đa 4.0." : goal < 0 ? "Bạn đã vượt mục tiêu theo dữ liệu hiện tại." : "Đây là mức GPA trung bình cần đạt trong kỳ tới."}</p></>}
         </div>
       </section>
-      <p className="text-xs leading-relaxed text-slate-500">Bảng quy đổi điểm chữ và ngưỡng xếp loại mang tính tham khảo; hãy đối chiếu quy chế đào tạo của trường bạn.</p>
+      <p className="text-xs leading-relaxed text-stone-500">Bảng quy đổi điểm chữ và ngưỡng xếp loại mang tính tham khảo; hãy đối chiếu quy chế đào tạo của trường bạn.</p>
     </div>
   );
 }

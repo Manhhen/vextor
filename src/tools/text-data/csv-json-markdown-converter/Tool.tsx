@@ -210,11 +210,11 @@ export default function CsvJsonMarkdownConverter({ onStart, onComplete }: ToolPr
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl bg-slate-100 p-1" role="tablist" aria-label="Chọn công cụ">
-          <button type="button" role="tab" aria-selected={tab === "data"} onClick={() => setTab("data")} className={`rounded-lg px-3 py-2 text-sm font-semibold ${tab === "data" ? "bg-white text-blue-700 shadow-sm" : "text-slate-600"}`}>JSON ↔ CSV / Excel</button>
-          <button type="button" role="tab" aria-selected={tab === "markdown"} onClick={() => setTab("markdown")} className={`rounded-lg px-3 py-2 text-sm font-semibold ${tab === "markdown" ? "bg-white text-blue-700 shadow-sm" : "text-slate-600"}`}>Markdown ↔ HTML & In PDF</button>
+        <div className="inline-flex rounded-xl bg-[#f2efe7] p-1" role="tablist" aria-label="Chọn công cụ">
+          <button type="button" role="tab" aria-selected={tab === "data"} onClick={() => setTab("data")} className={`rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${tab === "data" ? "bg-white text-stone-950 shadow-xs" : "text-stone-600 hover:text-stone-900"}`}>JSON ↔ CSV / Excel</button>
+          <button type="button" role="tab" aria-selected={tab === "markdown"} onClick={() => setTab("markdown")} className={`rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${tab === "markdown" ? "bg-white text-stone-950 shadow-xs" : "text-stone-600 hover:text-stone-900"}`}>Markdown ↔ HTML & In PDF</button>
         </div>
-        <button type="button" onClick={useSample} className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Dữ liệu mẫu</button>
+        <button type="button" onClick={useSample} className="rounded-lg border border-[#dcd5c7] bg-white px-3 py-2 text-sm font-semibold text-stone-700 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c]">Dữ liệu mẫu</button>
       </div>
 
       {tab === "data" ? (
@@ -222,44 +222,44 @@ export default function CsvJsonMarkdownConverter({ onStart, onComplete }: ToolPr
           <div className="grid gap-4 lg:grid-cols-2">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <label htmlFor="data-input" className="text-sm font-semibold text-slate-700">Dán JSON mảng object hoặc CSV</label>
-                <select aria-label="Định dạng đầu vào" value={inputType} onChange={(event) => parseText(input, event.target.value as "json" | "csv")} className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs">
+                <label htmlFor="data-input" className="text-sm font-semibold text-stone-700">Dán JSON mảng object hoặc CSV</label>
+                <select aria-label="Định dạng đầu vào" value={inputType} onChange={(event) => parseText(input, event.target.value as "json" | "csv")} className="rounded-lg border border-[#dcd5c7] bg-white px-2 py-1.5 text-xs text-stone-800 focus:border-[#9a462c] focus:outline-none">
                   <option value="json">JSON</option><option value="csv">CSV</option>
                 </select>
               </div>
-              <textarea id="data-input" value={input} onChange={(event) => parseText(event.target.value)} spellCheck={false} className="h-64 w-full rounded-xl border border-slate-300 p-3 font-mono text-xs leading-5 text-slate-800 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-100" />
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"><FileUp className="h-4 w-4" /> Tải JSON, CSV hoặc XLSX<input type="file" accept=".json,.csv,.xlsx,application/json,text/csv" onChange={(event) => void loadFile(event.target.files?.[0])} className="sr-only" /></label>
+              <textarea id="data-input" value={input} onChange={(event) => parseText(event.target.value)} spellCheck={false} className="h-64 w-full rounded-xl border border-[#dcd5c7] bg-white p-3 font-mono text-xs leading-5 text-stone-900 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15" />
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#dcd5c7] bg-white px-3 py-2 text-sm font-semibold text-stone-700 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c]"><FileUp className="h-4 w-4" /> Tải JSON, CSV hoặc XLSX<input type="file" accept=".json,.csv,.xlsx,application/json,text/csv" onChange={(event) => void loadFile(event.target.files?.[0])} className="sr-only" /></label>
             </div>
             <div className="space-y-2">
-              <div className="flex items-center justify-between"><h3 className="text-sm font-semibold text-slate-700">Bảng xem trước</h3><span className="text-xs text-slate-500">{rows.length} dòng · {headers.length} cột</span></div>
-              {dataError ? <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">{dataError}</div> : (
-                <div className="h-64 overflow-auto rounded-xl border border-slate-200">
-                  {headers.length ? <table className="min-w-full border-collapse text-left text-xs"><thead className="sticky top-0 bg-slate-100"><tr>{headers.map((header) => <th key={header} className="whitespace-nowrap border-b border-slate-200 px-3 py-2 font-semibold text-slate-700">{header}</th>)}</tr></thead><tbody>{rows.slice(0, 100).map((row, index) => <tr key={index} className="even:bg-slate-50">{headers.map((header) => <td key={header} className="max-w-56 border-b border-slate-100 px-3 py-2 text-slate-700">{String(row[header] ?? "")}</td>)}</tr>)}</tbody></table> : <div className="flex h-full flex-col items-center justify-center gap-2 text-sm text-slate-400"><Table2 className="h-6 w-6" />Dữ liệu chưa có dòng để hiển thị</div>}
+              <div className="flex items-center justify-between"><h3 className="text-sm font-semibold text-stone-700">Bảng xem trước</h3><span className="text-xs tabular-nums text-stone-500">{rows.length} dòng · {headers.length} cột</span></div>
+              {dataError ? <div role="alert" className="rounded-xl border border-[#ecc8c5] bg-[#fdf0ef] p-3 text-sm text-[#a93730]">{dataError}</div> : (
+                <div className="h-64 overflow-auto rounded-xl border border-[#e6e1d6] bg-white">
+                  {headers.length ? <table className="min-w-full border-collapse text-left text-xs"><thead className="sticky top-0 bg-[#f2efe7]"><tr>{headers.map((header) => <th key={header} className="whitespace-nowrap border-b border-[#e6e1d6] px-3 py-2 font-semibold text-stone-800">{header}</th>)}</tr></thead><tbody>{rows.slice(0, 100).map((row, index) => <tr key={index} className="even:bg-[#faf8f4]">{headers.map((header) => <td key={header} className="max-w-56 border-b border-[#f2efe7] px-3 py-2 text-stone-700">{String(row[header] ?? "")}</td>)}</tr>)}</tbody></table> : <div className="flex h-full flex-col items-center justify-center gap-2 text-sm text-stone-400"><Table2 className="h-6 w-6" />Dữ liệu chưa có dòng để hiển thị</div>}
                 </div>
               )}
-              <p className="text-xs text-slate-500">Hiển thị tối đa 100 dòng đầu trong bảng.</p>
+              <p className="text-xs text-stone-500">Hiển thị tối đa 100 dòng đầu trong bảng.</p>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
-            <span className="mr-1 text-sm font-semibold text-slate-700">Tải về:</span>
-            {([ ["json", "JSON"], ["csv", "CSV · UTF-8"], ["xlsx", "Excel XLSX"] ] as const).map(([format, label]) => <button key={format} type="button" disabled={!rows.length} onClick={() => exportData(format)} className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"><Download className="h-4 w-4" />{label}</button>)}
+          <div className="flex flex-wrap items-center gap-2 border-t border-[#e6e1d6] pt-4">
+            <span className="mr-1 text-sm font-semibold text-stone-700">Tải về:</span>
+            {([ ["json", "JSON"], ["csv", "CSV · UTF-8"], ["xlsx", "Excel XLSX"] ] as const).map(([format, label]) => <button key={format} type="button" disabled={!rows.length} onClick={() => exportData(format)} className="inline-flex items-center gap-1.5 rounded-lg bg-[#9a462c] px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#7f3822] disabled:cursor-not-allowed disabled:opacity-50"><Download className="h-4 w-4" />{label}</button>)}
           </div>
         </div>
       ) : (
         <div className="grid gap-4 lg:grid-cols-2">
-          <div className="space-y-2"><label htmlFor="markdown-input" className="text-sm font-semibold text-slate-700">Nội dung Markdown</label><textarea id="markdown-input" value={markdown} onChange={(event) => { onStart(); setMarkdown(event.target.value); onComplete(); }} spellCheck={false} className="h-80 w-full rounded-xl border border-slate-300 p-3 font-mono text-sm leading-6 text-slate-800 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-100" /><p className="text-xs text-slate-500">Hỗ trợ tiêu đề, danh sách, in đậm, in nghiêng, liên kết, trích dẫn và khối mã.</p></div>
-          <div className="space-y-2"><div className="flex items-center justify-between"><h3 className="text-sm font-semibold text-slate-700">Xem trước</h3><span className="text-xs text-slate-500">HTML</span></div><div className="markdown-preview h-80 overflow-auto rounded-xl border border-slate-200 bg-white p-4" dangerouslySetInnerHTML={{ __html: html }} /><div className="flex flex-wrap gap-2"><button type="button" onClick={() => void copyHtml()} className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700">{copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}{copied ? "Đã sao chép HTML" : "Sao chép HTML"}</button><button type="button" onClick={() => { onStart(); window.print(); onComplete(); }} className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"><Printer className="h-4 w-4" />In thành PDF</button></div></div>
+          <div className="space-y-2"><label htmlFor="markdown-input" className="text-sm font-semibold text-stone-700">Nội dung Markdown</label><textarea id="markdown-input" value={markdown} onChange={(event) => { onStart(); setMarkdown(event.target.value); onComplete(); }} spellCheck={false} className="h-80 w-full rounded-xl border border-[#dcd5c7] bg-white p-3 font-mono text-sm leading-6 text-stone-900 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15" /><p className="text-xs text-stone-500">Hỗ trợ tiêu đề, danh sách, in đậm, in nghiêng, liên kết, trích dẫn và khối mã.</p></div>
+          <div className="space-y-2"><div className="flex items-center justify-between"><h3 className="text-sm font-semibold text-stone-700">Xem trước</h3><span className="text-xs text-stone-500">HTML</span></div><div className="markdown-preview h-80 overflow-auto rounded-xl border border-[#e6e1d6] bg-white p-4" dangerouslySetInnerHTML={{ __html: html }} /><div className="flex flex-wrap gap-2"><button type="button" onClick={() => void copyHtml()} className="inline-flex items-center gap-2 rounded-lg bg-[#9a462c] px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#7f3822]">{copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}{copied ? "Đã sao chép HTML" : "Sao chép HTML"}</button><button type="button" onClick={() => { onStart(); window.print(); onComplete(); }} className="inline-flex items-center gap-2 rounded-lg border border-[#dcd5c7] bg-white px-3 py-2 text-sm font-semibold text-stone-700 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c]"><Printer className="h-4 w-4" />In thành PDF</button></div></div>
         </div>
       )}
       <style jsx global>{`
-        .markdown-preview h1,.markdown-preview h2,.markdown-preview h3 { margin: .65em 0 .35em; font-weight: 700; color: #0f172a; }
+        .markdown-preview h1,.markdown-preview h2,.markdown-preview h3 { margin: .65em 0 .35em; font-weight: 700; color: #1c1917; }
         .markdown-preview h1 { font-size: 1.6rem; } .markdown-preview h2 { font-size: 1.3rem; } .markdown-preview h3 { font-size: 1.1rem; }
-        .markdown-preview p { margin: .7em 0; line-height: 1.65; color: #334155; }
-        .markdown-preview ul,.markdown-preview ol { margin: .7em 0; padding-left: 1.5rem; color: #334155; list-style: disc; }
-        .markdown-preview ol { list-style: decimal; } .markdown-preview a { color: #2563eb; text-decoration: underline; }
-        .markdown-preview blockquote { margin: .8em 0; border-left: 3px solid #93c5fd; padding-left: .8rem; color: #475569; }
-        .markdown-preview code { border-radius: .25rem; background: #f1f5f9; padding: .1rem .25rem; font-family: ui-monospace, monospace; }
-        .markdown-preview pre { overflow: auto; border-radius: .5rem; background: #0f172a; padding: .8rem; color: #e2e8f0; }
+        .markdown-preview p { margin: .7em 0; line-height: 1.65; color: #44403c; }
+        .markdown-preview ul,.markdown-preview ol { margin: .7em 0; padding-left: 1.5rem; color: #44403c; list-style: disc; }
+        .markdown-preview ol { list-style: decimal; } .markdown-preview a { color: #9a462c; text-decoration: underline; }
+        .markdown-preview blockquote { margin: .8em 0; border-left: 3px solid #cfa899; padding-left: .8rem; color: #57534e; }
+        .markdown-preview code { border-radius: .25rem; background: #f2efe7; padding: .1rem .25rem; font-family: ui-monospace, monospace; color: #1c1917; }
+        .markdown-preview pre { overflow: auto; border-radius: .5rem; background: #1c1917; padding: .8rem; color: #f5f2eb; }
         @media print { body * { visibility: hidden; } .markdown-preview,.markdown-preview * { visibility: visible; } .markdown-preview { position: absolute; inset: 0; width: 100%; height: auto !important; overflow: visible !important; border: 0 !important; } }
       `}</style>
     </div>

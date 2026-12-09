@@ -42,6 +42,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  webpack(config) {
+    // Worktree builds use Webpack. The same Tailwind loader accepts both bundlers' APIs.
+    config.module.rules.push({
+      test: /[\\/]globals\.css$/,
+      enforce: "pre",
+      loader: "@tailwindcss/turbopack",
+    });
+    return config;
+  },
   async headers() {
     return [
       {

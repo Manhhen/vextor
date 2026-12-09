@@ -1,11 +1,35 @@
-@import "tailwindcss";
+@import "tailwindcss" source("../");
 
 @theme inline {
   --font-sans: var(--font-sans-vn), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-mono-code), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-editorial), Georgia, serif;
+}
+
+:root {
+  --vextor-bg: #faf8f3;
+  --vextor-surface: #ffffff;
+  --vextor-cream: #f2efe7;
+  --vextor-border: #e6e1d6;
+  --vextor-ink: #1c1917;
+  --vextor-muted: #57534e;
+  --vextor-accent: #a4371c;
+  --vextor-accent-hover: #7f3822;
 }
 
 body {
-  background-color: #f8fafc;
-  color: #0f172a;
+  background-color: var(--vextor-bg);
+  color: var(--vextor-ink);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+::selection {
+  background-color: #f3dfd6;
+  color: #1c1917;
+}
+
+button:enabled,
+select:enabled,
+summary {
+  cursor: pointer;
 }

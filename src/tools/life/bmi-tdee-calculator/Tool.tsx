@@ -33,8 +33,8 @@ function Field({
 }) {
   return (
     <label className="block space-y-2">
-      <span className="text-sm font-semibold text-slate-700">{label}</span>
-      <span className="flex items-center rounded-xl border border-slate-300 bg-white focus-within:border-teal-500 focus-within:ring-4 focus-within:ring-teal-100">
+      <span className="text-sm font-semibold text-stone-700">{label}</span>
+      <span className="flex items-center rounded-xl border border-[#dcd5c7] bg-white focus-within:border-[#9a462c] focus-within:ring-3 focus-within:ring-[#9a462c]/15">
         <input
           type="number"
           inputMode="decimal"
@@ -43,10 +43,10 @@ function Field({
           step="any"
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          className="min-w-0 flex-1 rounded-l-xl px-4 py-3 text-base font-semibold text-slate-950 focus:outline-none"
+          className="min-w-0 flex-1 rounded-l-xl px-4 py-3 text-base font-semibold text-stone-950 tabular-nums focus:outline-none"
           aria-label={`${label} (${unit})`}
         />
-        <span className="px-4 text-sm text-slate-500">{unit}</span>
+        <span className="px-4 text-sm text-stone-500">{unit}</span>
       </span>
     </label>
   );
@@ -140,15 +140,15 @@ export default function BmiTdeeCalculator({ onStart, onComplete }: ToolProps) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-teal-50 px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#e6e1d6] bg-[#f7f4ee] px-4 py-3">
         <div>
-          <p className="text-sm font-bold text-teal-950">Thông tin của bạn</p>
-          <p className="mt-0.5 text-xs text-teal-800">Kết quả cập nhật ngay khi bạn thay đổi dữ liệu.</p>
+          <p className="text-sm font-bold text-stone-950">Thông tin của bạn</p>
+          <p className="mt-0.5 text-xs text-stone-600">Kết quả cập nhật ngay khi bạn thay đổi dữ liệu.</p>
         </div>
         <button
           type="button"
           onClick={applySample}
-          className="rounded-lg border border-teal-200 bg-white px-3 py-2 text-xs font-semibold text-teal-800 transition hover:bg-teal-100"
+          className="rounded-lg border border-[#dcd5c7] bg-white px-3 py-2 text-xs font-semibold text-stone-700 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c]"
         >
           Dữ liệu mẫu
         </button>
@@ -156,11 +156,11 @@ export default function BmiTdeeCalculator({ onStart, onComplete }: ToolProps) {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block space-y-2">
-          <span className="text-sm font-semibold text-slate-700">Giới tính</span>
+          <span className="text-sm font-semibold text-stone-700">Giới tính</span>
           <select
             value={sex}
             onChange={(event) => { onStart(); setSex(event.target.value as Sex); }}
-            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 focus:border-teal-500 focus:ring-4 focus:ring-teal-100 focus:outline-none"
+            className="w-full rounded-xl border border-[#dcd5c7] bg-white px-4 py-3 text-sm font-medium text-stone-950 focus:border-[#9a462c] focus:ring-3 focus:ring-[#9a462c]/15 focus:outline-none"
           >
             <option value="male">Nam</option>
             <option value="female">Nữ</option>
@@ -172,14 +172,14 @@ export default function BmiTdeeCalculator({ onStart, onComplete }: ToolProps) {
       </div>
 
       <label className="block space-y-2">
-        <span className="text-sm font-semibold text-slate-700">Mức độ vận động</span>
+        <span className="text-sm font-semibold text-stone-700">Mức độ vận động</span>
         <select
           value={activityIndex}
           onChange={(event) => { onStart(); setActivityIndex(Number(event.target.value)); }}
-          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 focus:border-teal-500 focus:ring-4 focus:ring-teal-100 focus:outline-none"
+          className="w-full rounded-xl border border-[#dcd5c7] bg-white px-4 py-3 text-sm text-stone-950 focus:border-[#9a462c] focus:ring-3 focus:ring-[#9a462c]/15 focus:outline-none"
         >
           {ACTIVITY_LEVELS.map((level, index) => (
-            <option key={level.factor} value={index}>{level.label} — {level.detail}</option>
+            <option key={level.factor} value={index}>{level.label} · {level.detail}</option>
           ))}
         </select>
       </label>
@@ -187,38 +187,38 @@ export default function BmiTdeeCalculator({ onStart, onComplete }: ToolProps) {
       {result ? (
         <>
           <section aria-label="Kết quả BMI và calo" className="grid gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl border border-teal-200 bg-teal-50 p-5">
-              <p className="text-xs font-semibold uppercase tracking-wide text-teal-800">Chỉ số BMI</p>
-              <p className="mt-2 text-3xl font-bold text-teal-950">{decimalFormat.format(result.bmi)}</p>
-              <p className="mt-1 text-sm font-semibold text-teal-800">{bmiClass} · Châu Á</p>
-              <p className="mt-1 text-xs text-slate-600">WHO: {whoClass}</p>
+            <div className="rounded-2xl border border-[#e7cfc4] bg-[#f7ebe6]/60 p-5">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#7b3f2b]">Chỉ số BMI</p>
+              <p className="mt-2 text-3xl font-bold text-stone-950 tabular-nums">{decimalFormat.format(result.bmi)}</p>
+              <p className="mt-1 text-sm font-semibold text-[#9a462c]">{bmiClass} · Châu Á</p>
+              <p className="mt-1 text-xs text-stone-600">WHO: {whoClass}</p>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">BMR · Chuyển hóa cơ bản</p>
-              <p className="mt-2 text-3xl font-bold text-slate-950">{numberFormat.format(result.bmr)}</p>
-              <p className="mt-1 text-sm text-slate-600">kcal/ngày · Mifflin–St Jeor</p>
+            <div className="rounded-2xl border border-[#e6e1d6] bg-white p-5">
+              <p className="text-xs font-semibold uppercase tracking-wide text-stone-500">BMR · Chuyển hóa cơ bản</p>
+              <p className="mt-2 text-3xl font-bold text-stone-950 tabular-nums">{numberFormat.format(result.bmr)}</p>
+              <p className="mt-1 text-sm text-stone-600">kcal/ngày · Mifflin–St Jeor</p>
             </div>
-            <div className="rounded-2xl border border-blue-200 bg-blue-50 p-5">
-              <p className="text-xs font-semibold uppercase tracking-wide text-blue-800">TDEE · Calo duy trì</p>
-              <p className="mt-2 text-3xl font-bold text-blue-950">{numberFormat.format(result.tdee)}</p>
-              <p className="mt-1 text-sm text-blue-800">kcal/ngày với mức vận động đã chọn</p>
+            <div className="rounded-2xl border border-[#e6dccb] bg-[#f7f3ea] p-5">
+              <p className="text-xs font-semibold uppercase tracking-wide text-stone-700">TDEE · Calo duy trì</p>
+              <p className="mt-2 text-3xl font-bold text-stone-950 tabular-nums">{numberFormat.format(result.tdee)}</p>
+              <p className="mt-1 text-sm text-stone-600">kcal/ngày với mức vận động đã chọn</p>
             </div>
           </section>
 
-          <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
-            <span className="font-semibold">Khoảng cân nặng tham khảo:</span>{" "}
+          <div className="rounded-xl border border-[#e6e1d6] bg-[#faf8f4] px-4 py-3 text-sm text-stone-700 tabular-nums">
+            <span className="font-semibold text-stone-950">Khoảng cân nặng tham khảo:</span>{" "}
             {decimalFormat.format(result.idealMin)}–{decimalFormat.format(result.idealMax)} kg
-            <span className="text-slate-500"> (BMI 18,5–22,9 theo ngưỡng Châu Á)</span>
+            <span className="text-stone-500"> (BMI 18,5–22,9 theo ngưỡng Châu Á)</span>
           </div>
 
           <section>
             <div className="mb-3">
-              <h2 className="text-base font-bold text-slate-900">Calo và macro theo mục tiêu</h2>
-              <p className="mt-1 text-xs text-slate-500">Macro tham khảo: 30% protein · 45% carb · 25% fat.</p>
+              <h2 className="text-base font-bold text-stone-950">Calo và macro theo mục tiêu</h2>
+              <p className="mt-1 text-xs text-stone-500">Macro tham khảo: 30% protein · 45% carb · 25% fat.</p>
             </div>
-            <div className="overflow-x-auto rounded-xl border border-slate-200">
+            <div className="overflow-x-auto rounded-xl border border-[#e6e1d6] bg-white">
               <table className="w-full min-w-[640px] text-left text-sm">
-                <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                <thead className="bg-[#f7f4ee] text-xs uppercase tracking-wide text-stone-600">
                   <tr>
                     <th className="px-4 py-3 font-semibold">Mục tiêu</th>
                     <th className="px-4 py-3 text-right font-semibold">Calo/ngày</th>
@@ -227,26 +227,26 @@ export default function BmiTdeeCalculator({ onStart, onComplete }: ToolProps) {
                     <th className="px-4 py-3 text-right font-semibold">Fat</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[#efebe2]">
                   {goals.map((goal) => (
-                    <tr key={goal.label} className={goal.adjustment === 0 ? "bg-teal-50/70" : "bg-white"}>
-                      <th scope="row" className="px-4 py-3 font-semibold text-slate-800">{goal.label}</th>
-                      <td className="px-4 py-3 text-right font-bold text-slate-900">{numberFormat.format(goal.calories)} kcal</td>
-                      <td className="px-4 py-3 text-right text-slate-700">{goal.protein} g</td>
-                      <td className="px-4 py-3 text-right text-slate-700">{goal.carbs} g</td>
-                      <td className="px-4 py-3 text-right text-slate-700">{goal.fat} g</td>
+                    <tr key={goal.label} className={goal.adjustment === 0 ? "bg-[#f7ebe6]/45" : "bg-white"}>
+                      <th scope="row" className="px-4 py-3 font-semibold text-stone-900">{goal.label}</th>
+                      <td className="px-4 py-3 text-right font-bold text-stone-950 tabular-nums">{numberFormat.format(goal.calories)} kcal</td>
+                      <td className="px-4 py-3 text-right text-stone-700 tabular-nums">{goal.protein} g</td>
+                      <td className="px-4 py-3 text-right text-stone-700 tabular-nums">{goal.carbs} g</td>
+                      <td className="px-4 py-3 text-right text-stone-700 tabular-nums">{goal.fat} g</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
           </section>
-          <p className="text-xs leading-relaxed text-slate-500">
+          <p className="text-xs leading-relaxed text-stone-500">
             Đây là ước tính tham khảo dựa trên công thức Mifflin–St Jeor và hệ số vận động. Nhu cầu thực tế có thể khác nhau; hãy điều chỉnh theo sức khỏe và tư vấn chuyên môn khi cần.
           </p>
         </>
       ) : (
-        <div role="status" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <div role="status" className="rounded-xl border border-[#e7d6b5] bg-[#fbf4e7] px-4 py-3 text-sm text-[#805517]">
           Vui lòng nhập tuổi từ 1–120, chiều cao từ 80–250 cm và cân nặng từ 20–350 kg để xem kết quả.
         </div>
       )}

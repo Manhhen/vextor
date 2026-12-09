@@ -108,12 +108,12 @@ export default function QrCodeGeneratorTool({ onStart, onComplete }: ToolProps) 
   };
 
   const inputClass =
-    "w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100";
-  const labelClass = "mb-1.5 block text-sm font-semibold text-slate-700";
+    "w-full rounded-xl border border-[#dcd5c7] bg-white px-3.5 py-3 text-sm text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-[#9a462c] focus:ring-3 focus:ring-[#9a462c]/15";
+  const labelClass = "mb-1.5 block text-sm font-semibold text-stone-700";
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap gap-2 rounded-2xl bg-slate-100 p-1.5">
+      <div className="flex flex-wrap gap-2 rounded-2xl bg-[#f2efe7] p-1.5">
         {([
           ["text", "Link / Văn bản"],
           ["wifi", "Wi-Fi"],
@@ -126,8 +126,8 @@ export default function QrCodeGeneratorTool({ onStart, onComplete }: ToolProps) 
               onStart();
               setTab(id);
             }}
-            className={`flex-1 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
-              tab === id ? "bg-white text-blue-700 shadow-sm" : "text-slate-600 hover:text-slate-900"
+            className={`flex-1 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${
+              tab === id ? "bg-white text-stone-950 shadow-xs" : "text-stone-600 hover:text-stone-900"
             }`}
           >
             {title}
@@ -146,7 +146,7 @@ export default function QrCodeGeneratorTool({ onStart, onComplete }: ToolProps) 
             placeholder="Dán URL hoặc nhập nội dung bất kỳ..."
             className={inputClass}
           />
-          <button type="button" onClick={() => { onStart(); setText("https://viettools.vn"); }} className="text-sm font-semibold text-blue-600 hover:underline">
+          <button type="button" onClick={() => { onStart(); setText("https://viettools.vn"); }} className="text-sm font-semibold text-[#9a462c] hover:underline">
             Dùng dữ liệu mẫu
           </button>
         </div>
@@ -169,7 +169,7 @@ export default function QrCodeGeneratorTool({ onStart, onComplete }: ToolProps) 
             <input id="wifi-password" value={password} disabled={security === "Không mật khẩu"} onChange={(event) => { onStart(); setPassword(event.target.value); }} className={inputClass} placeholder="Mật khẩu Wi-Fi" />
           </div>
           <div className="sm:col-span-2">
-            <button type="button" onClick={() => { onStart(); setSsid("Wi-Fi nhà mình"); setPassword("matkhau123"); setSecurity("WPA"); }} className="text-sm font-semibold text-blue-600 hover:underline">
+            <button type="button" onClick={() => { onStart(); setSsid("Wi-Fi nhà mình"); setPassword("matkhau123"); setSecurity("WPA"); }} className="text-sm font-semibold text-[#9a462c] hover:underline">
               Dùng dữ liệu mẫu
             </button>
           </div>
@@ -201,45 +201,45 @@ export default function QrCodeGeneratorTool({ onStart, onComplete }: ToolProps) 
             <input id="vietqr-info" value={addInfo} onChange={(event) => { onStart(); setAddInfo(event.target.value); }} className={inputClass} placeholder="Ví dụ: Thanh toan don hang" />
           </div>
           <div className="sm:col-span-2">
-            <button type="button" onClick={() => { onStart(); setBank("VCB"); setAccount("0123456789"); setAmount("100000"); setAddInfo("Thanh toan mau"); setAccountName(""); }} className="text-sm font-semibold text-blue-600 hover:underline">
+            <button type="button" onClick={() => { onStart(); setBank("VCB"); setAccount("0123456789"); setAmount("100000"); setAddInfo("Thanh toan mau"); setAccountName(""); }} className="text-sm font-semibold text-[#9a462c] hover:underline">
               Dùng dữ liệu mẫu
             </button>
-            <p className="mt-2 text-xs leading-5 text-slate-500">Ảnh VietQR được tải từ VietQR. Kiểm tra kỹ ngân hàng và số tài khoản trước khi dùng để nhận tiền.</p>
+            <p className="mt-2 text-xs leading-5 text-stone-500">Ảnh VietQR được tải từ VietQR. Kiểm tra kỹ ngân hàng và số tài khoản trước khi dùng để nhận tiền.</p>
           </div>
         </div>
       )}
 
       {tab !== "vietqr" && (
-        <div className="grid gap-4 rounded-2xl border border-slate-200 p-4 sm:grid-cols-3">
+        <div className="grid gap-4 rounded-2xl border border-[#e6e1d6] bg-white p-4 sm:grid-cols-3">
           <div>
             <label className={labelClass} htmlFor="qr-dark">Màu mã QR</label>
-            <input id="qr-dark" type="color" value={darkColor} onChange={(event) => { onStart(); setDarkColor(event.target.value); }} className="h-11 w-full cursor-pointer rounded-lg border border-slate-300 bg-white p-1" />
+            <input id="qr-dark" type="color" value={darkColor} onChange={(event) => { onStart(); setDarkColor(event.target.value); }} className="h-11 w-full cursor-pointer rounded-lg border border-[#dcd5c7] bg-white p-1" />
           </div>
           <div>
             <label className={labelClass} htmlFor="qr-light">Màu nền</label>
-            <input id="qr-light" type="color" value={lightColor} onChange={(event) => { onStart(); setLightColor(event.target.value); }} className="h-11 w-full cursor-pointer rounded-lg border border-slate-300 bg-white p-1" />
+            <input id="qr-light" type="color" value={lightColor} onChange={(event) => { onStart(); setLightColor(event.target.value); }} className="h-11 w-full cursor-pointer rounded-lg border border-[#dcd5c7] bg-white p-1" />
           </div>
           <div>
-            <label className={labelClass} htmlFor="qr-size">Kích thước: {size}px</label>
-            <input id="qr-size" type="range" min="160" max="640" step="32" value={size} onChange={(event) => { onStart(); setSize(Number(event.target.value)); }} className="mt-3 w-full accent-blue-600" />
+            <label className={labelClass} htmlFor="qr-size">Kích thước: <span className="tabular-nums">{size}px</span></label>
+            <input id="qr-size" type="range" min="160" max="640" step="32" value={size} onChange={(event) => { onStart(); setSize(Number(event.target.value)); }} className="mt-3 w-full accent-[#9a462c]" />
           </div>
         </div>
       )}
 
-      {error && qrValue && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
+      {error && qrValue && <p role="alert" className="rounded-xl border border-[#ecc8c5] bg-[#fdf0ef] px-4 py-3 text-sm text-[#a93730]">{error}</p>}
 
-      <div className="grid gap-5 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-[1fr_auto] sm:items-center sm:p-6">
-        <div className="flex min-h-56 items-center justify-center rounded-xl bg-white p-4">
+      <div className="grid gap-5 rounded-2xl border border-[#e6e1d6] bg-[#f7f4ee] p-4 sm:grid-cols-[1fr_auto] sm:items-center sm:p-6">
+        <div className="flex min-h-56 items-center justify-center rounded-xl border border-[#e6e1d6] bg-white p-4">
           {tab === "vietqr" ? (
-            vietQrUrl ? <img src={vietQrUrl} alt="Mã QR chuyển khoản VietQR" className="max-h-80 max-w-full object-contain" onLoad={onComplete} /> : <p className="text-center text-sm text-slate-500">Nhập số tài khoản để tạo VietQR.</p>
-          ) : qrValue && pngUrl ? <img src={pngUrl} alt="Mã QR vừa tạo" className="h-auto max-w-full" style={{ width: size }} /> : <p className="text-center text-sm text-slate-500">Nhập nội dung để xem mã QR.</p>}
+            vietQrUrl ? <img src={vietQrUrl} alt="Mã QR chuyển khoản VietQR" className="max-h-80 max-w-full object-contain" onLoad={onComplete} /> : <p className="text-center text-sm text-stone-500">Nhập số tài khoản để tạo VietQR.</p>
+          ) : qrValue && pngUrl ? <img src={pngUrl} alt="Mã QR vừa tạo" className="h-auto max-w-full" style={{ width: size }} /> : <p className="text-center text-sm text-stone-500">Nhập nội dung để xem mã QR.</p>}
         </div>
         <div className="flex flex-col gap-2 sm:min-w-40">
           {tab === "vietqr" ? (
-            <button type="button" disabled={!vietQrUrl} onClick={() => { onStart(); if (vietQrUrl) downloadUrl(vietQrUrl, "vietqr-chuyen-khoan.png"); onComplete(); }} className="rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50">Tải ảnh VietQR</button>
+            <button type="button" disabled={!vietQrUrl} onClick={() => { onStart(); if (vietQrUrl) downloadUrl(vietQrUrl, "vietqr-chuyen-khoan.png"); onComplete(); }} className="rounded-xl bg-[#9a462c] px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#7f3822] disabled:cursor-not-allowed disabled:opacity-50">Tải ảnh VietQR</button>
           ) : <>
-            <button type="button" disabled={!pngUrl} onClick={() => handleDownload("png")} className="rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50">Tải PNG</button>
-            <button type="button" disabled={!svg} onClick={() => handleDownload("svg")} className="rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50">Tải SVG</button>
+            <button type="button" disabled={!pngUrl} onClick={() => handleDownload("png")} className="rounded-xl bg-[#9a462c] px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#7f3822] disabled:cursor-not-allowed disabled:opacity-50">Tải PNG</button>
+            <button type="button" disabled={!svg} onClick={() => handleDownload("svg")} className="rounded-xl border border-[#dcd5c7] bg-white px-4 py-3 text-sm font-bold text-stone-700 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c] disabled:cursor-not-allowed disabled:opacity-50">Tải SVG</button>
           </>}
         </div>
       </div>

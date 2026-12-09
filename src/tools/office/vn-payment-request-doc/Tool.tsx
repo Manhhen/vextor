@@ -68,9 +68,9 @@ function Field({ label, value, onChange, placeholder = "Nhập thông tin", type
 }) {
   return (
     <label className="block space-y-1.5">
-      <span className="text-sm font-medium text-slate-700">{label}</span>
+      <span className="text-sm font-medium text-stone-700">{label}</span>
       <input type={type} value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder}
-        className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+        className="w-full rounded-lg border border-[#dcd5c7] bg-white px-3 py-2.5 text-sm text-stone-950 placeholder:text-stone-400 outline-none transition-colors focus:border-[#9a462c] focus:ring-3 focus:ring-[#9a462c]/15" />
     </label>
   );
 }
@@ -130,18 +130,18 @@ export default function VnPaymentRequestDoc({ onStart, onComplete }: ToolProps) 
         }
       `}</style>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
+      <section className="rounded-2xl border border-[#e6e1d6] bg-white p-4 sm:p-6">
         <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="text-lg font-bold text-slate-900">Soạn biểu mẫu hành chính</h2>
-            <p className="mt-1 text-sm text-slate-500">Chọn mẫu, nhập thông tin rồi xem bản A4 trước khi in.</p>
+            <h2 className="text-lg font-bold text-stone-950">Soạn biểu mẫu hành chính</h2>
+            <p className="mt-1 text-sm text-stone-500">Chọn mẫu, nhập thông tin rồi xem bản A4 trước khi in.</p>
           </div>
-          <button onClick={loadSample} className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-100">Điền dữ liệu mẫu</button>
+          <button onClick={loadSample} className="rounded-lg border border-[#e7cfc4] bg-[#f7ebe6]/60 px-3 py-2 text-sm font-semibold text-[#7b3f2b] transition-colors hover:bg-[#f7ebe6]">Điền dữ liệu mẫu</button>
         </div>
         <div className="mb-5 grid gap-2 sm:grid-cols-3" role="tablist" aria-label="Chọn loại biểu mẫu">
           {([["payment", "Đề nghị thanh toán"], ["handover", "Biên bản bàn giao"], ["lease", "Hợp đồng thuê nhà"]] as [Template, string][]).map(([value, label]) => (
             <button key={value} role="tab" aria-selected={template === value} onClick={() => { onStart(); setTemplate(value); }}
-              className={`rounded-lg border px-3 py-2.5 text-sm font-semibold transition ${template === value ? "border-blue-600 bg-blue-600 text-white" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`}>{label}</button>
+              className={`rounded-lg border px-3 py-2.5 text-sm font-semibold transition-colors ${template === value ? "border-[#9a462c] bg-[#9a462c] text-white" : "border-[#dcd5c7] bg-[#faf8f4] text-stone-700 hover:border-[#cfa899] hover:text-[#9a462c]"}`}>{label}</button>
           ))}
         </div>
 
@@ -157,7 +157,7 @@ export default function VnPaymentRequestDoc({ onStart, onComplete }: ToolProps) 
             <Field label="Bên giao" value={data.person} onChange={(v) => update("person", v)} />
             <Field label="Bên nhận" value={data.receiver} onChange={(v) => update("receiver", v)} />
             <Field label="Thời gian bàn giao" value={data.handoverDate} onChange={(v) => update("handoverDate", v)} />
-            <p className="self-end pb-2 text-xs text-slate-500">Ghi rõ tình trạng thực tế của từng tài sản hoặc hồ sơ.</p>
+            <p className="self-end pb-2 text-xs text-stone-500">Ghi rõ tình trạng thực tế của từng tài sản hoặc hồ sơ.</p>
           </>}
           {template === "lease" && <>
             <Field label="Bên A (bên cho thuê)" value={data.partyA} onChange={(v) => update("partyA", v)} />
@@ -171,16 +171,16 @@ export default function VnPaymentRequestDoc({ onStart, onComplete }: ToolProps) 
 
         {template !== "lease" && <div className="mt-6">
           <div className="mb-3 flex items-center justify-between gap-3">
-            <div><h3 className="font-bold text-slate-900">Danh sách {template === "payment" ? "khoản chi" : "hạng mục bàn giao"}</h3><p className="text-xs text-slate-500">{template === "payment" ? "Thành tiền tự tính theo số lượng × đơn giá." : "Điền số lượng và tình trạng lúc bàn giao."}</p></div>
-            <button onClick={() => { onStart(); setRows((current) => [...current, { ...EMPTY_ROW }]); }} className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"><Plus className="h-4 w-4" />Thêm dòng</button>
+            <div><h3 className="font-bold text-stone-950">Danh sách {template === "payment" ? "khoản chi" : "hạng mục bàn giao"}</h3><p className="text-xs text-stone-500">{template === "payment" ? "Thành tiền tự tính theo số lượng × đơn giá." : "Điền số lượng và tình trạng lúc bàn giao."}</p></div>
+            <button onClick={() => { onStart(); setRows((current) => [...current, { ...EMPTY_ROW }]); }} className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#dcd5c7] bg-white px-3 py-2 text-sm font-semibold text-stone-700 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c]"><Plus className="h-4 w-4" />Thêm dòng</button>
           </div>
           <div className="space-y-3">
-            {rows.map((row, index) => <div key={index} className="grid gap-2 rounded-xl border border-slate-200 p-3 sm:grid-cols-12">
-              <input aria-label="Tên hạng mục" placeholder="Tên hạng mục" value={row.name} onChange={(e) => updateRow(index, "name", e.target.value)} className="rounded-lg border border-slate-300 px-3 py-2 text-sm sm:col-span-4" />
-              <input aria-label="Số lượng" type="number" min="0" placeholder="Số lượng" value={row.quantity} onChange={(e) => updateRow(index, "quantity", e.target.value)} className="rounded-lg border border-slate-300 px-3 py-2 text-sm sm:col-span-2" />
-              <input aria-label="Đơn vị" placeholder="Đơn vị" value={row.unit} onChange={(e) => updateRow(index, "unit", e.target.value)} className="rounded-lg border border-slate-300 px-3 py-2 text-sm sm:col-span-2" />
-              {template === "payment" ? <input aria-label="Đơn giá" type="number" min="0" placeholder="Đơn giá (đồng)" value={row.price} onChange={(e) => updateRow(index, "price", e.target.value)} className="rounded-lg border border-slate-300 px-3 py-2 text-sm sm:col-span-3" /> : <input aria-label="Tình trạng" placeholder="Tình trạng" value={row.condition} onChange={(e) => updateRow(index, "condition", e.target.value)} className="rounded-lg border border-slate-300 px-3 py-2 text-sm sm:col-span-3" />}
-              <button aria-label="Xóa dòng" onClick={() => { onStart(); setRows((current) => current.filter((_, i) => i !== index)); }} className="justify-self-end rounded-lg p-2 text-slate-500 hover:bg-red-50 hover:text-red-600"><Trash2 className="h-4 w-4" /></button>
+            {rows.map((row, index) => <div key={index} className="grid gap-2 rounded-xl border border-[#e6e1d6] bg-[#faf8f4] p-3 sm:grid-cols-12">
+              <input aria-label="Tên hạng mục" placeholder="Tên hạng mục" value={row.name} onChange={(e) => updateRow(index, "name", e.target.value)} className="rounded-lg border border-[#dcd5c7] bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15 sm:col-span-4" />
+              <input aria-label="Số lượng" type="number" min="0" placeholder="Số lượng" value={row.quantity} onChange={(e) => updateRow(index, "quantity", e.target.value)} className="rounded-lg border border-[#dcd5c7] bg-white px-3 py-2 text-sm tabular-nums text-stone-900 placeholder:text-stone-400 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15 sm:col-span-2" />
+              <input aria-label="Đơn vị" placeholder="Đơn vị" value={row.unit} onChange={(e) => updateRow(index, "unit", e.target.value)} className="rounded-lg border border-[#dcd5c7] bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15 sm:col-span-2" />
+              {template === "payment" ? <input aria-label="Đơn giá" type="number" min="0" placeholder="Đơn giá (đồng)" value={row.price} onChange={(e) => updateRow(index, "price", e.target.value)} className="rounded-lg border border-[#dcd5c7] bg-white px-3 py-2 text-sm tabular-nums text-stone-900 placeholder:text-stone-400 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15 sm:col-span-3" /> : <input aria-label="Tình trạng" placeholder="Tình trạng" value={row.condition} onChange={(e) => updateRow(index, "condition", e.target.value)} className="rounded-lg border border-[#dcd5c7] bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15 sm:col-span-3" />}
+              <button aria-label="Xóa dòng" onClick={() => { onStart(); setRows((current) => current.filter((_, i) => i !== index)); }} className="justify-self-end rounded-lg p-2 text-stone-500 transition-colors hover:bg-[#fdf0ef] hover:text-[#a93730]"><Trash2 className="h-4 w-4" /></button>
             </div>)}
           </div>
         </div>}
@@ -188,10 +188,10 @@ export default function VnPaymentRequestDoc({ onStart, onComplete }: ToolProps) 
 
       <section>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-          <div><h2 className="text-lg font-bold text-slate-900">Xem trước khổ giấy A4</h2><p className="text-sm text-slate-500">Bản in chỉ gồm nội dung văn bản, được căn lề phù hợp khổ A4.</p></div>
-          <button onClick={printDocument} className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700"><Printer className="h-4 w-4" />In / Lưu thành PDF</button>
+          <div><h2 className="text-lg font-bold text-stone-950">Xem trước khổ giấy A4</h2><p className="text-sm text-stone-500">Bản in chỉ gồm nội dung văn bản, được căn lề phù hợp khổ A4.</p></div>
+          <button onClick={printDocument} className="inline-flex items-center gap-2 rounded-lg bg-[#9a462c] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#7f3822]"><Printer className="h-4 w-4" />In / Lưu thành PDF</button>
         </div>
-        <article id="payment-doc-print" className="mx-auto min-h-[297mm] w-full max-w-[210mm] border border-slate-200 bg-white px-8 py-10 text-[13px] leading-relaxed text-black shadow-lg sm:px-14 sm:py-12">
+        <article id="payment-doc-print" className="mx-auto min-h-[297mm] w-full max-w-[210mm] border border-[#dcd5c7] bg-white px-8 py-10 text-[13px] leading-relaxed text-black sm:px-14 sm:py-12">
           <header className="grid grid-cols-2 gap-5 text-center text-[11px] font-bold leading-snug">
             <div><p>{template === "lease" ? "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM" : "TÊN CƠ QUAN / ĐƠN VỊ"}</p><p className="mt-1">________________________</p></div>
             <div><p>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</p><p className="mt-1">Độc lập - Tự do - Hạnh phúc</p><p className="mt-1">________________________</p></div>
@@ -204,8 +204,8 @@ export default function VnPaymentRequestDoc({ onStart, onComplete }: ToolProps) 
             <p className="mt-2">Đề nghị thanh toán các khoản chi với lý do: {data.reason || "................................"}</p>
             <table className="mt-4 w-full border-collapse text-left text-xs">
               <thead><tr>{["STT", "Nội dung", "Số lượng", "Đơn vị", "Đơn giá", "Thành tiền"].map((x) => <th key={x} className="border border-black p-1.5 text-center">{x}</th>)}</tr></thead>
-              <tbody>{rows.map((row, index) => <tr key={index}><td className="border border-black p-1.5 text-center">{index + 1}</td><td className="border border-black p-1.5">{row.name || " "}</td><td className="border border-black p-1.5 text-center">{row.quantity}</td><td className="border border-black p-1.5 text-center">{row.unit}</td><td className="border border-black p-1.5 text-right">{money(Number(row.price) || 0)}</td><td className="border border-black p-1.5 text-right">{money((Number(row.quantity) || 0) * (Number(row.price) || 0))}</td></tr>)}
-                <tr><td colSpan={5} className="border border-black p-1.5 text-right font-bold">Tổng cộng</td><td className="border border-black p-1.5 text-right font-bold">{money(total)} đồng</td></tr></tbody>
+              <tbody>{rows.map((row, index) => <tr key={index}><td className="border border-black p-1.5 text-center tabular-nums">{index + 1}</td><td className="border border-black p-1.5">{row.name || " "}</td><td className="border border-black p-1.5 text-center tabular-nums">{row.quantity}</td><td className="border border-black p-1.5 text-center">{row.unit}</td><td className="border border-black p-1.5 text-right tabular-nums">{money(Number(row.price) || 0)}</td><td className="border border-black p-1.5 text-right tabular-nums">{money((Number(row.quantity) || 0) * (Number(row.price) || 0))}</td></tr>)}
+                <tr><td colSpan={5} className="border border-black p-1.5 text-right font-bold">Tổng cộng</td><td className="border border-black p-1.5 text-right font-bold tabular-nums">{money(total)} đồng</td></tr></tbody>
             </table>
             <p className="mt-3"><strong>Số tiền bằng chữ:</strong> {amountInWords(total)}.</p>
           </>}

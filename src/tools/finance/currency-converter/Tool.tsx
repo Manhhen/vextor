@@ -165,11 +165,11 @@ export default function CurrencyConverterTool({ onStart, onComplete }: ToolProps
   return (
     <div className="space-y-6">
       {/* Status bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 px-4 py-2.5 text-xs text-slate-600">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#e6e1d6] bg-[#faf8f4] px-4 py-2.5 text-xs text-stone-600">
         <div className="flex items-center gap-2">
           <span
             className={`inline-block h-2 w-2 rounded-full ${
-              rateSource === "live" ? "bg-emerald-500" : "bg-amber-500"
+              rateSource === "live" ? "bg-[#2d6a4f]" : "bg-[#b47b2b]"
             }`}
           />
           <span>{updatedLabel}</span>
@@ -178,7 +178,7 @@ export default function CurrencyConverterTool({ onStart, onComplete }: ToolProps
           type="button"
           onClick={() => void fetchRates()}
           disabled={loadingRates}
-          className="inline-flex items-center gap-1 font-semibold text-blue-600 hover:underline disabled:opacity-50"
+          className="inline-flex items-center gap-1 font-semibold text-[#9a462c] transition-colors hover:text-[#7f3822] hover:underline disabled:opacity-50"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loadingRates ? "animate-spin" : ""}`} />
           <span>Làm mới tỷ giá</span>
@@ -188,15 +188,15 @@ export default function CurrencyConverterTool({ onStart, onComplete }: ToolProps
       {/* Main inputs */}
       <div className="grid gap-4 md:grid-cols-[1fr_auto_1fr] md:items-end">
         <div className="space-y-2">
-          <label className="block text-sm font-semibold text-slate-700">Số tiền cần đổi</label>
-          <div className="flex rounded-xl border border-slate-300 bg-white focus-within:border-blue-500 focus-within:ring-4 focus-within:ring-blue-100">
+          <label className="block text-sm font-semibold text-stone-700">Số tiền cần đổi</label>
+          <div className="flex rounded-xl border border-[#dcd5c7] bg-white transition-colors focus-within:border-[#9a462c] focus-within:ring-3 focus-within:ring-[#9a462c]/15">
             <input
               type="number"
               min="0"
               step="any"
               value={amountInput}
               onChange={(e) => handleAmountChange(e.target.value)}
-              className="w-full rounded-l-xl px-4 py-3 text-lg font-bold text-slate-950 focus:outline-none"
+              className="w-full rounded-l-xl px-4 py-3 text-lg font-bold tabular-nums text-stone-950 placeholder:text-stone-400 focus:outline-none"
               placeholder="Nhập số tiền..."
             />
             <select
@@ -207,11 +207,11 @@ export default function CurrencyConverterTool({ onStart, onComplete }: ToolProps
                 setCustomRateInput("");
               }}
               aria-label="Tiền tệ nguồn"
-              className="rounded-r-xl border-l border-slate-200 bg-slate-50 px-3 py-3 text-sm font-semibold text-slate-800 focus:outline-none"
+              className="rounded-r-xl border-l border-[#e6e1d6] bg-[#faf8f4] px-3 py-3 text-sm font-semibold text-stone-800 focus:outline-none"
             >
               {CURRENCIES.map((c) => (
                 <option key={c.code} value={c.code}>
-                  {c.code} — {c.name}
+                  {c.code} · {c.name}
                 </option>
               ))}
             </select>
@@ -222,13 +222,13 @@ export default function CurrencyConverterTool({ onStart, onComplete }: ToolProps
           type="button"
           onClick={handleSwap}
           aria-label="Đảo chiều tiền tệ"
-          className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 shadow-sm transition hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700"
+          className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-[#dcd5c7] bg-white text-stone-700 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c]"
         >
           <ArrowLeftRight className="h-4 w-4" />
         </button>
 
         <div className="space-y-2">
-          <label className="block text-sm font-semibold text-slate-700">Đổi sang</label>
+          <label className="block text-sm font-semibold text-stone-700">Đổi sang</label>
           <select
             value={to}
             onChange={(e) => {
@@ -237,11 +237,11 @@ export default function CurrencyConverterTool({ onStart, onComplete }: ToolProps
               setCustomRateInput("");
             }}
             aria-label="Tiền tệ đích"
-            className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3.5 text-sm font-semibold text-slate-800 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:outline-none"
+            className="w-full rounded-xl border border-[#dcd5c7] bg-[#faf8f4] px-4 py-3.5 text-sm font-semibold text-stone-800 transition-colors focus:border-[#9a462c] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15"
           >
             {CURRENCIES.map((c) => (
               <option key={c.code} value={c.code}>
-                {c.code} — {c.name}
+                {c.code} · {c.name}
               </option>
             ))}
           </select>
@@ -250,13 +250,13 @@ export default function CurrencyConverterTool({ onStart, onComplete }: ToolProps
 
       {/* Quick chips */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-medium text-slate-500">Chọn nhanh:</span>
+        <span className="text-xs font-medium text-stone-500">Chọn nhanh:</span>
         {QUICK_AMOUNTS.map((val) => (
           <button
             key={val}
             type="button"
             onClick={() => handleAmountChange(String(val))}
-            className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
+            className="rounded-lg border border-[#e6e1d6] bg-[#faf8f4] px-2.5 py-1 text-xs font-semibold tabular-nums text-stone-700 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c]"
           >
             {new Intl.NumberFormat("vi-VN").format(val)}
           </button>
@@ -264,16 +264,16 @@ export default function CurrencyConverterTool({ onStart, onComplete }: ToolProps
       </div>
 
       {/* Result box */}
-      <div className="rounded-2xl border border-blue-200 bg-blue-50/70 p-5">
+      <div className="rounded-2xl border border-[#e7cfc4] bg-[#f7ebe6]/60 p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="text-sm text-slate-600">
+            <div className="text-sm tabular-nums text-stone-600">
               {formatMoney(numericAmount, from)} {from} =
             </div>
-            <div className="mt-1 text-3xl font-bold tracking-tight text-blue-950 sm:text-4xl">
-              {formatMoney(converted, to)} <span className="text-xl text-blue-700">{to}</span>
+            <div className="mt-1 text-3xl font-bold tracking-tight tabular-nums text-stone-950 sm:text-4xl">
+              {formatMoney(converted, to)} <span className="text-xl text-[#9a462c]">{to}</span>
             </div>
-            <div className="mt-2 text-xs text-slate-600">
+            <div className="mt-2 text-xs tabular-nums text-stone-600">
               1 {from} = {formatMoney(effectiveUnitRate, to)} {to}
             </div>
           </div>
@@ -281,7 +281,7 @@ export default function CurrencyConverterTool({ onStart, onComplete }: ToolProps
           <button
             type="button"
             onClick={() => void handleCopy()}
-            className="inline-flex items-center justify-center gap-1.5 self-start rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 sm:self-center"
+            className="inline-flex items-center justify-center gap-1.5 self-start rounded-xl bg-[#9a462c] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#7f3822] sm:self-center"
           >
             {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
             <span>{copied ? "Đã sao chép" : "Sao chép kết quả"}</span>
@@ -290,13 +290,13 @@ export default function CurrencyConverterTool({ onStart, onComplete }: ToolProps
       </div>
 
       {/* Custom Rate Override */}
-      <div className="rounded-xl border border-slate-200 p-4">
+      <div className="rounded-xl border border-[#e6e1d6] bg-white p-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="text-sm font-semibold text-slate-800">
+            <div className="text-sm font-semibold text-stone-800">
               Tự nhập tỷ giá riêng (tùy chọn)
             </div>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-stone-500">
               Nhập giá 1 {from} bằng bao nhiêu {to} nếu muốn tính theo tỷ giá ngân hàng thực tế.
             </p>
           </div>
@@ -314,13 +314,13 @@ export default function CurrencyConverterTool({ onStart, onComplete }: ToolProps
                 (rates[to] ?? 1) / (rates[from] ?? 1),
                 to
               )}`}
-              className="w-44 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none"
+              className="w-44 rounded-lg border border-[#dcd5c7] bg-white px-3 py-2 text-sm tabular-nums text-stone-900 placeholder:text-stone-400 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15"
             />
             {customRateInput && (
               <button
                 type="button"
                 onClick={() => setCustomRateInput("")}
-                className="text-xs font-semibold text-slate-500 hover:text-slate-800"
+                className="text-xs font-semibold text-stone-500 hover:text-stone-800"
               >
                 Xóa
               </button>
@@ -331,19 +331,19 @@ export default function CurrencyConverterTool({ onStart, onComplete }: ToolProps
 
       {/* Quick Reference Table */}
       <div>
-        <h3 className="mb-2.5 text-sm font-bold text-slate-800">
+        <h3 className="mb-2.5 text-sm font-bold text-stone-800">
           Bảng quy đổi nhanh {from} → {to}
         </h3>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {[1, 5, 10, 20, 50, 100, 500, 1000].map((unit) => (
             <div
               key={unit}
-              className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs"
+              className="flex items-center justify-between rounded-xl border border-[#e6e1d6] bg-[#faf8f4] px-3 py-2 text-xs"
             >
-              <span className="font-semibold text-slate-700">
+              <span className="font-semibold tabular-nums text-stone-700">
                 {unit} {from}
               </span>
-              <span className="font-mono font-semibold text-slate-900">
+              <span className="font-mono font-semibold tabular-nums text-stone-900">
                 {formatMoney(unit * effectiveUnitRate, to)} {to}
               </span>
             </div>

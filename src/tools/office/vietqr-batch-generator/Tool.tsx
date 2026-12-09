@@ -90,51 +90,51 @@ export default function VietQrBatchGenerator({ onStart, onComplete }: ToolProps)
 
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
-        <div className="mb-4 flex items-center gap-2 text-base font-bold text-slate-900"><QrCode className="h-5 w-5 text-blue-600" />Tài khoản nhận chung</div>
+      <section className="rounded-2xl border border-[#e6e1d6] bg-white p-4 sm:p-5">
+        <div className="mb-4 flex items-center gap-2 text-base font-bold text-stone-950"><QrCode className="h-5 w-5 text-[#9a462c]" />Tài khoản nhận chung</div>
         <div className="grid gap-4 sm:grid-cols-3">
-          <label className="space-y-1.5 text-sm font-semibold text-slate-700">Ngân hàng
-            <select value={bank} onChange={(e) => { onStart(); setBank(e.target.value); }} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-3 font-normal focus:border-blue-500 focus:outline-none">
+          <label className="space-y-1.5 text-sm font-semibold text-stone-700">Ngân hàng
+            <select value={bank} onChange={(e) => { onStart(); setBank(e.target.value); }} className="w-full rounded-xl border border-[#dcd5c7] bg-white px-3 py-3 font-normal text-stone-900 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15">
               {BANKS.map(([code, name], index) => <option key={`${code}-${index}`} value={code}>{name}</option>)}
             </select>
           </label>
-          <label className="space-y-1.5 text-sm font-semibold text-slate-700">Số tài khoản
-            <input value={account} onChange={(e) => { onStart(); setAccount(e.target.value); }} placeholder="Nhập số tài khoản" className="w-full rounded-xl border border-slate-300 px-3 py-3 font-normal focus:border-blue-500 focus:outline-none" />
+          <label className="space-y-1.5 text-sm font-semibold text-stone-700">Số tài khoản
+            <input value={account} onChange={(e) => { onStart(); setAccount(e.target.value); }} placeholder="Nhập số tài khoản" className="w-full rounded-xl border border-[#dcd5c7] bg-white px-3 py-3 font-normal tabular-nums text-stone-900 placeholder:text-stone-400 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15" />
           </label>
-          <label className="space-y-1.5 text-sm font-semibold text-slate-700">Tên chủ tài khoản
-            <input value={accountName} onChange={(e) => { onStart(); setAccountName(e.target.value); }} placeholder="Ví dụ: NGUYEN VAN A" className="w-full rounded-xl border border-slate-300 px-3 py-3 font-normal focus:border-blue-500 focus:outline-none" />
+          <label className="space-y-1.5 text-sm font-semibold text-stone-700">Tên chủ tài khoản
+            <input value={accountName} onChange={(e) => { onStart(); setAccountName(e.target.value); }} placeholder="Ví dụ: NGUYEN VAN A" className="w-full rounded-xl border border-[#dcd5c7] bg-white px-3 py-3 font-normal text-stone-900 placeholder:text-stone-400 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15" />
           </label>
         </div>
       </section>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+      <section className="rounded-2xl border border-[#e6e1d6] bg-white p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div><h2 className="font-bold text-slate-900">Danh sách cần tạo QR</h2><p className="mt-1 text-xs text-slate-500">Mỗi dòng: Tên người/Mã đơn | Số tiền | Nội dung CK</p></div>
+          <div><h2 className="font-bold text-stone-950">Danh sách cần tạo QR</h2><p className="mt-1 text-xs text-stone-500">Mỗi dòng: Tên người/Mã đơn | Số tiền | Nội dung CK</p></div>
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => { onStart(); setText(SAMPLE); }} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Dữ liệu mẫu</button>
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"><Upload className="h-3.5 w-3.5" />Tải Excel/CSV<input type="file" accept=".xlsx,.xls,.csv" className="sr-only" onChange={(e) => void loadFile(e.target.files?.[0])} /></label>
+            <button type="button" onClick={() => { onStart(); setText(SAMPLE); }} className="rounded-lg border border-[#dcd5c7] bg-white px-3 py-2 text-xs font-semibold text-stone-700 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c]">Dữ liệu mẫu</button>
+            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#dcd5c7] bg-white px-3 py-2 text-xs font-semibold text-stone-700 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c]"><Upload className="h-3.5 w-3.5" />Tải Excel/CSV<input type="file" accept=".xlsx,.xls,.csv" className="sr-only" onChange={(e) => void loadFile(e.target.files?.[0])} /></label>
           </div>
         </div>
-        <textarea value={text} onChange={(e) => { onStart(); setText(e.target.value); }} rows={6} spellCheck={false} className="mt-4 w-full rounded-xl border border-slate-300 p-3 font-mono text-sm text-slate-800 focus:border-blue-500 focus:outline-none" placeholder="Nguyen Van A | 350000 | Thu quy thang 12" />
-        <div className="mt-2 flex items-center gap-2 text-xs text-slate-500"><FileSpreadsheet className="h-4 w-4" />Đã nhận diện <strong className="text-slate-800">{rows.length}</strong> dòng hợp lệ. Excel đọc ba cột đầu theo thứ tự trên.</div>
+        <textarea value={text} onChange={(e) => { onStart(); setText(e.target.value); }} rows={6} spellCheck={false} className="mt-4 w-full rounded-xl border border-[#dcd5c7] bg-[#faf8f4] p-3 font-mono text-sm text-stone-800 placeholder:text-stone-400 focus:border-[#9a462c] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15" placeholder="Nguyen Van A | 350000 | Thu quy thang 12" />
+        <div className="mt-2 flex items-center gap-2 text-xs text-stone-500"><FileSpreadsheet className="h-4 w-4 text-stone-400" />Đã nhận diện <strong className="tabular-nums text-stone-900">{rows.length}</strong> dòng hợp lệ. Excel đọc ba cột đầu theo thứ tự trên.</div>
       </section>
 
       <div className="flex flex-wrap gap-3 print:hidden">
-        <button type="button" disabled={!ready || !rows.length || busy} onClick={() => void downloadZip()} className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white shadow-sm hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"><Download className="h-4 w-4" />{busy ? "Đang đóng gói…" : "Tải toàn bộ ảnh PNG dạng ZIP"}</button>
-        <button type="button" disabled={!ready || !rows.length} onClick={() => { onStart(); window.print(); onComplete(); }} className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-50"><Printer className="h-4 w-4" />In phiếu thu QR</button>
-        {!ready && <span className="self-center text-xs text-amber-700">Nhập số tài khoản để tạo mã.</span>}
+        <button type="button" disabled={!ready || !rows.length || busy} onClick={() => void downloadZip()} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#9a462c] px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#7f3822] disabled:cursor-not-allowed disabled:opacity-50"><Download className="h-4 w-4" />{busy ? "Đang đóng gói…" : "Tải toàn bộ ảnh PNG dạng ZIP"}</button>
+        <button type="button" disabled={!ready || !rows.length} onClick={() => { onStart(); window.print(); onComplete(); }} className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#dcd5c7] bg-white px-4 py-3 text-sm font-bold text-stone-800 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c] disabled:opacity-50"><Printer className="h-4 w-4" />In phiếu thu QR</button>
+        {!ready && <span className="self-center text-xs font-medium text-[#805517]">Nhập số tài khoản để tạo mã.</span>}
       </div>
 
       <section id="vietqr-print-area" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 print:grid-cols-2 print:gap-3">
         {rows.map((row, index) => {
           const src = qrUrl(bank, account.trim() || "0000000000", row, accountName.trim());
-          return <article key={`${row.id}-${row.name}`} className="break-inside-avoid rounded-2xl border border-slate-200 bg-white p-4 shadow-sm print:rounded-lg print:border-slate-400 print:shadow-none">
-            <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3"><div className="min-w-0"><p className="truncate text-xs font-semibold uppercase tracking-wide text-blue-700">Phiếu thu #{index + 1}</p><h3 className="mt-1 truncate font-bold text-slate-900">{row.name}</h3></div><span className="shrink-0 rounded-lg bg-blue-50 px-2.5 py-1.5 text-sm font-extrabold text-blue-800">{money(row.amount)}</span></div>
+          return <article key={`${row.id}-${row.name}`} className="break-inside-avoid rounded-2xl border border-[#e6e1d6] bg-white p-4 print:rounded-lg print:border-stone-400 print:shadow-none">
+            <div className="flex items-center justify-between gap-2 border-b border-[#f0ece3] pb-3"><div className="min-w-0"><p className="truncate text-xs font-semibold uppercase tracking-wide text-[#7b3f2b]">Phiếu thu #{index + 1}</p><h3 className="mt-1 truncate font-bold text-stone-950">{row.name}</h3></div><span className="shrink-0 rounded-lg border border-[#e7cfc4] bg-[#f7ebe6]/70 px-2.5 py-1.5 text-sm font-extrabold tabular-nums text-[#7b3f2b]">{money(row.amount)}</span></div>
             <div className="flex justify-center py-3">
               {/* eslint-disable-next-line @next/next/no-img-element -- VietQR image is served dynamically by the QR provider. */}
               <img src={src} alt={`Mã QR chuyển khoản ${row.name}`} width={220} height={220} className="h-52 w-52 rounded-lg object-contain" loading="lazy" />
             </div>
-            <dl className="space-y-1.5 border-t border-slate-100 pt-3 text-xs text-slate-600"><div className="flex justify-between gap-3"><dt>Ngân hàng</dt><dd className="text-right font-semibold text-slate-800">{BANKS.find(([code]) => code === bank)?.[1]} · {bank}</dd></div><div className="flex justify-between gap-3"><dt>Số tài khoản</dt><dd className="text-right font-semibold text-slate-800">{account || "Chưa nhập"}</dd></div>{accountName && <div className="flex justify-between gap-3"><dt>Chủ tài khoản</dt><dd className="text-right font-semibold text-slate-800">{accountName}</dd></div>}<div className="flex justify-between gap-3"><dt>Nội dung CK</dt><dd className="max-w-[65%] text-right font-semibold text-slate-800">{row.info || "—"}</dd></div></dl>
+            <dl className="space-y-1.5 border-t border-[#f0ece3] pt-3 text-xs text-stone-600"><div className="flex justify-between gap-3"><dt>Ngân hàng</dt><dd className="text-right font-semibold text-stone-900">{BANKS.find(([code]) => code === bank)?.[1]} · {bank}</dd></div><div className="flex justify-between gap-3"><dt>Số tài khoản</dt><dd className="text-right font-semibold tabular-nums text-stone-900">{account || "Chưa nhập"}</dd></div>{accountName && <div className="flex justify-between gap-3"><dt>Chủ tài khoản</dt><dd className="text-right font-semibold text-stone-900">{accountName}</dd></div>}<div className="flex justify-between gap-3"><dt>Nội dung CK</dt><dd className="max-w-[65%] text-right font-semibold text-stone-900">{row.info || "—"}</dd></div></dl>
           </article>;
         })}
       </section>

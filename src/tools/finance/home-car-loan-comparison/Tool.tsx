@@ -82,20 +82,20 @@ export default function HomeCarLoanComparisonTool({ onStart, onComplete }: ToolP
   };
 
   const scenarioCard = (label: string, scenario: Scenario, update: (key: keyof Scenario, value: string) => void) => (
-    <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
-      <h3 className="mb-4 font-bold text-slate-900">Kịch bản {label}</h3>
-      <label className="mb-3 block text-xs font-semibold text-slate-600">Tên phương án
-        <input value={scenario.name} onChange={(e) => update("name", e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+    <section className="rounded-2xl border border-[#e6e1d6] bg-white p-4 sm:p-5">
+      <h3 className="mb-4 font-bold text-stone-950">Kịch bản {label}</h3>
+      <label className="mb-3 block text-xs font-semibold text-stone-600">Tên phương án
+        <input value={scenario.name} onChange={(e) => update("name", e.target.value)} className="mt-1 w-full rounded-lg border border-[#dcd5c7] bg-white px-3 py-2 text-sm text-stone-950 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15" />
       </label>
       <div className="grid grid-cols-2 gap-3">
-        <label className="text-xs font-semibold text-slate-600">Lãi ưu đãi (%/năm)
-          <input type="number" min="0" step="0.1" value={scenario.promoRate} onChange={(e) => update("promoRate", e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-base text-slate-900" />
+        <label className="text-xs font-semibold text-stone-600">Lãi ưu đãi (%/năm)
+          <input type="number" min="0" step="0.1" value={scenario.promoRate} onChange={(e) => update("promoRate", e.target.value)} className="mt-1 w-full rounded-lg border border-[#dcd5c7] bg-white px-3 py-2 text-base tabular-nums text-stone-950 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15" />
         </label>
-        <label className="text-xs font-semibold text-slate-600">Số tháng ưu đãi
-          <input type="number" min="0" max={months} value={scenario.promoMonths} onChange={(e) => update("promoMonths", e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-base text-slate-900" />
+        <label className="text-xs font-semibold text-stone-600">Số tháng ưu đãi
+          <input type="number" min="0" max={months} value={scenario.promoMonths} onChange={(e) => update("promoMonths", e.target.value)} className="mt-1 w-full rounded-lg border border-[#dcd5c7] bg-white px-3 py-2 text-base tabular-nums text-stone-950 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15" />
         </label>
-        <label className="col-span-2 text-xs font-semibold text-slate-600">Lãi cố định cả kỳ hoặc sau ưu đãi (%/năm)
-          <input type="number" min="0" step="0.1" value={scenario.laterRate} onChange={(e) => update("laterRate", e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-base text-slate-900" />
+        <label className="col-span-2 text-xs font-semibold text-stone-600">Lãi cố định cả kỳ hoặc sau ưu đãi (%/năm)
+          <input type="number" min="0" step="0.1" value={scenario.laterRate} onChange={(e) => update("laterRate", e.target.value)} className="mt-1 w-full rounded-lg border border-[#dcd5c7] bg-white px-3 py-2 text-base tabular-nums text-stone-950 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15" />
         </label>
       </div>
     </section>
@@ -110,17 +110,17 @@ export default function HomeCarLoanComparisonTool({ onStart, onComplete }: ToolP
     const total = principal + interest;
     const interestShare = total ? interest / total * 100 : 0;
     return (
-      <section className="rounded-2xl border border-blue-200 bg-blue-50/70 p-4 sm:p-5">
-        <h3 className="mb-4 font-bold text-blue-950">{name}</h3>
+      <section className="rounded-2xl border border-[#e6dccb] bg-[#f7f3ea] p-4 sm:p-5">
+        <h3 className="mb-4 font-bold text-stone-950">{name}</h3>
         <div className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
           {[ ["Tháng đầu", first], ["Tháng cao nhất", max], ["Tháng cuối", last], ["Tổng tiền lãi", interest] ].map(([label, value]) => (
-            <div key={String(label)} className="rounded-xl bg-white/80 p-3"><div className="text-xs text-slate-500">{label}</div><div className="mt-1 font-bold text-slate-900">{money(Number(value))}</div></div>
+            <div key={String(label)} className="rounded-xl border border-[#e6e1d6] bg-white p-3"><div className="text-xs text-stone-500">{label}</div><div className="mt-1 font-bold tabular-nums text-stone-950">{money(Number(value))}</div></div>
           ))}
         </div>
         <div className="mt-4">
-          <div className="mb-1 flex justify-between text-xs font-semibold text-slate-600"><span>Gốc {100 - interestShare | 0}%</span><span>Lãi {interestShare | 0}%</span></div>
-          <div className="flex h-3 overflow-hidden rounded-full bg-amber-400"><div className="bg-blue-600" style={{ width: `${100 - interestShare}%` }} /></div>
-          <div className="mt-1 text-right text-xs text-slate-500">Tổng thanh toán: {money(total)}</div>
+          <div className="mb-1 flex justify-between text-xs font-semibold tabular-nums text-stone-600"><span>Gốc {100 - interestShare | 0}%</span><span>Lãi {interestShare | 0}%</span></div>
+          <div className="flex h-3 overflow-hidden rounded-full bg-[#d99b43]"><div className="bg-[#9a462c]" style={{ width: `${100 - interestShare}%` }} /></div>
+          <div className="mt-1 text-right text-xs tabular-nums text-stone-500">Tổng thanh toán: {money(total)}</div>
         </div>
       </section>
     );
@@ -128,22 +128,22 @@ export default function HomeCarLoanComparisonTool({ onStart, onComplete }: ToolP
 
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl border border-slate-200 p-4 sm:p-5">
+      <section className="rounded-2xl border border-[#e6e1d6] bg-white p-4 sm:p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-bold text-slate-900">Thông tin khoản vay</h2>
-          <button type="button" onClick={() => { onStart(); setAmountMode("loan"); setAmount("2000000000"); setDownPercent("20"); setYears("20"); setExtraMonths("0"); setMethod("decreasing"); setScenarioA(initialA); setScenarioB(initialB); onComplete(); }} className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700"><RotateCcw className="h-3.5 w-3.5" /> Dữ liệu mẫu</button>
+          <h2 className="font-bold text-stone-950">Thông tin khoản vay</h2>
+          <button type="button" onClick={() => { onStart(); setAmountMode("loan"); setAmount("2000000000"); setDownPercent("20"); setYears("20"); setExtraMonths("0"); setMethod("decreasing"); setScenarioA(initialA); setScenarioB(initialB); onComplete(); }} className="inline-flex items-center gap-1 text-xs font-semibold text-[#9a462c] transition-colors hover:text-[#7f3822]"><RotateCcw className="h-3.5 w-3.5" /> Dữ liệu mẫu</button>
         </div>
-        <div className="mb-4 flex rounded-lg bg-slate-100 p-1 text-sm">
-          {([ ["loan", "Số tiền vay"], ["asset", "Giá tài sản & trả trước"] ] as const).map(([value, label]) => <button type="button" key={value} onClick={() => { onStart(); setAmountMode(value); }} className={`flex-1 rounded-md px-3 py-2 font-semibold ${amountMode === value ? "bg-white text-blue-700 shadow-sm" : "text-slate-600"}`}>{label}</button>)}
+        <div className="mb-4 flex rounded-xl bg-[#f2efe7] p-1 text-sm">
+          {([ ["loan", "Số tiền vay"], ["asset", "Giá tài sản & trả trước"] ] as const).map(([value, label]) => <button type="button" key={value} onClick={() => { onStart(); setAmountMode(value); }} className={`flex-1 rounded-lg px-3 py-2 font-semibold transition-colors ${amountMode === value ? "border border-[#e6e1d6] bg-white text-stone-950" : "text-stone-600 hover:text-stone-900"}`}>{label}</button>)}
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <label className="text-xs font-semibold text-slate-600">{amountMode === "loan" ? "Số tiền vay (₫)" : "Giá tài sản (₫)"}<input type="number" min="0" value={amount} onChange={(e) => { onStart(); setAmount(e.target.value); }} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base text-slate-900" /></label>
-          {amountMode === "asset" && <label className="text-xs font-semibold text-slate-600">Trả trước (%)<input type="number" min="0" max="100" value={downPercent} onChange={(e) => { onStart(); setDownPercent(e.target.value); }} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base text-slate-900" /></label>}
-          <label className="text-xs font-semibold text-slate-600">Thời hạn (năm)<input type="number" min="0" max="50" value={years} onChange={(e) => { onStart(); setYears(e.target.value); }} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base text-slate-900" /></label>
-          <label className="text-xs font-semibold text-slate-600">Thêm tháng<input type="number" min="0" max="11" value={extraMonths} onChange={(e) => { onStart(); setExtraMonths(e.target.value); }} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base text-slate-900" /></label>
-          <label className="text-xs font-semibold text-slate-600">Phương thức trả nợ<select value={method} onChange={(e) => { onStart(); setMethod(e.target.value as Method); }} className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900"><option value="decreasing">Dư nợ giảm dần (gốc đều)</option><option value="equal">Trả góp đều hàng tháng</option></select></label>
+          <label className="text-xs font-semibold text-stone-600">{amountMode === "loan" ? "Số tiền vay (₫)" : "Giá tài sản (₫)"}<input type="number" min="0" value={amount} onChange={(e) => { onStart(); setAmount(e.target.value); }} className="mt-1 w-full rounded-lg border border-[#dcd5c7] bg-white px-3 py-2.5 text-base tabular-nums text-stone-950 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15" /></label>
+          {amountMode === "asset" && <label className="text-xs font-semibold text-stone-600">Trả trước (%)<input type="number" min="0" max="100" value={downPercent} onChange={(e) => { onStart(); setDownPercent(e.target.value); }} className="mt-1 w-full rounded-lg border border-[#dcd5c7] bg-white px-3 py-2.5 text-base tabular-nums text-stone-950 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15" /></label>}
+          <label className="text-xs font-semibold text-stone-600">Thời hạn (năm)<input type="number" min="0" max="50" value={years} onChange={(e) => { onStart(); setYears(e.target.value); }} className="mt-1 w-full rounded-lg border border-[#dcd5c7] bg-white px-3 py-2.5 text-base tabular-nums text-stone-950 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15" /></label>
+          <label className="text-xs font-semibold text-stone-600">Thêm tháng<input type="number" min="0" max="11" value={extraMonths} onChange={(e) => { onStart(); setExtraMonths(e.target.value); }} className="mt-1 w-full rounded-lg border border-[#dcd5c7] bg-white px-3 py-2.5 text-base tabular-nums text-stone-950 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15" /></label>
+          <label className="text-xs font-semibold text-stone-600">Phương thức trả nợ<select value={method} onChange={(e) => { onStart(); setMethod(e.target.value as Method); }} className="mt-1 w-full rounded-lg border border-[#dcd5c7] bg-white px-3 py-2.5 text-sm text-stone-950 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15"><option value="decreasing">Dư nợ giảm dần (gốc đều)</option><option value="equal">Trả góp đều hàng tháng</option></select></label>
         </div>
-        <p className="mt-3 text-xs text-slate-500">Khoản vay ước tính: <strong className="text-slate-700">{money(loan)}</strong> · {months} tháng</p>
+        <p className="mt-3 text-xs tabular-nums text-stone-500">Khoản vay ước tính: <strong className="text-stone-800">{money(loan)}</strong> · {months} tháng</p>
       </section>
 
       <div className="grid gap-4 lg:grid-cols-2">
@@ -152,28 +152,28 @@ export default function HomeCarLoanComparisonTool({ onStart, onComplete }: ToolP
       </div>
       <div className="grid gap-4 lg:grid-cols-2">{resultCard(scenarioA.name || "Kịch bản A", rowsA)}{resultCard(scenarioB.name || "Kịch bản B", rowsB)}</div>
 
-      <section className="overflow-hidden rounded-2xl border border-slate-200">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 p-4">
-          <div><h2 className="font-bold text-slate-900">Lịch trả nợ chi tiết</h2><p className="text-xs text-slate-500">Gồm dư nợ đầu kỳ, tiền gốc, lãi và tổng thanh toán cho mỗi tháng.</p></div>
+      <section className="overflow-hidden rounded-2xl border border-[#e6e1d6] bg-white">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e6e1d6] p-4">
+          <div><h2 className="font-bold text-stone-950">Lịch trả nợ chi tiết</h2><p className="text-xs text-stone-500">Gồm dư nợ đầu kỳ, tiền gốc, lãi và tổng thanh toán cho mỗi tháng.</p></div>
           <div className="flex gap-2">
-            <button type="button" onClick={() => { onStart(); setShowAll((v) => !v); }} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700">{showAll ? "Thu gọn" : "Xem đủ kỳ"}</button>
-            <button type="button" onClick={() => { onStart(); downloadCsv(rowsA, rowsB); onComplete(); }} className="inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white"><Download className="h-3.5 w-3.5" /> Tải CSV</button>
+            <button type="button" onClick={() => { onStart(); setShowAll((v) => !v); }} className="rounded-lg border border-[#dcd5c7] bg-white px-3 py-2 text-xs font-semibold text-stone-700 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c]">{showAll ? "Thu gọn" : "Xem đủ kỳ"}</button>
+            <button type="button" onClick={() => { onStart(); downloadCsv(rowsA, rowsB); onComplete(); }} className="inline-flex items-center gap-1 rounded-lg bg-[#9a462c] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#7f3822]"><Download className="h-3.5 w-3.5" /> Tải CSV</button>
           </div>
         </div>
         {([ ["A", scenarioA, rowsA], ["B", scenarioB, rowsB] ] as const).map(([label, scenario, rows]) => (
-          <div key={label} className="border-b border-slate-200 last:border-b-0">
-            <h3 className="bg-slate-50 px-4 py-2 text-sm font-bold text-slate-800">{scenario.name || `Kịch bản ${label}`}</h3>
+          <div key={label} className="border-b border-[#e6e1d6] last:border-b-0">
+            <h3 className="bg-[#faf8f4] px-4 py-2 text-sm font-bold text-stone-800">{scenario.name || `Kịch bản ${label}`}</h3>
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[760px] text-right text-xs">
-                <thead className="text-slate-500"><tr>{["Tháng", "Lãi suất/năm", "Dư nợ đầu kỳ", "Tiền gốc", "Tiền lãi", "Thanh toán", "Dư nợ cuối kỳ"].map((h) => <th key={h} className="px-3 py-2 font-semibold">{h}</th>)}</tr></thead>
-                <tbody>{rows.slice(0, showAll ? undefined : 12).map((row) => <tr key={row.month} className="border-t border-slate-100 text-slate-700"><td className="px-3 py-2">{row.month}</td><td className="px-3 py-2">{row.rate.toFixed(2)}%</td><td className="px-3 py-2">{money(row.balance + row.principal)}</td><td className="px-3 py-2">{money(row.principal)}</td><td className="px-3 py-2">{money(row.interest)}</td><td className="px-3 py-2 font-semibold">{money(row.payment)}</td><td className="px-3 py-2">{money(row.balance)}</td></tr>)}</tbody>
+              <table className="w-full min-w-[760px] text-right text-xs tabular-nums">
+                <thead className="text-stone-500"><tr>{["Tháng", "Lãi suất/năm", "Dư nợ đầu kỳ", "Tiền gốc", "Tiền lãi", "Thanh toán", "Dư nợ cuối kỳ"].map((h) => <th key={h} className="px-3 py-2 font-semibold">{h}</th>)}</tr></thead>
+                <tbody>{rows.slice(0, showAll ? undefined : 12).map((row) => <tr key={row.month} className="border-t border-[#f0ece3] text-stone-700"><td className="px-3 py-2">{row.month}</td><td className="px-3 py-2">{row.rate.toFixed(2)}%</td><td className="px-3 py-2">{money(row.balance + row.principal)}</td><td className="px-3 py-2">{money(row.principal)}</td><td className="px-3 py-2">{money(row.interest)}</td><td className="px-3 py-2 font-semibold text-stone-950">{money(row.payment)}</td><td className="px-3 py-2">{money(row.balance)}</td></tr>)}</tbody>
               </table>
-              {!showAll && rows.length > 12 && <button type="button" onClick={() => setShowAll(true)} className="w-full border-t border-slate-100 py-2 text-xs font-semibold text-blue-700">Còn {rows.length - 12} tháng · Xem toàn bộ lịch</button>}
+              {!showAll && rows.length > 12 && <button type="button" onClick={() => setShowAll(true)} className="w-full border-t border-[#f0ece3] py-2 text-xs font-semibold text-[#9a462c] transition-colors hover:bg-[#faf8f4]">Còn {rows.length - 12} tháng · Xem toàn bộ lịch</button>}
             </div>
           </div>
         ))}
       </section>
-      <p className="text-xs leading-relaxed text-slate-500">Kết quả chỉ mang tính tham khảo. Mô phỏng chưa bao gồm phí, bảo hiểm, lịch tính ngày thực tế, trả trước hạn hoặc các lần điều chỉnh lãi suất thả nổi khác. Hãy xác nhận bảng thanh toán và điều khoản với ngân hàng.</p>
+      <p className="text-xs leading-relaxed text-stone-500">Kết quả chỉ mang tính tham khảo. Mô phỏng chưa bao gồm phí, bảo hiểm, lịch tính ngày thực tế, trả trước hạn hoặc các lần điều chỉnh lãi suất thả nổi khác. Hãy xác nhận bảng thanh toán và điều khoản với ngân hàng.</p>
     </div>
   );
 }

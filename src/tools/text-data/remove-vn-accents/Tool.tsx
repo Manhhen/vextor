@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check, Copy, Eraser, Sparkles } from "lucide-react";
+import { Check, Copy, Eraser } from "lucide-react";
 import type { ToolProps } from "@/lib/tool-types";
 
 type TransformMode =
@@ -118,10 +118,10 @@ export default function RemoveVnAccentsTool({ onStart, onComplete }: ToolProps) 
               setMode(m.id);
               if (input.trim()) onComplete();
             }}
-            className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
+            className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm ${
               mode === m.id
-                ? "border-blue-600 bg-blue-600 text-white"
-                : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                ? "border-[#9a462c] bg-[#9a462c] text-white"
+                : "border-[#dcd5c7] bg-[#faf8f4] text-stone-700 hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c]"
             }`}
           >
             {m.label}
@@ -130,7 +130,7 @@ export default function RemoveVnAccentsTool({ onStart, onComplete }: ToolProps) 
       </div>
 
       {mode !== "remove-accents" && mode !== "slug" && (
-        <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-700">
+        <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-stone-700">
           <input
             type="checkbox"
             checked={alsoStrip}
@@ -138,7 +138,7 @@ export default function RemoveVnAccentsTool({ onStart, onComplete }: ToolProps) 
               onStart();
               setAlsoStrip(e.target.checked);
             }}
-            className="h-4 w-4 rounded border-slate-300 text-blue-600"
+            className="h-4 w-4 rounded border-[#dcd5c7] accent-[#9a462c]"
           />
           <span>Đồng thời bỏ dấu tiếng Việt</span>
         </label>
@@ -148,7 +148,7 @@ export default function RemoveVnAccentsTool({ onStart, onComplete }: ToolProps) 
       <div className="grid gap-4 md:grid-cols-2">
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <label className="text-sm font-semibold text-slate-700">Văn bản gốc</label>
+            <label className="text-sm font-semibold text-stone-700">Văn bản gốc</label>
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -157,16 +157,15 @@ export default function RemoveVnAccentsTool({ onStart, onComplete }: ToolProps) 
                     "Đường về quê hương Việt Nam, ngày nắng đẹp!   \n\nCông cụ xử lý văn bản siêu nhanh."
                   )
                 }
-                className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#9a462c] hover:underline"
               >
-                <Sparkles className="h-3.5 w-3.5" />
                 Dữ liệu mẫu
               </button>
               {input && (
                 <button
                   type="button"
                   onClick={() => setInput("")}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-rose-600"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-stone-500 hover:text-[#a93730]"
                 >
                   <Eraser className="h-3.5 w-3.5" />
                   Xóa
@@ -180,10 +179,10 @@ export default function RemoveVnAccentsTool({ onStart, onComplete }: ToolProps) 
             value={input}
             onChange={(e) => handleInputChange(e.target.value)}
             placeholder="Dán hoặc nhập văn bản tiếng Việt vào đây..."
-            className="w-full rounded-xl border border-slate-300 p-3.5 text-sm leading-relaxed text-slate-900 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none"
+            className="w-full rounded-xl border border-[#dcd5c7] bg-white p-3.5 text-sm leading-relaxed text-stone-900 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15"
           />
 
-          <div className="flex gap-4 text-xs text-slate-500">
+          <div className="flex gap-4 text-xs tabular-nums text-stone-500">
             <span>{stats.chars} ký tự</span>
             <span>{stats.words} từ</span>
             <span>{stats.lines} dòng</span>
@@ -192,12 +191,12 @@ export default function RemoveVnAccentsTool({ onStart, onComplete }: ToolProps) 
 
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <label className="text-sm font-semibold text-slate-700">Kết quả</label>
+            <label className="text-sm font-semibold text-stone-700">Kết quả</label>
             <button
               type="button"
               disabled={!output}
               onClick={() => void handleCopy()}
-              className="inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-40"
+              className="inline-flex items-center gap-1 rounded-lg bg-[#9a462c] px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-[#7f3822] disabled:opacity-40"
             >
               {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
               <span>{copied ? "Đã sao chép" : "Sao chép"}</span>
@@ -209,7 +208,7 @@ export default function RemoveVnAccentsTool({ onStart, onComplete }: ToolProps) 
             readOnly
             value={output}
             placeholder="Kết quả sẽ hiện tự động ở đây..."
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm leading-relaxed text-slate-900 focus:outline-none"
+            className="w-full rounded-xl border border-[#e6e1d6] bg-[#f7f4ee] p-3.5 text-sm leading-relaxed text-stone-900 focus:outline-none"
           />
         </div>
       </div>

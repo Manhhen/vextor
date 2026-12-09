@@ -153,53 +153,53 @@ export default function SocialGridSplitter({ onStart, onComplete }: ToolProps) {
     <div className="space-y-6">
       <div className="flex flex-wrap gap-3">
         <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(event) => handleFile(event.target.files?.[0])} />
-        <button type="button" onClick={() => fileRef.current?.click()} className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-700">
+        <button type="button" onClick={() => fileRef.current?.click()} className="inline-flex items-center gap-2 rounded-xl bg-[#9a462c] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#7f3822]">
           <Upload className="h-4 w-4" /> Tải ảnh lên
         </button>
-        <button type="button" onClick={handleSample} className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+        <button type="button" onClick={handleSample} className="inline-flex items-center gap-2 rounded-xl border border-[#dcd5c7] bg-white px-4 py-3 text-sm font-semibold text-stone-700 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c]">
           <ImagePlus className="h-4 w-4" /> Tạo ảnh mẫu thử
         </button>
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="grid-layout" className="block text-sm font-semibold text-slate-700">Bố cục chia ảnh</label>
-        <select id="grid-layout" value={layoutIndex} onChange={(event) => handleLayout(Number(event.target.value))} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 sm:max-w-sm">
+        <label htmlFor="grid-layout" className="block text-sm font-semibold text-stone-700">Bố cục chia ảnh</label>
+        <select id="grid-layout" value={layoutIndex} onChange={(event) => handleLayout(Number(event.target.value))} className="w-full rounded-xl border border-[#dcd5c7] bg-white px-4 py-3 text-sm text-stone-900 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15 sm:max-w-sm">
           {LAYOUTS.map((item, index) => <option key={item.label} value={index}>{item.label}</option>)}
         </select>
-        <p className="text-xs text-slate-500">Số thứ tự màu xanh là thứ tự đăng: đăng từ số lớn về số 1 để ghép ảnh đúng chiều.</p>
+        <p className="text-xs text-stone-500">Số thứ tự trên ảnh là thứ tự đăng: đăng từ số lớn về số 1 để ghép ảnh đúng chiều.</p>
       </div>
 
-      {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+      {error && <p role="alert" className="rounded-xl border border-[#ecc8c5] bg-[#fdf0ef] p-3 text-sm text-[#a93730]">{error}</p>}
       {preview && (
         <div className="space-y-4">
-          <div className="relative mx-auto w-full overflow-hidden rounded-xl bg-slate-100" style={{ aspectRatio: previewAspect, maxWidth: 720 }}>
+          <div className="relative mx-auto w-full overflow-hidden rounded-xl border border-[#e6e1d6] bg-[#f2efe7]" style={{ aspectRatio: previewAspect, maxWidth: 720 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={preview} alt="Ảnh gốc với đường lưới và thứ tự đăng" className="h-full w-full object-fill" />
             <div className="pointer-events-none absolute inset-0 grid" style={{ gridTemplateColumns: `repeat(${layout.cols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${layout.rows}, minmax(0, 1fr))` }}>
               {Array.from({ length: layout.rows * layout.cols }, (_, index) => {
                 const row = Math.floor(index / layout.cols);
                 const col = index % layout.cols;
-                return <div key={index} className="flex items-center justify-center border border-white/90" style={{ boxShadow: "inset 0 0 0 1px rgba(15,23,42,.45)" }}><span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 text-sm font-bold text-white shadow-lg">{layout.rows * layout.cols - (row * layout.cols + col)}</span></div>;
+                return <div key={index} className="flex items-center justify-center border border-white/90" style={{ boxShadow: "inset 0 0 0 1px rgba(28,25,23,.4)" }}><span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/80 bg-[#9a462c] text-sm font-bold tabular-nums text-white">{layout.rows * layout.cols - (row * layout.cols + col)}</span></div>;
               })}
             </div>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="font-bold text-slate-900">{slices.length} mảnh ảnh đã cắt</h3>
-            <button type="button" onClick={() => void downloadZip()} disabled={!slices.length || busy} className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50">
+            <h3 className="font-bold tabular-nums text-stone-950">{slices.length} mảnh ảnh đã cắt</h3>
+            <button type="button" onClick={() => void downloadZip()} disabled={!slices.length || busy} className="inline-flex items-center gap-2 rounded-xl bg-[#9a462c] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#7f3822] disabled:opacity-50">
               <Download className="h-4 w-4" /> Tải toàn bộ gói ZIP
             </button>
           </div>
-          {busy && <p className="flex items-center gap-2 text-sm text-slate-600"><LoaderCircle className="h-4 w-4 animate-spin" /> Đang cắt ảnh bằng Canvas…</p>}
+          {busy && <p className="flex items-center gap-2 text-sm text-stone-600"><LoaderCircle className="h-4 w-4 animate-spin" /> Đang cắt ảnh bằng Canvas…</p>}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {slices.map((slice) => <article key={slice.name} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+            {slices.map((slice) => <article key={slice.name} className="overflow-hidden rounded-xl border border-[#e6e1d6] bg-white">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={slice.url} alt={`Mảnh ${slice.postOrder}, thứ tự đăng ${slice.postOrder}`} className="aspect-square w-full bg-slate-100 object-contain" />
-              <div className="space-y-2 p-3"><p className="text-xs font-semibold text-slate-700">Đăng #{slice.postOrder} · {slice.name}</p><button type="button" onClick={() => downloadOne(slice)} className="inline-flex w-full items-center justify-center gap-1 rounded-lg border border-slate-300 px-2 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"><Scissors className="h-3.5 w-3.5" /> Tải mảnh này</button></div>
+              <img src={slice.url} alt={`Mảnh ${slice.postOrder}, thứ tự đăng ${slice.postOrder}`} className="aspect-square w-full bg-[#faf8f4] object-contain" />
+              <div className="space-y-2 p-3"><p className="text-xs font-semibold tabular-nums text-stone-700">Đăng #{slice.postOrder} · {slice.name}</p><button type="button" onClick={() => downloadOne(slice)} className="inline-flex w-full items-center justify-center gap-1 rounded-lg border border-[#dcd5c7] bg-white px-2 py-2 text-xs font-semibold text-stone-700 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c]"><Scissors className="h-3.5 w-3.5" /> Tải mảnh này</button></div>
             </article>)}
           </div>
         </div>
       )}
-      {!preview && <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm text-slate-500">Chọn ảnh hoặc tạo ảnh mẫu thử để bắt đầu chia lưới.</div>}
+      {!preview && <div className="rounded-2xl border-2 border-dashed border-[#d5cec0] bg-[#f7f4ee] p-8 text-center text-sm text-stone-500">Chọn ảnh hoặc tạo ảnh mẫu thử để bắt đầu chia lưới.</div>}
     </div>
   );
 }

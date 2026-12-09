@@ -126,36 +126,36 @@ export default function NumberToWordsTool({ onStart, onComplete }: ToolProps) {
   return (
     <div className="space-y-6">
       <section className="space-y-3">
-        <label htmlFor="amount-to-words" className="block text-sm font-semibold text-slate-700">Nhập số cần đọc</label>
-        <input id="amount-to-words" inputMode="decimal" value={input} onChange={(e) => update(() => setInput(e.target.value))} placeholder="Ví dụ: 1250000 hoặc 1250.75" className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-lg font-semibold text-slate-950 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+        <label htmlFor="amount-to-words" className="block text-sm font-semibold text-stone-700">Nhập số cần đọc</label>
+        <input id="amount-to-words" inputMode="decimal" value={input} onChange={(e) => update(() => setInput(e.target.value))} placeholder="Ví dụ: 1250000 hoặc 1250.75" className="w-full rounded-xl border border-[#dcd5c7] bg-white px-4 py-3 text-lg font-semibold tabular-nums text-stone-950 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15" />
         <div className="flex flex-wrap gap-2" aria-label="Số mẫu">
-          <span className="self-center text-xs font-medium text-slate-500">Dữ liệu mẫu:</span>
-          {QUICK_VALUES.map((value) => <button key={value} type="button" onClick={() => update(() => setInput(value))} className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:bg-blue-50">{Number(value).toLocaleString("en-US")}</button>)}
+          <span className="self-center text-xs font-medium text-stone-500">Dữ liệu mẫu:</span>
+          {QUICK_VALUES.map((value) => <button key={value} type="button" onClick={() => update(() => setInput(value))} className="rounded-lg border border-[#dcd5c7] bg-[#faf8f4] px-3 py-1.5 text-xs font-semibold tabular-nums text-stone-700 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/50 hover:text-[#9a462c]">{Number(value).toLocaleString("en-US")}</button>)}
         </div>
-        {result ? <p className="text-sm text-slate-500">Số đã định dạng: <span className="font-mono font-semibold text-slate-800">{result.formatted}</span></p> : <p className="text-sm font-medium text-rose-600">Vui lòng nhập số hợp lệ, tối đa 18 chữ số phần nguyên và 30 chữ số thập phân.</p>}
+        {result ? <p className="text-sm text-stone-500">Số đã định dạng: <span className="font-mono font-semibold tabular-nums text-stone-900">{result.formatted}</span></p> : <p className="text-sm font-medium text-[#a93730]">Vui lòng nhập số hợp lệ, tối đa 18 chữ số phần nguyên và 30 chữ số thập phân.</p>}
       </section>
 
-      <section className="grid gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-3">
-        <label className="space-y-1.5 text-sm font-semibold text-slate-700">Đơn vị tiền tệ
-          <select value={unit} onChange={(e) => update(() => setUnit(e.target.value as Unit))} className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 font-normal text-slate-800">
+      <section className="grid gap-4 rounded-2xl border border-[#e6e1d6] bg-[#f7f4ee] p-4 sm:grid-cols-3">
+        <label className="space-y-1.5 text-sm font-semibold text-stone-700">Đơn vị tiền tệ
+          <select value={unit} onChange={(e) => update(() => setUnit(e.target.value as Unit))} className="w-full rounded-lg border border-[#dcd5c7] bg-white px-3 py-2.5 font-normal text-stone-900 focus:border-[#9a462c] focus:outline-none">
             <option value="none">Không đơn vị</option><option value="dong">Đồng</option><option value="vnd">VNĐ</option><option value="usd">USD</option>
           </select>
         </label>
-        <label className="space-y-1.5 text-sm font-semibold text-slate-700">Cách đọc hàng nghìn
-          <select value={thousandStyle} onChange={(e) => update(() => setThousandStyle(e.target.value as "nghin" | "ngan"))} className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 font-normal text-slate-800"><option value="nghin">nghìn</option><option value="ngan">ngàn</option></select>
+        <label className="space-y-1.5 text-sm font-semibold text-stone-700">Cách đọc hàng nghìn
+          <select value={thousandStyle} onChange={(e) => update(() => setThousandStyle(e.target.value as "nghin" | "ngan"))} className="w-full rounded-lg border border-[#dcd5c7] bg-white px-3 py-2.5 font-normal text-stone-900 focus:border-[#9a462c] focus:outline-none"><option value="nghin">nghìn</option><option value="ngan">ngàn</option></select>
         </label>
-        <label className="space-y-1.5 text-sm font-semibold text-slate-700">Cách đọc số 0 ở hàng chục
-          <select value={leStyle} onChange={(e) => update(() => setLeStyle(e.target.value as "le" | "linh"))} className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 font-normal text-slate-800"><option value="le">lẻ</option><option value="linh">linh</option></select>
+        <label className="space-y-1.5 text-sm font-semibold text-stone-700">Cách đọc số 0 ở hàng chục
+          <select value={leStyle} onChange={(e) => update(() => setLeStyle(e.target.value as "le" | "linh"))} className="w-full rounded-lg border border-[#dcd5c7] bg-white px-3 py-2.5 font-normal text-stone-900 focus:border-[#9a462c] focus:outline-none"><option value="le">lẻ</option><option value="linh">linh</option></select>
         </label>
       </section>
 
       {result && <section className="grid gap-4 md:grid-cols-2">
-        {(["vi", "en"] as const).map((language) => <article key={language} className="flex min-h-48 flex-col rounded-2xl border border-blue-200 bg-blue-50/70 p-5">
-          <div className="flex items-center justify-between gap-2"><h3 className="font-bold text-slate-800">{language === "vi" ? "Tiếng Việt" : "English"}</h3><button type="button" onClick={() => void copy(language)} className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-700">{copied === language ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}{copied === language ? "Đã sao chép" : "Sao chép"}</button></div>
-          <p className="mt-4 text-lg font-semibold leading-relaxed text-blue-950">{result[language]}</p>
+        {(["vi", "en"] as const).map((language) => <article key={language} className="flex min-h-48 flex-col rounded-2xl border border-[#e6dccb] bg-[#f7f3ea] p-5">
+          <div className="flex items-center justify-between gap-2"><h3 className="font-bold text-stone-900">{language === "vi" ? "Tiếng Việt" : "English"}</h3><button type="button" onClick={() => void copy(language)} className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#9a462c] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#7f3822]">{copied === language ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}{copied === language ? "Đã sao chép" : "Sao chép"}</button></div>
+          <p className="mt-4 text-lg font-semibold leading-relaxed text-stone-950">{result[language]}</p>
         </article>)}
       </section>}
-      <p className="text-xs leading-relaxed text-slate-500">Phần thập phân được đọc từng chữ số sau từ “phẩy” (tiếng Việt) hoặc “point” (tiếng Anh), giữ nguyên chính xác các số 0.</p>
+      <p className="text-xs leading-relaxed text-stone-500">Phần thập phân được đọc từng chữ số sau từ “phẩy” (tiếng Việt) hoặc “point” (tiếng Anh), giữ nguyên chính xác các số 0.</p>
     </div>
   );
 }
