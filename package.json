@@ -14,6 +14,7 @@
     "preview:cf": "opennextjs-cloudflare preview",
     "start": "next start",
     "lint": "eslint",
+    "audit:security": "node scripts/security-audit.mjs",
     "check:sitemap": "node scripts/check-sitemap.mjs"
   },
   "dependencies": {
