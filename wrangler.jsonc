@@ -17,6 +17,9 @@
       "service": "vextor"
     }
   ],
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://vextor.site"
+  },
   "observability": {
     "enabled": true
   }

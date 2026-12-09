@@ -20,6 +20,6 @@ export const SITE_CONFIG = {
     "tính lương gross net",
     "tạo vietqr hàng loạt",
   ],
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://vextor.vn").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://vextor.site").replace(/\/$/, ""),
   locale: "vi_VN",
 };

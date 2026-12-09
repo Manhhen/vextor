@@ -1,6 +1,6 @@
 # Hướng dẫn Đưa Vextor Lên Mạng (Deploy Production)
 
-Dự án đã được cấu hình sẵn cho tên miền **`https://vextor.vn`** (có thể đổi sang bất kỳ tên miền/subdomain nào — ví dụ `https://vextor.<tai-khoan>.workers.dev` hoặc `https://vextor.com` — qua biến môi trường `NEXT_PUBLIC_SITE_URL`).
+Dự án đã được cấu hình sẵn cho tên miền **`https://vextor.site`** (có thể đổi sang bất kỳ tên miền/subdomain nào qua biến môi trường `NEXT_PUBLIC_SITE_URL`).
 
 ---
 
