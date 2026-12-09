@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-img-element -- previews display user-selected local images. */
 
 import { useEffect, useMemo, useState } from "react";
 import JSZip from "jszip";

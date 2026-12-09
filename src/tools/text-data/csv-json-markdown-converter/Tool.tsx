@@ -24,8 +24,34 @@ function inlineMarkdown(value: string): string {
   html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
   html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   html = html.replace(/\*(.+?)\*/g, "<em>$1</em>");
-  html = html.replace(/\[(.+?)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
+  // Only emit links with explicit HTTP(S) schemes; all source text was escaped above.
+  html = html.replace(/!\[([^\]]*)\]\(([^\s)]+)\)/gi, (_match, alt: string, url: string) => {
+    const safeUrl = safeHttpUrl(url);
+    return safeUrl ? `<img src="${safeUrl}" alt="${alt}" />` : alt;
+  });
+  html = html.replace(/\[([^\]]+)\]\(([^\s)]+)\)/g, (_match, label: string, url: string) => {
+    const safeUrl = safeHttpUrl(url);
+    return safeUrl ? `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${label}</a>` : label;
+  });
   return html;
+}
+
+function safeHttpUrl(escapedUrl: string): string | null {
+  // Escaped input cannot introduce markup. Restrict schemes before it enters an attribute.
+  const decodedUrl = escapedUrl.replaceAll("&amp;", "&");
+  if (!/^https?:\/\//i.test(decodedUrl)) return null;
+  try {
+    const url = new URL(decodedUrl);
+    return url.protocol === "http:" || url.protocol === "https:" ? escapeHtml(url.href) : null;
+  } catch {
+    return null;
+  }
+}
+
+function csvSafeValue(value: unknown): unknown {
+  if (typeof value !== "string") return value;
+  if (/^[=+@]/.test(value) || (/^-/.test(value) && !/^-\d+(?:\.\d+)?$/.test(value))) return `'${value}`;
+  return value;
 }
 
 function markdownToHtml(markdown: string): string {
@@ -153,7 +179,8 @@ export default function CsvJsonMarkdownConverter({ onStart, onComplete }: ToolPr
     if (format === "json") {
       downloadBlob(new Blob([JSON.stringify(rows, null, 2)], { type: "application/json;charset=utf-8" }), "du-lieu.json");
     } else if (format === "csv") {
-      const csv = XLSX.utils.sheet_to_csv(XLSX.utils.json_to_sheet(rows));
+      const safeRows = rows.map((row) => Object.fromEntries(Object.entries(row).map(([key, value]) => [String(csvSafeValue(key)), csvSafeValue(value)])));
+      const csv = XLSX.utils.sheet_to_csv(XLSX.utils.json_to_sheet(safeRows));
       downloadBlob(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }), "du-lieu.csv");
     } else {
       const book = XLSX.utils.book_new();

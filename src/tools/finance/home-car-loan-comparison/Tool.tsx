@@ -37,9 +37,14 @@ function buildSchedule(principal: number, months: number, method: Method, scenar
 }
 
 function downloadCsv(rowsA: Row[], rowsB: Row[]) {
+  const csvCell = (value: string | number) => {
+    const text = String(value);
+    const safe = /^[=+@]/.test(text) || (/^-/.test(text) && !/^-\d+(?:\.\d+)?$/.test(text)) ? `'${text}` : text;
+    return `"${safe.replaceAll('"', '""')}"`;
+  };
   const lines = ["Kich ban,Thang,Lai suat nam (%),Thanh toan,Goc,Lai,Du no con lai"];
   for (const [label, rows] of [["A", rowsA], ["B", rowsB]] as const) {
-    for (const row of rows) lines.push([label, row.month, row.rate, row.payment, row.principal, row.interest, row.balance].join(","));
+    for (const row of rows) lines.push([label, row.month, row.rate, row.payment, row.principal, row.interest, row.balance].map(csvCell).join(","));
   }
   const blob = new Blob(["\uFEFF", lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
