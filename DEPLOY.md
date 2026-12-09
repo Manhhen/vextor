@@ -14,18 +14,20 @@ git push -u origin main
 
 ---
 
-## 2. Deploy miễn phí lên Vercel (Khuyên dùng)
+## 2. Deploy miễn phí lên Cloudflare Workers (Khuyên dùng với repo `Manhhen/vextor`)
 
-1. Đăng nhập [vercel.com](https://vercel.com) bằng GitHub → **Add New Project** → chọn repo `viettools-hub`.
-2. Thêm biến môi trường (**Environment Variables**):
-   - `NEXT_PUBLIC_SITE_URL` = `https://viettools.vn` (hoặc tên miền bạn trỏ).
-   - *(Tùy chọn để giữ số liệu Dashboard & Xếp hạng công cụ dùng nhiều vĩnh viễn trên Serverless)*:
-     - Tạo 1 database Redis miễn phí trên [upstash.com](https://upstash.com)
-     - Thêm 2 biến:
-       - `UPSTASH_REDIS_REST_URL`
-       - `UPSTASH_REDIS_REST_TOKEN`
-3. Bấm **Deploy**. Vercel tự động cấp chứng chỉ **HTTPS SSL** và chạy `npm run build`.
-4. Vào **Settings → Domains** trên Vercel để gắn tên miền `viettools.vn` (trỏ bản ghi DNS A / CNAME theo hướng dẫn của Vercel).
+Dự án đã cấu hình sẵn `wrangler.jsonc` (`name: "vextor"`) và `open-next.config.ts` cho Cloudflare Workers:
+
+1. Ở màn hình **Cloudflare Workers → Import Git Repository (`Manhhen/vextor`)**:
+   - **Project name**: `vextor`
+   - **Build command**: `npx opennextjs-cloudflare build` *(hoặc `npm run build:cf`)*
+   - **Deploy command**: `npx wrangler deploy`
+2. Trong **Settings → Variables and Secrets**, thêm:
+   - `NEXT_PUBLIC_SITE_URL` = `https://viettools.vn` *(hoặc tên miền bạn gắn)*
+   - *(Tùy chọn lưu số liệu Dashboard vĩnh viễn)*: thêm `UPSTASH_REDIS_REST_URL` và `UPSTASH_REDIS_REST_TOKEN` từ [upstash.com](https://upstash.com).
+3. Bấm **Deploy**. Sau khi xong, vào **Settings → Domains & Routes** trên Worker để gắn tên miền `viettools.vn`.
+
+*(Hoặc nếu bạn muốn deploy trên Vercel, chỉ cần import `Manhhen/vextor` ở [vercel.com/new](https://vercel.com/new) và bấm Deploy.)*
 
 ---
 

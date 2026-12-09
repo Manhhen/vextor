@@ -42,3 +42,7 @@ next-env.d.ts
 
 # local runtime analytics data
 /.data/
+
+# cloudflare / opennext build artifacts
+/.open-next/
+/.wrangler/
