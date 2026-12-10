@@ -2,9 +2,9 @@ import type { ToolMeta } from "@/lib/tool-types";
 
 export const meta: ToolMeta = {
   slug: "batch-image-watermark",
-  name: "Chèn Khung & Watermark ảnh sản phẩm hàng loạt",
+  name: "Chèn watermark và khung ảnh hàng loạt",
   shortDesc:
-    "Thêm watermark chữ và viền khung cho nhiều ảnh sản phẩm cùng lúc, xem trước và tải ảnh riêng hoặc gom thành ZIP ngay trên trình duyệt.",
+    "Thêm watermark chữ và viền khung cho nhiều ảnh sản phẩm. Xem trước cách hiển thị rồi tải từng ảnh hoặc tải cả gói ZIP.",
   category: "image",
   keywords: [
     "chèn watermark ảnh hàng loạt",

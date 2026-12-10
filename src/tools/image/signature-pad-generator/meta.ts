@@ -2,9 +2,9 @@ import type { ToolMeta } from "@/lib/tool-types";
 
 export const meta: ToolMeta = {
   slug: "signature-pad-generator",
-  name: "Tạo chữ ký điện tử online",
+  name: "Tạo ảnh chữ ký PNG nền trong suốt",
   shortDesc:
-    "Vẽ chữ ký hoặc tạo chữ ký theo tên, tùy chỉnh màu mực và tải ảnh PNG nền trong suốt.",
+    "Vẽ chữ ký bằng chuột hoặc cảm ứng, hoặc tạo mẫu chữ ký theo tên. Chọn màu mực và tải ảnh PNG nền trong suốt để chèn vào tài liệu.",
   category: "image",
   keywords: [
     "tạo chữ ký điện tử",

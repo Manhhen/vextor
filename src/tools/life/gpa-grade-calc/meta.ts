@@ -2,9 +2,9 @@ import type { ToolMeta } from "@/lib/tool-types";
 
 export const meta: ToolMeta = {
   slug: "gpa-grade-calc",
-  name: "Tính GPA học kỳ & tích lũy",
+  name: "Tính GPA học kỳ và GPA tích lũy",
   shortDesc:
-    "Tính GPA hệ 4, điểm trung bình hệ 10, xếp loại học lực và điểm cần đạt để chạm mục tiêu GPA.",
+    "Tính GPA hệ 4, điểm trung bình hệ 10 và xếp loại học lực theo điểm và số tín chỉ. Ước tính điểm cần đạt cho mục tiêu GPA.",
   category: "life",
   keywords: [
     "tính GPA đại học",

@@ -2,9 +2,9 @@ import type { ToolMeta } from "@/lib/tool-types";
 
 export const meta: ToolMeta = {
   slug: "ecommerce-price-calculator",
-  name: "Tính giá bán tối thiểu sàn TMĐT",
+  name: "Tính giá bán sau phí sàn Shopee, TikTok, Lazada",
   shortDesc:
-    "Tính giá hòa vốn và giá bán có lãi sau phí Shopee, TikTok Shop, Lazada, thuế và tỷ lệ hoàn đơn.",
+    "Tính giá hòa vốn và giá bán có lãi trên Shopee, TikTok Shop hoặc Lazada theo giá vốn, phí sàn, thuế và tỷ lệ hoàn đơn.",
   category: "seller",
   keywords: ["tính giá bán Shopee", "phí sàn thương mại điện tử", "giá bán hòa vốn", "tính lãi bán hàng online"],
   badge: "Mới",

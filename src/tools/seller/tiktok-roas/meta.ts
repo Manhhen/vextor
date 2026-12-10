@@ -2,10 +2,11 @@ import type { ToolMeta } from "@/lib/tool-types";
 
 export const meta: ToolMeta = {
   slug: "tiktok-roas",
-  name: "Tính ROAS hòa vốn & Lãi đơn TikTok Shop",
+  name: "Tính ROAS hòa vốn và lãi đơn TikTok Shop",
   shortDesc:
-    "Ước tính nhanh lợi nhuận ròng mỗi đơn hàng TikTok Shop, ROAS hòa vốn và chi phí quảng cáo tối đa cho phép.",
+    "Tính ROAS hòa vốn, lợi nhuận mỗi đơn TikTok Shop và chi phí quảng cáo tối đa dựa trên giá vốn, phí sàn và tỷ lệ hoàn đơn.",
   category: "seller",
+  relatedSlugs: ["batch-image-watermark", "social-grid-splitter"],
   keywords: [
     "tính roas hòa vốn",
     "tính lãi tiktok shop",

@@ -2,10 +2,11 @@ import type { ToolMeta } from "@/lib/tool-types";
 
 export const meta: ToolMeta = {
   slug: "vietqr-batch-generator",
-  name: "Tạo QR chuyển khoản VietQR hàng loạt",
+  name: "Tạo mã VietQR hàng loạt từ Excel hoặc CSV",
   shortDesc:
-    "Tạo nhanh nhiều mã QR chuyển khoản từ danh sách hoặc Excel/CSV, tải ảnh ZIP và in phiếu thu gọn đẹp.",
+    "Tạo nhiều mã QR chuyển khoản từ Excel, CSV hoặc danh sách nhập tay. Tải ảnh dưới dạng ZIP hoặc in phiếu thu cho từng khoản thanh toán.",
   category: "office",
+  relatedSlugs: ["qr-code-generator", "number-to-words-vn"],
   keywords: [
     "tạo vietqr hàng loạt",
     "tạo mã qr chuyển khoản từ excel",

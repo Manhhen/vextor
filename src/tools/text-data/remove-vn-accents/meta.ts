@@ -2,9 +2,9 @@ import type { ToolMeta } from "@/lib/tool-types";
 
 export const meta: ToolMeta = {
   slug: "remove-vn-accents",
-  name: "Bỏ dấu tiếng Việt & Đổi kiểu chữ",
+  name: "Bỏ dấu tiếng Việt và đổi kiểu chữ",
   shortDesc:
-    "Xóa dấu tiếng Việt (kể cả chữ đ/Đ), chuyển sang URL slug SEO, IN HOA, chữ thường, viết hoa đầu từ và đếm số từ tức thì.",
+    "Bỏ dấu tiếng Việt, đổi đ và Đ sang d và D, tạo slug URL, đổi chữ hoa thường và đếm số từ ngay trên trình duyệt.",
   category: "text-data",
   keywords: [
     "bỏ dấu tiếng việt",

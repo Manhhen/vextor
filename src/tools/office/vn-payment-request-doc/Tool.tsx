@@ -197,7 +197,7 @@ export default function VnPaymentRequestDoc({ onStart, onComplete }: ToolProps) 
             <div><p>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</p><p className="mt-1">Độc lập - Tự do - Hạnh phúc</p><hr className="mx-auto mt-1 max-w-28" /></div>
           </header>
           <p className="mt-7 text-right italic">{data.city}, ngày {data.date}</p>
-          <h1 className="print-title my-5 text-center text-xl font-bold">{heading}</h1>
+          <h2 className="print-title my-5 text-center text-xl font-bold">{heading}</h2>
           {template === "payment" && <>
             <p>Kính gửi: ................................................................................................</p>
             <p className="mt-2">Tôi tên là: <strong>{data.person || "................................"}</strong> &nbsp;&nbsp; Bộ phận: <strong>{data.department || "................................"}</strong></p>

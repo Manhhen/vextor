@@ -2,9 +2,9 @@ import type { ToolMeta } from "@/lib/tool-types";
 
 export const meta: ToolMeta = {
   slug: "complex-split-bill",
-  name: "Chia tiền nhóm phức tạp",
+  name: "Chia tiền nhóm online",
   shortDesc:
-    "Chia nhiều khoản chi theo người trả và người tham gia, cân đối công nợ rồi tạo link chia sẻ cho cả nhóm.",
+    "Chia tiền ăn uống, du lịch hoặc sinh hoạt theo người trả và người tham gia từng khoản. Xem ai cần chuyển cho ai và tạo liên kết chia sẻ.",
   category: "life",
   keywords: [
     "chia tiền nhóm",

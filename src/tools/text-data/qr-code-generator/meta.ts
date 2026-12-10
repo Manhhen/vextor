@@ -2,10 +2,11 @@ import type { ToolMeta } from "@/lib/tool-types";
 
 export const meta: ToolMeta = {
   slug: "qr-code-generator",
-  name: "Tạo mã QR & VietQR chuyển khoản",
+  name: "Tạo mã QR cho link, Wi-Fi và chuyển khoản",
   shortDesc:
-    "Tạo mã QR từ đường dẫn, văn bản, Wi-Fi hoặc thông tin chuyển khoản VietQR; tùy chỉnh và tải ảnh nhanh chóng.",
+    "Tạo mã QR cho đường dẫn, văn bản hoặc Wi-Fi. Dùng VietQR để tạo mã chuyển khoản ngân hàng, tùy chỉnh và tải ảnh về.",
   category: "text-data",
+  relatedSlugs: ["vietqr-batch-generator", "vn-excel-cleaner"],
   keywords: [
     "tạo mã qr",
     "qr code",

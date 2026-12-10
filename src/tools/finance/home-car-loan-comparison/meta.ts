@@ -2,9 +2,9 @@ import type { ToolMeta } from "@/lib/tool-types";
 
 export const meta: ToolMeta = {
   slug: "home-car-loan-comparison",
-  name: "Tính lãi vay mua nhà, mua xe",
+  name: "Tính lãi vay mua nhà và mua xe",
   shortDesc:
-    "So sánh lịch trả nợ, tiền lãi và khoản thanh toán giữa hai phương án lãi suất vay mua nhà hoặc mua xe.",
+    "Ước tính tiền gốc, lãi và khoản trả hằng tháng khi vay mua nhà hoặc mua xe. So sánh lịch trả nợ của hai phương án vay.",
   category: "finance",
   keywords: [
     "tính lãi vay mua nhà",

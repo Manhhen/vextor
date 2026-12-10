@@ -5,8 +5,10 @@ import { ArrowUpRight, ChevronDown, ChevronRight, Lock } from "lucide-react";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { ToolRunner } from "@/components/ToolRunner";
 import { TOOL_METAS, TOOL_META_BY_SLUG } from "@/lib/registry.generated";
-import { SITE_CONFIG } from "@/lib/site-config";
+import { pageMetadata, SITE_CONFIG } from "@/lib/site-config";
 import { CATEGORY_MAP } from "@/lib/tool-types";
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return TOOL_METAS.map((tool) => ({ slug: tool.slug }));
@@ -23,20 +25,7 @@ export async function generateMetadata({
     return { title: "Không tìm thấy công cụ" };
   }
 
-  return {
-    title: tool.name,
-    description: `${tool.shortDesc} — Miễn phí trên ${SITE_CONFIG.name}.`,
-    keywords: [...tool.keywords, "vextor", "vextor tools", "công cụ vextor"],
-    alternates: {
-      canonical: `${SITE_CONFIG.url}/tools/${tool.slug}`,
-    },
-    openGraph: {
-      title: `${tool.name} — ${SITE_CONFIG.name}`,
-      description: tool.shortDesc,
-      url: `${SITE_CONFIG.url}/tools/${tool.slug}`,
-      type: "website",
-    },
-  };
+  return pageMetadata(tool.name, tool.shortDesc, "/tools/" + tool.slug);
 }
 
 export default async function ToolPage({
@@ -51,13 +40,15 @@ export default async function ToolPage({
   }
 
   const category = CATEGORY_MAP[tool.category];
-  const related = TOOL_METAS.filter(
-    (item) => item.slug !== tool.slug && item.category === tool.category
-  ).slice(0, 3);
-  const otherTools =
-    related.length > 0
-      ? related
-      : TOOL_METAS.filter((item) => item.slug !== tool.slug).slice(0, 3);
+  const relatedSlugs = new Set([
+    ...(tool.relatedSlugs ?? []),
+    ...TOOL_METAS.filter((item) => item.category === tool.category).map((item) => item.slug),
+  ]);
+  relatedSlugs.delete(tool.slug);
+  const relatedTools = [...relatedSlugs]
+    .map((relatedSlug) => TOOL_META_BY_SLUG[relatedSlug])
+    .filter(Boolean)
+    .slice(0, 5);
 
   const webAppJsonLd = {
     "@context": "https://schema.org",
@@ -67,6 +58,7 @@ export default async function ToolPage({
     url: `${SITE_CONFIG.url}/tools/${tool.slug}`,
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "All",
+    inLanguage: "vi",
     offers: {
       "@type": "Offer",
       price: "0",
@@ -119,16 +111,16 @@ export default async function ToolPage({
     <div className="mx-auto w-full max-w-5xl px-5 pb-16 pt-5 sm:px-8 lg:px-12">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppJsonLd).replace(/</g, "\\u003c") }}
       />
       {faqJsonLd && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }}
         />
       )}
 
@@ -208,7 +200,7 @@ export default async function ToolPage({
         </article>
       )}
 
-      {otherTools.length > 0 && (
+      {relatedTools.length > 0 && (
         <section className="mt-10 border-t border-stone-300 pt-5">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h2 className="font-display text-2xl text-stone-950">Công cụ liên quan</h2>
@@ -217,7 +209,7 @@ export default async function ToolPage({
             </Link>
           </div>
           <div className="mt-2 grid gap-x-6 sm:grid-cols-2">
-            {otherTools.map((item) => (
+            {relatedTools.map((item) => (
               <Link
                 key={item.slug}
                 href={`/tools/${item.slug}`}

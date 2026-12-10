@@ -3,8 +3,10 @@
 export const meta: ToolMeta = {
   slug: "vn-salary-ot-calculator",
   name: "Tính lương Gross Net, OT và trợ cấp",
-  shortDesc: "Ước tính lương thực nhận, thuế TNCN, tiền làm thêm giờ, thai sản và trợ cấp thất nghiệp theo thông tin bạn nhập.",
+  shortDesc:
+    "Ước tính lương thực nhận từ lương gross, bảo hiểm và thuế TNCN. Có bảng tính tiền OT, thai sản và trợ cấp thất nghiệp.",
   category: "finance",
+  relatedSlugs: ["number-to-words-vn"],
   keywords: ["tính lương gross net", "công cụ tính thuế tncn", "tính tiền tăng ca OT", "trợ cấp thai sản", "bảo hiểm thất nghiệp"],
   badge: "Phổ biến",
   clientOnly: true,

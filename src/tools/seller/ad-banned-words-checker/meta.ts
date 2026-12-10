@@ -2,9 +2,9 @@ import type { ToolMeta } from "@/lib/tool-types";
 
 export const meta: ToolMeta = {
   slug: "ad-banned-words-checker",
-  name: "Kiểm tra Từ cấm Quảng cáo Facebook & TikTok",
+  name: "Kiểm tra từ cấm quảng cáo Facebook và TikTok",
   shortDesc:
-    "Rà soát caption và kịch bản bán hàng, đánh dấu cụm từ rủi ro, gợi ý cách diễn đạt thận trọng hơn trước khi đăng quảng cáo.",
+    "Rà soát nội dung quảng cáo Facebook và TikTok, đánh dấu cụm từ có rủi ro và xem gợi ý cách diễn đạt trước khi đăng.",
   category: "seller",
   keywords: [
     "kiểm tra từ cấm quảng cáo Facebook",

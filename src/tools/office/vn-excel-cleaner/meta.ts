@@ -2,9 +2,9 @@ import type { ToolMeta } from "@/lib/tool-types";
 
 export const meta: ToolMeta = {
   slug: "vn-excel-cleaner",
-  name: "Chuẩn hóa Excel/CSV & đổi font tiếng Việt",
+  name: "Làm sạch Excel và sửa lỗi font VNI, TCVN3",
   shortDesc:
-    "Dọn bảng tính, sửa chữ lỗi font TCVN3/VNI, chuẩn hóa họ tên và tải Excel hoặc CSV UTF-8 ngay trên trình duyệt.",
+    "Đổi font VNI, TCVN3 sang Unicode, chuẩn hóa họ tên và làm sạch dữ liệu Excel hoặc CSV. Tải bảng đã xử lý dưới dạng Excel hoặc CSV UTF-8.",
   category: "office",
   keywords: ["sửa lỗi font Excel", "đổi TCVN3 sang Unicode", "đổi VNI sang Unicode", "chuẩn hóa Excel", "tách họ tên tiếng Việt", "dọn dữ liệu CSV"],
   badge: "Mới",

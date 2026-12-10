@@ -22,8 +22,8 @@ export function CatalogHero({ toolCount, query, onQueryChange, searchRef }: Cata
   return (
     <section className={styles.hero} aria-labelledby="catalog-heading">
       <h1 id="catalog-heading" className={styles.headline}>
-        Hộp công cụ{" "}
-        <em>hằng ngày.</em>
+        Công cụ trực tuyến{" "}
+        <em>miễn phí.</em>
       </h1>
       <Image
         src="/hop-do-nghe.webp"

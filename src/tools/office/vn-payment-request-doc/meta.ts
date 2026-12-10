@@ -2,10 +2,11 @@ import type { ToolMeta } from "@/lib/tool-types";
 
 export const meta: ToolMeta = {
   slug: "vn-payment-request-doc",
-  name: "Tạo giấy đề nghị thanh toán & biên bản bàn giao",
+  name: "Tạo giấy đề nghị thanh toán và biên bản bàn giao",
   shortDesc:
-    "Soạn nhanh giấy đề nghị thanh toán, biên bản bàn giao và hợp đồng thuê nhà theo mẫu A4, xem trước và in thành PDF ngay trên trình duyệt.",
+    "Điền mẫu giấy đề nghị thanh toán, biên bản bàn giao hoặc hợp đồng thuê nhà. Xem trước bản A4 rồi in hoặc lưu dưới dạng PDF.",
   category: "office",
+  relatedSlugs: ["number-to-words-vn", "merge-pdf", "signature-pad-generator"],
   keywords: [
     "giấy đề nghị thanh toán",
     "biên bản bàn giao tài sản",

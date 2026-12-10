@@ -2,10 +2,11 @@ import type { ToolMeta } from "@/lib/tool-types";
 
 export const meta: ToolMeta = {
   slug: "diff-text-checker",
-  name: "So sánh khác biệt văn bản",
+  name: "So sánh văn bản online",
   shortDesc:
-    "So sánh hai đoạn văn bản hoặc mã nguồn theo từng dòng, làm nổi bật nội dung thêm, xóa và giữ nguyên ngay trên trình duyệt.",
+    "So sánh hai đoạn văn bản hoặc mã nguồn theo từng dòng. Xem phần thêm, xóa và giữ nguyên trực tiếp trên trình duyệt.",
   category: "dev",
+  relatedSlugs: ["remove-vn-accents", "csv-json-markdown-converter"],
   keywords: [
     "so sánh văn bản",
     "diff checker",

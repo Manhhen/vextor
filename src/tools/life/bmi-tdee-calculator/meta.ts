@@ -2,9 +2,9 @@ import type { ToolMeta } from "@/lib/tool-types";
 
 export const meta: ToolMeta = {
   slug: "bmi-tdee-calculator",
-  name: "Tính BMI, BMR & Calo TDEE",
+  name: "Tính BMI, BMR và TDEE",
   shortDesc:
-    "Tính chỉ số BMI, mức chuyển hóa cơ bản BMR, calo duy trì TDEE và lượng calo gợi ý theo mục tiêu.",
+    "Tính chỉ số khối cơ thể BMI, mức chuyển hóa cơ bản BMR và calo duy trì TDEE theo chiều cao, cân nặng, tuổi và mức vận động.",
   category: "life",
   keywords: [
     "tính BMI",

@@ -4,8 +4,9 @@ export const meta: ToolMeta = {
   slug: "csv-json-markdown-converter",
   name: "Chuyển đổi JSON, CSV, Excel và Markdown",
   shortDesc:
-    "Chuyển JSON, CSV, Excel ngay trên trình duyệt; đổi Markdown thành HTML, xem trước và in thành PDF.",
+    "Chuyển dữ liệu giữa JSON, CSV và Excel. Đổi Markdown sang HTML, xem trước và in thành PDF ngay trên trình duyệt.",
   category: "text-data",
+  relatedSlugs: ["json-formatter", "vn-excel-cleaner"],
   keywords: [
     "chuyển JSON sang CSV",
     "CSV sang JSON",

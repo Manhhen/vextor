@@ -3,8 +3,10 @@
 export const meta: ToolMeta = {
   slug: "vn-mock-data-generator",
   name: "Tạo dữ liệu giả lập Việt Nam",
-  shortDesc: "Sinh nhanh tối đa 1.000 dòng dữ liệu mẫu Việt Nam để thử API, giao diện và cơ sở dữ liệu; xuất JSON, CSV, SQL hoặc xem bảng ngay trên trình duyệt.",
+  shortDesc:
+    "Tạo tối đa 1.000 dòng dữ liệu mẫu Việt Nam để thử API, giao diện hoặc cơ sở dữ liệu. Xuất họ tên và các trường đã chọn sang JSON, CSV hoặc SQL.",
   category: "dev",
+  relatedSlugs: ["csv-json-markdown-converter", "vn-excel-cleaner"],
   keywords: ["mock data Việt Nam", "tạo dữ liệu giả lập", "dữ liệu test", "sinh dữ liệu JSON", "số điện thoại Việt Nam giả", "tạo dữ liệu CSV", "CCCD mẫu"],
   badge: "Mới",
   clientOnly: true,

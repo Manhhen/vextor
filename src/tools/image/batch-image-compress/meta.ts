@@ -2,10 +2,11 @@ import type { ToolMeta } from "@/lib/tool-types";
 
 export const meta: ToolMeta = {
   slug: "batch-image-compress",
-  name: "Nén & Đổi kích thước ảnh hàng loạt",
+  name: "Nén ảnh hàng loạt và đổi kích thước",
   shortDesc:
-    "Nén nhiều ảnh JPG, PNG, WebP cùng lúc, thu nhỏ chiều rộng và tải từng ảnh hoặc gói ZIP ngay trên trình duyệt.",
+    "Nén nhiều ảnh JPG, PNG hoặc WebP cùng lúc, đặt chiều rộng tối đa và tải từng ảnh hoặc cả gói ZIP. Xử lý ảnh ngay trên trình duyệt.",
   category: "image",
+  relatedSlugs: ["merge-pdf", "split-pdf"],
   keywords: [
     "nén ảnh hàng loạt",
     "giảm dung lượng ảnh",

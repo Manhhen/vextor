@@ -2,9 +2,9 @@ import type { ToolMeta } from "@/lib/tool-types";
 
 export const meta: ToolMeta = {
   slug: "lucky-wheel-team-picker",
-  name: "Vòng quay may mắn & Chia đội ngẫu nhiên",
+  name: "Vòng quay may mắn và chia đội ngẫu nhiên",
   shortDesc:
-    "Quay số trúng thưởng nhiều màu, tùy chỉnh trọng số và chia thành viên vào các đội ngẫu nhiên ngay trên trình duyệt.",
+    "Tạo vòng quay chọn tên hoặc bốc thăm trúng thưởng, tùy chỉnh trọng số và chia thành viên vào các đội ngẫu nhiên.",
   category: "life",
   keywords: [
     "vòng quay may mắn",

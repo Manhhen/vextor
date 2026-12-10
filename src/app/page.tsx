@@ -1,16 +1,12 @@
-import type { Metadata } from "next";
 import { HomeCatalog } from "@/components/HomeCatalog";
 import { TOOL_METAS } from "@/lib/registry.generated";
-import { SITE_CONFIG } from "@/lib/site-config";
+import { pageMetadata, SITE_CONFIG } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: SITE_CONFIG.brandTagline,
-  description: SITE_CONFIG.description,
-  keywords: SITE_CONFIG.keywords,
-  alternates: {
-    canonical: `${SITE_CONFIG.url}/`,
-  },
-};
+export const metadata = pageMetadata(
+  "Công cụ trực tuyến miễn phí",
+  SITE_CONFIG.description,
+  "/",
+);
 
 export default function HomePage() {
   const websiteJsonLd = {
@@ -48,15 +44,15 @@ export default function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c") }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c") }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd).replace(/</g, "\\u003c") }}
       />
       <HomeCatalog tools={TOOL_METAS} />
     </>

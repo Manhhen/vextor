@@ -2,9 +2,9 @@ import type { ToolMeta } from "@/lib/tool-types";
 
 export const meta: ToolMeta = {
   slug: "currency-converter",
-  name: "Quy đổi ngoại tệ",
+  name: "Quy đổi ngoại tệ theo tỷ giá tham khảo",
   shortDesc:
-    "Đổi nhanh VND, USD, EUR, JPY, KRW, CNY và nhiều ngoại tệ phổ biến theo tỷ giá tham khảo mới nhất hoặc tỷ giá tự nhập.",
+    "Quy đổi USD, EUR, yên Nhật, won Hàn Quốc và các ngoại tệ phổ biến sang VND. Dùng tỷ giá tham khảo hoặc nhập tỷ giá riêng.",
   category: "finance",
   keywords: [
     "quy đổi ngoại tệ",

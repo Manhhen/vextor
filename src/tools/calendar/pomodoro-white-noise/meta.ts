@@ -2,9 +2,9 @@ import type { ToolMeta } from "@/lib/tool-types";
 
 export const meta: ToolMeta = {
   slug: "pomodoro-white-noise",
-  name: "Đồng hồ Pomodoro & Trộn Tiếng ồn trắng",
+  name: "Đồng hồ Pomodoro và tiếng ồn trắng",
   shortDesc:
-    "Tập trung theo nhịp Pomodoro, đếm phiên hoàn thành và phối tiếng mưa, sóng biển, quán cà phê hoặc lửa trại ngay trên trình duyệt.",
+    "Hẹn giờ tập trung và nghỉ theo phương pháp Pomodoro. Theo dõi số phiên đã hoàn thành và trộn tiếng mưa, sóng biển hoặc âm thanh quán cà phê.",
   category: "calendar",
   keywords: [
     "đồng hồ pomodoro",

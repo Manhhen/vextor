@@ -2,9 +2,9 @@ import type { ToolMeta } from "@/lib/tool-types";
 
 export const meta: ToolMeta = {
   slug: "social-grid-splitter",
-  name: "Cắt ảnh lưới đăng Facebook / Instagram",
+  name: "Cắt ảnh lưới Facebook và Instagram",
   shortDesc:
-    "Chia ảnh thành lưới 3x3, 3x2, 3x1 hoặc 2x2, xem trước thứ tự đăng và tải từng ảnh hoặc gói ZIP ngay trên trình duyệt.",
+    "Chia ảnh thành lưới 3×3, 3×2, 3×1 hoặc 2×2. Xem trước thứ tự đăng và tải từng ô hoặc tải toàn bộ ảnh dưới dạng ZIP.",
   category: "image",
   keywords: [
     "cắt ảnh instagram 3x3",

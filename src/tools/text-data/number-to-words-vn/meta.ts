@@ -4,8 +4,9 @@ export const meta: ToolMeta = {
   slug: "number-to-words-vn",
   name: "Đọc số tiền thành chữ",
   shortDesc:
-    "Chuyển số nguyên và số thập phân lớn thành chữ tiếng Việt hoặc tiếng Anh, tiện điền hợp đồng và hóa đơn.",
+    "Chuyển số tiền và số thập phân thành chữ tiếng Việt hoặc tiếng Anh. Sao chép cách đọc để điền hóa đơn, hợp đồng hoặc chứng từ.",
   category: "text-data",
+  relatedSlugs: ["vn-payment-request-doc", "vietqr-batch-generator"],
   keywords: ["đọc số thành chữ", "số tiền thành chữ", "number to words", "đọc số tiếng Anh", "viết số tiền", "đọc số tiền bằng chữ", "chuyển số thành chữ tiếng Việt", "viết tiền bằng chữ trên hóa đơn", "đọc số thập phân", "vextor", "công cụ đọc số thành chữ Vextor"],
   clientOnly: true,
   howTo: [

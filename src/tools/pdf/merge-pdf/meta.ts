@@ -2,10 +2,11 @@ import type { ToolMeta } from "@/lib/tool-types";
 
 export const meta: ToolMeta = {
   slug: "merge-pdf",
-  name: "Ghép nhiều file PDF",
+  name: "Ghép file PDF online",
   shortDesc:
-    "Ghép nhiều tài liệu PDF thành một file theo thứ tự bạn chọn, ngay trên trình duyệt.",
+    "Gộp nhiều file PDF thành một tài liệu theo thứ tự bạn chọn. Ghép và tải PDF ngay trên trình duyệt, không cần tải tài liệu lên máy chủ.",
   category: "pdf",
+  relatedSlugs: ["vn-payment-request-doc", "signature-pad-generator", "batch-image-compress"],
   keywords: ["ghép pdf", "nối file pdf", "gộp tài liệu pdf", "merge pdf", "ghép nhiều file pdf thành một", "gộp pdf online miễn phí", "ghép file pdf không cần phần mềm", "nối trang pdf", "vextor", "ghép PDF Vextor"],
   badge: "Mới",
   clientOnly: true,

@@ -2,10 +2,11 @@
 
 export const meta: ToolMeta = {
   slug: "json-formatter",
-  name: "Định dạng & Kiểm tra lỗi JSON",
+  name: "Định dạng và kiểm tra lỗi JSON",
   shortDesc:
-    "Làm đẹp, thu gọn, sắp xếp khóa và kiểm tra cú pháp JSON ngay trên trình duyệt.",
+    "Làm đẹp, thu gọn và kiểm tra cú pháp JSON trực tuyến. Chọn mức thụt lề, sắp xếp khóa và sao chép kết quả ngay trên trình duyệt.",
   category: "dev",
+  relatedSlugs: ["csv-json-markdown-converter", "remove-vn-accents"],
   keywords: ["json formatter", "định dạng json", "kiểm tra lỗi json", "minify json", "sắp xếp key json", "format json online", "sửa lỗi cú pháp json", "làm đẹp json", "json beautifier tiếng Việt", "kiểm tra json hợp lệ", "vextor", "công cụ JSON Vextor"],
   badge: "Mới",
   clientOnly: true,

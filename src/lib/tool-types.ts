@@ -16,6 +16,7 @@ export interface ToolCategory {
   name: string;
   shortName: string;
   description: string;
+  seoTitle: string;
   seoIntro: string;
   accentClass: string;
   badgeClass: string;
@@ -27,8 +28,9 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     name: "Văn phòng & Kế toán",
     shortName: "Văn phòng",
     description: "Chuẩn hóa Excel VNI/TCVN3, tách họ tên, VietQR hàng loạt, đọc số thành chữ",
+    seoTitle: "Công cụ văn phòng và kế toán",
     seoIntro:
-      "Bộ công cụ chuyên biệt cho dân văn phòng, hành chính nhân sự và kế toán Việt Nam: xử lý dữ liệu Excel/CSV lỗi font, tách họ tên chuẩn tiếng Việt, xuất mã chuyển khoản VietQR hàng loạt và tạo chứng từ nhanh ngay trên trình duyệt.",
+      "Làm sạch Excel và CSV, sửa lỗi font tiếng Việt, tạo VietQR hàng loạt và soạn mẫu giấy đề nghị thanh toán trên trình duyệt.",
     accentClass: "text-[#7b3f2b] bg-[#f6ebe5] border-[#e7cfc4]",
     badgeClass: "bg-[#f6ebe5] text-[#7b3f2b]",
   },
@@ -37,8 +39,9 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     name: "Tài chính & Lương thuế",
     shortName: "Tài chính",
     description: "Quy đổi ngoại tệ, tính lương Gross-Net & OT, lãi vay mua nhà/xe, lãi kép",
+    seoTitle: "Công cụ tính lương, lãi vay và tỷ giá",
     seoIntro:
-      "Các công cụ tính toán tài chính cá nhân theo quy định và bối cảnh Việt Nam: quy đổi tỷ giá ngoại tệ, tính lương Gross ↔ Net, tiền làm thêm giờ (OT), bảo hiểm, thuế TNCN và bảng dòng tiền trả góp mua nhà, mua xe.",
+      "Ước tính lương Gross Net và tiền OT, so sánh lãi vay mua nhà hoặc mua xe và quy đổi ngoại tệ theo tỷ giá tham khảo.",
     accentClass: "text-[#2c5e46] bg-[#ebf3ee] border-[#c8ded1]",
     badgeClass: "bg-[#ebf3ee] text-[#2c5e46]",
   },
@@ -47,8 +50,9 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     name: "Bán hàng & Creator",
     shortName: "Bán hàng",
     description: "Tính giá bán Shopee/TikTok/Lazada, ROAS hòa vốn, kiểm tra từ cấm Ads",
+    seoTitle: "Công cụ bán hàng Shopee và TikTok Shop",
     seoIntro:
-      "Trợ lý đắc lực cho nhà bán hàng online và nhà sáng tạo nội dung: tính giá bán tối thiểu sau phí sàn Shopee/TikTok Shop/Lazada, tính ROAS hòa vốn và quét từ ngữ vi phạm chính sách quảng cáo trước khi chạy Ads.",
+      "Tính giá bán sau phí sàn Shopee, TikTok Shop hoặc Lazada, ước tính ROAS hòa vốn và rà soát từ ngữ có rủi ro trong quảng cáo.",
     accentClass: "text-[#8f491d] bg-[#faf0e6] border-[#ead3bb]",
     badgeClass: "bg-[#faf0e6] text-[#8f491d]",
   },
@@ -57,8 +61,9 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     name: "Ảnh & Đồ họa",
     shortName: "Ảnh",
     description: "Nén ảnh hàng loạt, cắt lưới 3x3, đóng dấu watermark, tạo chữ ký PNG",
+    seoTitle: "Công cụ chỉnh sửa ảnh online",
     seoIntro:
-      "Xử lý ảnh tốc độ cao ngay trên trình duyệt bằng Canvas API: nén dung lượng giữ nét, chuyển sang WebP, cắt ảnh lưới đăng Facebook/Instagram, tạo chữ ký điện tử nền trong suốt và đóng dấu bản quyền hàng loạt.",
+      "Nén và đổi kích thước ảnh, chèn watermark hàng loạt, cắt ảnh lưới Facebook hoặc Instagram và tạo ảnh chữ ký PNG.",
     accentClass: "text-[#2d586e] bg-[#ecf3f7] border-[#c9dce6]",
     badgeClass: "bg-[#ecf3f7] text-[#2d586e]",
   },
@@ -67,8 +72,9 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     name: "PDF & Tài liệu",
     shortName: "PDF",
     description: "Ghép file, tách trang, xoay/xóa trang, ảnh sang PDF bảo mật trên máy",
+    seoTitle: "Công cụ ghép và tách file PDF online",
     seoIntro:
-      "Các tiện ích xử lý PDF chạy hoàn toàn cục bộ trên trình duyệt của bạn, không tải tài liệu nhạy cảm lên máy chủ ngoài: ghép nhiều file, tách trang lẻ và tối ưu hồ sơ trực tuyến.",
+      "Ghép nhiều tài liệu thành một file PDF hoặc trích xuất các trang cần dùng. Các tiện ích xử lý tài liệu ngay trên trình duyệt.",
     accentClass: "text-[#8a3434] bg-[#f9eceb] border-[#e8cac8]",
     badgeClass: "bg-[#f9eceb] text-[#8a3434]",
   },
@@ -77,8 +83,9 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     name: "Văn bản & Dữ liệu",
     shortName: "Văn bản",
     description: "Bỏ dấu tiếng Việt, đọc số thành chữ, tạo QR, CSV ↔ JSON, so sánh văn bản",
+    seoTitle: "Công cụ xử lý văn bản và dữ liệu",
     seoIntro:
-      "Công cụ xử lý văn bản và dữ liệu đa năng hỗ trợ sâu tiếng Việt: bỏ dấu chuẩn chữ đ/Đ, đọc số tiền thành chữ cho hóa đơn hợp đồng, tạo mã QR/VietQR và chuyển đổi định dạng dữ liệu tức thì.",
+      "Bỏ dấu tiếng Việt, đọc số tiền thành chữ, tạo mã QR cho Wi-Fi hoặc chuyển khoản và chuyển đổi dữ liệu JSON, CSV, Excel.",
     accentClass: "text-[#4a4775] bg-[#efeff6] border-[#d4d3e6]",
     badgeClass: "bg-[#efeff6] text-[#4a4775]",
   },
@@ -87,8 +94,9 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     name: "Kỹ thuật & Mock Data",
     shortName: "Kỹ thuật",
     description: "JSON formatter, Mock Data Việt Nam, Regex, Base64, JWT, mật khẩu",
+    seoTitle: "Công cụ lập trình và dữ liệu giả lập",
     seoIntro:
-      "Bộ đồ nghề gọn nhẹ cho lập trình viên và tester: làm đẹp/kiểm tra lỗi JSON, tạo hàng nghìn dòng dữ liệu giả lập chuẩn định dạng Việt Nam (SĐT, họ tên, 63 tỉnh thành), giải mã JWT và kiểm tra Regex.",
+      "Định dạng JSON, so sánh văn bản hoặc mã nguồn và tạo dữ liệu giả lập Việt Nam để kiểm thử API, giao diện và cơ sở dữ liệu.",
     accentClass: "text-[#3f3c38] bg-[#f0ede6] border-[#dad4c9]",
     badgeClass: "bg-[#f0ede6] text-[#3f3c38]",
   },
@@ -97,8 +105,9 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     name: "Lịch & Tập trung",
     shortName: "Lịch & Giờ",
     description: "Đổi ngày âm dương, đếm ngày làm việc, Pomodoro & tiếng ồn trắng",
+    seoTitle: "Lịch âm dương và đồng hồ Pomodoro",
     seoIntro:
-      "Tra cứu lịch âm dương chuẩn múi giờ Việt Nam (UTC+7), xem Can Chi, tính ngày làm việc và không gian làm việc tập trung với đồng hồ Pomodoro kết hợp trộn âm thanh tiếng ồn trắng.",
+      "Đổi ngày âm dương theo lịch Việt Nam, tra Can Chi, đếm ngày đến Tết hoặc hẹn giờ tập trung với Pomodoro và tiếng ồn trắng.",
     accentClass: "text-[#805517] bg-[#f9f2e4] border-[#e7d6b5]",
     badgeClass: "bg-[#f9f2e4] text-[#805517]",
   },
@@ -107,8 +116,9 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     name: "Đời sống & Tương tác",
     shortName: "Đời sống",
     description: "Vòng quay may mắn, chia tiền nhóm, tính BMI/TDEE, điểm GPA, tiền điện",
+    seoTitle: "Tiện ích đời sống và học tập online",
     seoIntro:
-      "Tiện ích thiết thực cho sinh hoạt hằng ngày, lớp học và hội nhóm: vòng quay may mắn livestream/teambuilding, chia tiền nhóm thông minh, tính BMI/TDEE, tính điểm GPA và chi phí sinh hoạt.",
+      "Tạo vòng quay may mắn, chia tiền nhóm, tính điểm GPA hoặc ước tính BMI và lượng calo duy trì theo mức vận động.",
     accentClass: "text-[#275e5a] bg-[#eaf4f2] border-[#c4dfdb]",
     badgeClass: "bg-[#eaf4f2] text-[#275e5a]",
   },
@@ -136,6 +146,7 @@ export interface ToolMeta {
   keywords: string[];
   badge?: "Mới" | "Phổ biến" | "Nổi bật";
   clientOnly?: boolean;
+  relatedSlugs?: string[];
   howTo?: string[];
   formulaNote?: string;
   seoSections?: ToolSeoSection[];

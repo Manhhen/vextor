@@ -2,10 +2,11 @@ import type { ToolMeta } from "@/lib/tool-types";
 
 export const meta: ToolMeta = {
   slug: "split-pdf",
-  name: "Tách & trích xuất trang PDF",
+  name: "Tách file PDF và trích xuất trang",
   shortDesc:
-    "Trích xuất một khoảng trang thành PDF mới hoặc tách từng trang thành các file riêng trong ZIP ngay trên trình duyệt.",
+    "Chọn các trang cần trích xuất từ PDF hoặc tách từng trang thành file riêng. Tải PDF hoặc gói ZIP trực tiếp từ trình duyệt.",
   category: "pdf",
+  relatedSlugs: ["vn-payment-request-doc", "signature-pad-generator"],
   keywords: [
     "tách pdf",
     "trích xuất trang pdf",

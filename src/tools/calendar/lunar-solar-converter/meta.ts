@@ -2,9 +2,9 @@ import type { ToolMeta } from "@/lib/tool-types";
 
 export const meta: ToolMeta = {
   slug: "lunar-solar-converter",
-  name: "Đổi ngày Âm Dương & Can Chi",
+  name: "Đổi ngày âm dương và tra Can Chi",
   shortDesc:
-    "Chuyển đổi chính xác 2 chiều giữa Dương lịch và Âm lịch Việt Nam (UTC+7), hỗ trợ tháng nhuận, xem Can Chi và đếm ngày đến Tết.",
+    "Đổi ngày dương lịch sang âm lịch Việt Nam và ngược lại, chọn tháng nhuận, tra Can Chi và đếm số ngày còn lại đến Tết.",
   category: "calendar",
   keywords: [
     "đổi ngày âm dương",

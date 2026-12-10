@@ -4,12 +4,14 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { TOOL_METAS } from "@/lib/registry.generated";
-import { SITE_CONFIG } from "@/lib/site-config";
+import { pageMetadata, SITE_CONFIG } from "@/lib/site-config";
 import {
   CATEGORY_MAP,
   TOOL_CATEGORIES,
   type ToolCategoryId,
 } from "@/lib/tool-types";
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return TOOL_CATEGORIES.map((cat) => ({ category: cat.id }));
@@ -26,18 +28,7 @@ export async function generateMetadata({
     return { title: "Không tìm thấy nhóm công cụ" };
   }
 
-  return {
-    title: `Công cụ ${cat.name}`,
-    description: cat.seoIntro,
-    alternates: {
-      canonical: `${SITE_CONFIG.url}/nhom/${cat.id}`,
-    },
-    openGraph: {
-      title: `Công cụ ${cat.name} — ${SITE_CONFIG.name}`,
-      description: cat.seoIntro,
-      type: "website",
-    },
-  };
+  return pageMetadata(cat.seoTitle, cat.seoIntro, "/nhom/" + cat.id);
 }
 
 export default async function CategoryHubPage({
@@ -77,7 +68,7 @@ export default async function CategoryHubPage({
     <div className="mx-auto w-full max-w-7xl px-5 pb-16 pt-5 sm:px-8 lg:px-12">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }}
       />
       <nav aria-label="Đường dẫn" className="flex flex-wrap items-center gap-2 text-xs text-stone-600">
         <Link href="/" className="py-2 hover:text-[#a4371c] hover:underline">Trang chủ</Link>
@@ -91,7 +82,7 @@ export default async function CategoryHubPage({
           <span>{tools.length} công cụ</span>
         </div>
         <h1 className="font-display text-4xl leading-tight tracking-tight text-stone-950 sm:text-5xl lg:text-6xl">
-          {cat.name}
+          {cat.seoTitle}
         </h1>
         <p className="mt-4 max-w-[70ch] text-sm leading-7 text-stone-600 sm:text-base sm:leading-7">
           {cat.seoIntro}

@@ -33,20 +33,6 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.description,
-  keywords: SITE_CONFIG.keywords,
-  openGraph: {
-    type: "website",
-    locale: SITE_CONFIG.locale,
-    siteName: SITE_CONFIG.name,
-    url: SITE_CONFIG.url,
-    title: SITE_CONFIG.brandTagline,
-    description: SITE_CONFIG.description,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_CONFIG.brandTagline,
-    description: SITE_CONFIG.description,
-  },
 };
 
 export default function RootLayout({
