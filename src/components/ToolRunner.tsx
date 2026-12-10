@@ -78,7 +78,7 @@ export function ToolRunner({ slug }: { slug: string }) {
 
   if (!loaderExists || asyncError) {
     return (
-      <div className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-sm text-rose-700">
+      <div className="rounded-2xl border border-[#ecc8c5] bg-[#fdf0ef] p-6 text-sm text-[#a93730]">
         {!loaderExists ? "Không tìm thấy module cho công cụ này." : asyncError}
       </div>
     );
@@ -86,9 +86,9 @@ export function ToolRunner({ slug }: { slug: string }) {
 
   if (!ToolComp) {
     return (
-      <div className="flex min-h-[260px] items-center justify-center rounded-2xl border border-slate-200 bg-white p-8">
-        <div className="flex items-center gap-2.5 text-sm text-slate-500">
-          <Loader2 className="h-5 w-5 animate-spin text-blue-600" />
+      <div className="flex min-h-[260px] items-center justify-center rounded-2xl border border-[#e6e1d6] bg-white p-8">
+        <div className="flex items-center gap-2.5 text-sm text-stone-500">
+          <Loader2 className="h-5 w-5 animate-spin text-[#9a462c]" />
           <span>Đang tải công cụ...</span>
         </div>
       </div>
@@ -96,7 +96,7 @@ export function ToolRunner({ slug }: { slug: string }) {
   }
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+    <div className="rounded-2xl border border-[#e6e1d6] bg-white p-5 sm:p-7">
       <ToolComp slug={slug} onStart={handleStart} onComplete={handleComplete} />
     </div>
   );

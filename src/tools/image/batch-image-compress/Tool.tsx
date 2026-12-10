@@ -259,17 +259,17 @@ export default function BatchImageCompressTool({ onStart, onComplete }: ToolProp
           setDragging(false);
           addFiles(event.dataTransfer.files);
         }}
-        className={`rounded-2xl border-2 border-dashed p-7 text-center transition sm:p-10 ${dragging ? "border-sky-500 bg-sky-50" : "border-slate-300 bg-slate-50/70 hover:border-sky-400"}`}
+        className={`rounded-2xl border-2 border-dashed p-7 text-center transition-colors sm:p-10 ${dragging ? "border-[#9a462c] bg-[#f7ebe6]/60" : "border-[#d5cec0] bg-[#f7f4ee] hover:border-[#9a462c] hover:bg-[#f7ebe6]/40"}`}
       >
-        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-100 text-sky-700">
+        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f7ebe6] text-[#9a462c]">
           <ImagePlus className="h-6 w-6" />
         </div>
-        <p className="font-semibold text-slate-900">Kéo thả ảnh vào đây</p>
-        <p className="mt-1 text-sm text-slate-500">Hỗ trợ JPG, PNG, WebP · Tối đa 40 MB mỗi ảnh</p>
+        <p className="font-semibold text-stone-950">Kéo thả ảnh vào đây</p>
+        <p className="mt-1 text-sm text-stone-500">Hỗ trợ JPG, PNG, WebP · Tối đa 40 MB mỗi ảnh</p>
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="mt-4 rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-sky-700"
+          className="mt-4 rounded-xl bg-[#9a462c] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#7f3822]"
         >
           Chọn ảnh
         </button>
@@ -286,81 +286,81 @@ export default function BatchImageCompressTool({ onStart, onComplete }: ToolProp
         />
       </div>
 
-      <div className="grid gap-5 rounded-2xl border border-slate-200 p-4 sm:grid-cols-2 sm:p-5">
+      <div className="grid gap-5 rounded-2xl border border-[#e6e1d6] bg-white p-4 sm:grid-cols-2 sm:p-5">
         <div>
           <div className="mb-2 flex items-center justify-between">
-            <label htmlFor="compress-quality" className="text-sm font-semibold text-slate-800">Chất lượng nén</label>
-            <span className="rounded-lg bg-sky-50 px-2 py-1 text-sm font-bold text-sky-700">{quality}%</span>
+            <label htmlFor="compress-quality" className="text-sm font-semibold text-stone-800">Chất lượng nén</label>
+            <span className="rounded-lg bg-[#f7ebe6] px-2 py-1 text-sm font-bold tabular-nums text-[#9a462c]">{quality}%</span>
           </div>
-          <input id="compress-quality" type="range" min="10" max="100" value={quality} onChange={(event) => handleQuality(Number(event.target.value))} className="w-full accent-sky-600" />
-          <div className="flex justify-between text-xs text-slate-500"><span>Nhẹ hơn</span><span>Nét hơn</span></div>
+          <input id="compress-quality" type="range" min="10" max="100" value={quality} onChange={(event) => handleQuality(Number(event.target.value))} className="w-full accent-[#9a462c]" />
+          <div className="flex justify-between text-xs text-stone-500"><span>Nhẹ hơn</span><span>Nét hơn</span></div>
         </div>
         <div className="space-y-2">
-          <label htmlFor="export-format" className="block text-sm font-semibold text-slate-800">Định dạng xuất</label>
-          <select id="export-format" value={format} onChange={(event) => { onStart(); setFormat(event.target.value as ExportFormat); }} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 focus:border-sky-500 focus:outline-none">
+          <label htmlFor="export-format" className="block text-sm font-semibold text-stone-800">Định dạng xuất</label>
+          <select id="export-format" value={format} onChange={(event) => { onStart(); setFormat(event.target.value as ExportFormat); }} className="w-full rounded-xl border border-[#dcd5c7] bg-white px-3 py-2.5 text-sm text-stone-900 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15">
             <option value="original">Giữ nguyên định dạng</option>
             <option value="image/webp">WebP</option>
             <option value="image/jpeg">JPEG</option>
           </select>
         </div>
         <div className="space-y-2 sm:col-span-2">
-          <label htmlFor="max-width" className="block text-sm font-semibold text-slate-800">Chiều rộng tối đa</label>
+          <label htmlFor="max-width" className="block text-sm font-semibold text-stone-800">Chiều rộng tối đa</label>
           <div className="flex flex-col gap-2 sm:flex-row">
-            <select id="max-width" value={widthOption} onChange={(event) => { onStart(); setWidthOption(event.target.value); }} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 focus:border-sky-500 focus:outline-none sm:max-w-xs">
+            <select id="max-width" value={widthOption} onChange={(event) => { onStart(); setWidthOption(event.target.value); }} className="w-full rounded-xl border border-[#dcd5c7] bg-white px-3 py-2.5 text-sm text-stone-900 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15 sm:max-w-xs">
               <option value="original">Giữ nguyên kích thước</option>
               <option value="1920">1920 px</option>
               <option value="1200">1200 px</option>
               <option value="800">800 px</option>
               <option value="custom">Tùy chỉnh</option>
             </select>
-            {widthOption === "custom" && <input aria-label="Chiều rộng tùy chỉnh" type="number" min="1" max="20000" value={customWidth} onChange={(event) => { onStart(); setCustomWidth(event.target.value); }} className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm sm:w-40" />}
+            {widthOption === "custom" && <input aria-label="Chiều rộng tùy chỉnh" type="number" min="1" max="20000" value={customWidth} onChange={(event) => { onStart(); setCustomWidth(event.target.value); }} className="w-full rounded-xl border border-[#dcd5c7] bg-white px-3 py-2.5 text-sm tabular-nums text-stone-900 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15 sm:w-40" />}
           </div>
-          <p className="text-xs text-slate-500">Ảnh nhỏ hơn mức đã chọn sẽ giữ nguyên; tỷ lệ ảnh luôn được bảo toàn.</p>
+          <p className="text-xs text-stone-500">Ảnh nhỏ hơn mức đã chọn sẽ giữ nguyên; tỷ lệ ảnh luôn được bảo toàn.</p>
         </div>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="text-sm text-slate-600">{items.length ? <><strong className="text-slate-900">{items.length}</strong> ảnh đã chọn</> : "Sẵn sàng xử lý ảnh của bạn"}</div>
+        <div className="text-sm text-stone-600">{items.length ? <><strong className="tabular-nums text-stone-950">{items.length}</strong> ảnh đã chọn</> : "Sẵn sàng xử lý ảnh của bạn"}</div>
         <div className="flex flex-wrap gap-2">
-          {items.length > 0 && <button type="button" onClick={clearAll} className="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Xóa tất cả</button>}
-          <button type="button" onClick={() => void compress()} disabled={!items.length || processing} className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-50">
+          {items.length > 0 && <button type="button" onClick={clearAll} className="rounded-xl border border-[#dcd5c7] bg-white px-3.5 py-2.5 text-sm font-semibold text-stone-700 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c]">Xóa tất cả</button>}
+          <button type="button" onClick={() => void compress()} disabled={!items.length || processing} className="inline-flex items-center gap-2 rounded-xl bg-[#9a462c] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#7f3822] disabled:cursor-not-allowed disabled:opacity-50">
             {processing ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
             {processing ? "Đang nén ảnh..." : "Nén ảnh"}
           </button>
         </div>
       </div>
 
-      {error && <div role="alert" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">{error}</div>}
+      {error && <div role="alert" className="rounded-xl border border-[#e7d6b5] bg-[#fbf4e7] px-4 py-3 text-sm text-[#805517]">{error}</div>}
 
-      {items.length > 0 && <div className="overflow-hidden rounded-2xl border border-slate-200">
-        <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-4 py-3">
-          <h3 className="text-sm font-bold text-slate-800">Danh sách ảnh</h3>
-          {results.length > 0 && <button type="button" onClick={() => void downloadZip()} disabled={packing} className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-700 disabled:opacity-60">
+      {items.length > 0 && <div className="overflow-hidden rounded-2xl border border-[#e6e1d6] bg-white">
+        <div className="flex items-center justify-between border-b border-[#e6e1d6] bg-[#faf8f4] px-4 py-3">
+          <h3 className="text-sm font-bold text-stone-900">Danh sách ảnh</h3>
+          {results.length > 0 && <button type="button" onClick={() => void downloadZip()} disabled={packing} className="inline-flex items-center gap-1.5 rounded-lg bg-[#9a462c] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#7f3822] disabled:opacity-60">
             {packing ? <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> : <Package className="h-3.5 w-3.5" />}
             Tải tất cả dạng ZIP
           </button>}
         </div>
-        <ul className="divide-y divide-slate-100">
+        <ul className="divide-y divide-[#e6e1d6]">
           {items.map((item) => {
             const result = results.find((entry) => entry.id === item.id);
             const reduction = result ? Math.round((1 - result.blob.size / result.originalSize) * 100) : null;
             return <li key={item.id} className="flex flex-wrap items-center gap-3 px-3 py-3 sm:flex-nowrap sm:px-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={result?.previewUrl ?? item.previewUrl} alt={`Xem trước ${item.file.name}`} className="h-14 w-14 shrink-0 rounded-lg border border-slate-200 bg-slate-50 object-cover" />
+              <img src={result?.previewUrl ?? item.previewUrl} alt={`Xem trước ${item.file.name}`} className="h-14 w-14 shrink-0 rounded-lg border border-[#e6e1d6] bg-[#f7f4ee] object-cover" />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-slate-800" title={item.file.name}>{item.file.name}</p>
-                <p className="mt-0.5 text-xs text-slate-500">{formatBytes(item.file.size)}{result && <> <span className="mx-1">→</span> <strong className="text-slate-700">{formatBytes(result.blob.size)}</strong> <span className={`ml-1 font-semibold ${reduction !== null && reduction > 0 ? "text-emerald-700" : "text-slate-500"}`}>{reduction}% giảm</span></>}</p>
+                <p className="truncate text-sm font-semibold text-stone-900" title={item.file.name}>{item.file.name}</p>
+                <p className="mt-0.5 text-xs tabular-nums text-stone-500">{formatBytes(item.file.size)}{result && <> <span className="mx-1">→</span> <strong className="text-stone-800">{formatBytes(result.blob.size)}</strong> <span className={`ml-1 font-semibold ${reduction !== null && reduction > 0 ? "text-[#2d6a4f]" : "text-stone-500"}`}>{reduction}% giảm</span></>}</p>
               </div>
               <div className="ml-auto flex items-center gap-2">
-                {result && <button type="button" onClick={() => downloadOne(result)} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"><Download className="h-3.5 w-3.5" /><span className="hidden sm:inline">Tải ảnh</span></button>}
-                <button type="button" onClick={() => removeItem(item.id)} aria-label={`Xóa ${item.file.name}`} className="rounded-lg p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600"><X className="h-4 w-4" /></button>
+                {result && <button type="button" onClick={() => downloadOne(result)} className="inline-flex items-center gap-1.5 rounded-lg border border-[#dcd5c7] bg-white px-3 py-2 text-xs font-semibold text-stone-700 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c]"><Download className="h-3.5 w-3.5" /><span className="hidden sm:inline">Tải ảnh</span></button>}
+                <button type="button" onClick={() => removeItem(item.id)} aria-label={`Xóa ${item.file.name}`} className="rounded-lg p-2 text-stone-400 transition-colors hover:bg-[#fdf0ef] hover:text-[#a93730]"><X className="h-4 w-4" /></button>
               </div>
             </li>;
           })}
         </ul>
       </div>}
 
-      <p className="text-center text-xs text-slate-500">Ảnh được xử lý ngay trên thiết bị của bạn, không tải lên máy chủ.</p>
+      <p className="text-center text-xs text-stone-500">Ảnh được xử lý ngay trên thiết bị của bạn, không tải lên máy chủ.</p>
     </div>
   );
 }

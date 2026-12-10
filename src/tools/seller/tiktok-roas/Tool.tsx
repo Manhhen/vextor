@@ -67,8 +67,8 @@ export default function TiktokRoasTool({ onStart, onComplete }: ToolProps) {
     step = 1000
   ) => (
     <div>
-      <label className="mb-1 block text-xs font-semibold text-slate-700">{label}</label>
-      <div className="flex rounded-xl border border-slate-300 bg-white focus-within:border-blue-500">
+      <label className="mb-1 block text-xs font-semibold text-stone-700">{label}</label>
+      <div className="flex rounded-xl border border-[#dcd5c7] bg-white transition-colors focus-within:border-[#9a462c] focus-within:ring-3 focus-within:ring-[#9a462c]/15">
         <input
           type="number"
           min={0}
@@ -78,9 +78,9 @@ export default function TiktokRoasTool({ onStart, onComplete }: ToolProps) {
             onStart();
             setter(Math.max(0, Number(e.target.value) || 0));
           }}
-          className="w-full rounded-l-xl px-3 py-2 text-sm font-semibold text-slate-900 focus:outline-none"
+          className="w-full rounded-l-xl px-3 py-2 text-sm font-semibold tabular-nums text-stone-950 focus:outline-none"
         />
-        <span className="flex items-center rounded-r-xl border-l border-slate-200 bg-slate-50 px-2.5 text-xs font-medium text-slate-500">
+        <span className="flex items-center rounded-r-xl border-l border-[#e6e1d6] bg-[#faf8f4] px-2.5 text-xs font-medium text-stone-500">
           {suffix}
         </span>
       </div>
@@ -103,32 +103,32 @@ export default function TiktokRoasTool({ onStart, onComplete }: ToolProps) {
 
       {/* Results */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-orange-200 bg-orange-50/70 p-4">
-          <div className="text-xs font-semibold text-orange-800">ROAS hòa vốn tối thiểu</div>
-          <div className="mt-1 text-2xl font-bold text-orange-950">
+        <div className="rounded-2xl border border-[#e7cfc4] bg-[#f7ebe6]/70 p-4">
+          <div className="text-xs font-semibold text-[#7b3f2b]">ROAS hòa vốn tối thiểu</div>
+          <div className="mt-1 text-2xl font-bold tabular-nums text-[#9a462c]">
             {Number.isFinite(calc.breakEvenRoas) ? `${calc.breakEvenRoas.toFixed(2)}x` : "Lỗ vốn"}
           </div>
-          <div className="mt-1 text-xs text-orange-800/80">
+          <div className="mt-1 text-xs text-[#7b3f2b]/80">
             Thấp hơn mức này sẽ lỗ quảng cáo
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-          <div className="text-xs font-semibold text-slate-600">Lãi trước quảng cáo / đơn</div>
-          <div className="mt-1 text-2xl font-bold text-slate-950">
+        <div className="rounded-2xl border border-[#e6e1d6] bg-[#faf8f4] p-4">
+          <div className="text-xs font-semibold text-stone-600">Lãi trước quảng cáo / đơn</div>
+          <div className="mt-1 text-2xl font-bold tabular-nums text-stone-950">
             {formatVnd(calc.grossProfitBeforeAds)}
           </div>
-          <div className="mt-1 text-xs text-slate-500">
+          <div className="mt-1 text-xs tabular-nums text-stone-500">
             CPA tối đa: {formatVnd(calc.maxCpa)}
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-          <div className="text-xs font-semibold text-slate-600">Chi phí Ads ở ROAS {targetRoas}x</div>
-          <div className="mt-1 text-2xl font-bold text-slate-950">
+        <div className="rounded-2xl border border-[#e6e1d6] bg-[#faf8f4] p-4">
+          <div className="text-xs font-semibold tabular-nums text-stone-600">Chi phí Ads ở ROAS {targetRoas}x</div>
+          <div className="mt-1 text-2xl font-bold tabular-nums text-stone-950">
             {formatVnd(calc.adCostAtTarget)}
           </div>
-          <div className="mt-1 text-xs text-slate-500">
+          <div className="mt-1 text-xs tabular-nums text-stone-500">
             Phí sàn + thuế: {formatVnd(calc.feeAmount)}
           </div>
         </div>
@@ -136,19 +136,19 @@ export default function TiktokRoasTool({ onStart, onComplete }: ToolProps) {
         <div
           className={`rounded-2xl border p-4 ${
             calc.netProfitPerOrder >= 0
-              ? "border-emerald-200 bg-emerald-50"
-              : "border-rose-200 bg-rose-50"
+              ? "border-[#c8ded1] bg-[#ebf3ee]"
+              : "border-[#ecc8c5] bg-[#fdf0ef]"
           }`}
         >
-          <div className="text-xs font-semibold text-slate-700">Lãi ròng mỗi đơn</div>
+          <div className="text-xs font-semibold text-stone-700">Lãi ròng mỗi đơn</div>
           <div
-            className={`mt-1 text-2xl font-bold ${
-              calc.netProfitPerOrder >= 0 ? "text-emerald-800" : "text-rose-800"
+            className={`mt-1 text-2xl font-bold tabular-nums ${
+              calc.netProfitPerOrder >= 0 ? "text-[#2c5e46]" : "text-[#a93730]"
             }`}
           >
             {formatVnd(calc.netProfitPerOrder)}
           </div>
-          <div className="mt-1 text-xs text-slate-600">
+          <div className="mt-1 text-xs tabular-nums text-stone-600">
             Biên lãi ròng: {calc.netMarginPct.toFixed(1)}%
           </div>
         </div>

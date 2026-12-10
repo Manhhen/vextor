@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { useState } from "react";
-import { Check, Clipboard, Download, FileJson2, Sparkles, Trash2 } from "lucide-react";
+import { Check, Clipboard, Download, FileJson2, Trash2 } from "lucide-react";
 import type { ToolProps } from "@/lib/tool-types";
 
 type FormatAction = "pretty2" | "pretty4" | "minify" | "sort";
@@ -127,12 +127,12 @@ export default function JsonFormatterTool({ onStart, onComplete }: ToolProps) {
     onComplete();
   };
 
-  const buttonClass = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700";
+  const buttonClass = "rounded-lg border border-[#dcd5c7] bg-white px-3 py-2 text-sm font-semibold text-stone-700 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c]";
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" onClick={() => format("pretty2")} className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-2 text-sm font-semibold text-white hover:bg-blue-700"><Sparkles className="h-4 w-4" />Làm đẹp 2 spaces</button>
+        <button type="button" onClick={() => format("pretty2")} className="inline-flex items-center gap-1.5 rounded-lg bg-[#9a462c] px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#7f3822]">Làm đẹp 2 spaces</button>
         <button type="button" onClick={() => format("pretty4")} className={buttonClass}>Làm đẹp 4 spaces</button>
         <button type="button" onClick={() => format("minify")} className={buttonClass}>Thu gọn</button>
         <button type="button" onClick={() => format("sort")} className={buttonClass}>Sắp xếp key A-Z</button>
@@ -142,23 +142,23 @@ export default function JsonFormatterTool({ onStart, onComplete }: ToolProps) {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <section className="space-y-2">
-          <label htmlFor="json-input" className="text-sm font-semibold text-slate-700">JSON đầu vào</label>
-          <textarea id="json-input" value={input} onChange={(event) => updateInput(event.target.value)} spellCheck={false} placeholder="Dán JSON vào đây..." className="min-h-80 w-full resize-y rounded-xl border border-slate-300 bg-slate-950 p-4 font-mono text-sm leading-6 text-slate-100 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+          <label htmlFor="json-input" className="text-sm font-semibold text-stone-700">JSON đầu vào</label>
+          <textarea id="json-input" value={input} onChange={(event) => updateInput(event.target.value)} spellCheck={false} placeholder="Dán JSON vào đây..." className="min-h-80 w-full resize-y rounded-xl border border-stone-800 bg-[#1f1c19] p-4 font-mono text-sm leading-6 text-stone-100 outline-none transition-colors focus:border-[#9a462c] focus:ring-3 focus:ring-[#9a462c]/20" />
         </section>
         <section className="space-y-2">
           <div className="flex min-h-7 items-center justify-between gap-2">
-            <label htmlFor="json-output" className="text-sm font-semibold text-slate-700">Kết quả</label>
+            <label htmlFor="json-output" className="text-sm font-semibold text-stone-700">Kết quả</label>
             <div className="flex gap-2">
-              <button type="button" onClick={() => void copyResult()} disabled={!result} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40">{copied ? <Check className="h-3.5 w-3.5" /> : <Clipboard className="h-3.5 w-3.5" />}{copied ? "Đã sao chép" : "Sao chép kết quả"}</button>
-              <button type="button" onClick={downloadResult} disabled={!result} className="inline-flex items-center gap-1.5 rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-40"><Download className="h-3.5 w-3.5" />Tải .json</button>
+              <button type="button" onClick={() => void copyResult()} disabled={!result} className="inline-flex items-center gap-1.5 rounded-lg border border-[#dcd5c7] bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c] disabled:cursor-not-allowed disabled:opacity-40">{copied ? <Check className="h-3.5 w-3.5" /> : <Clipboard className="h-3.5 w-3.5" />}{copied ? "Đã sao chép" : "Sao chép kết quả"}</button>
+              <button type="button" onClick={downloadResult} disabled={!result} className="inline-flex items-center gap-1.5 rounded-lg bg-stone-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-stone-800 disabled:cursor-not-allowed disabled:opacity-40"><Download className="h-3.5 w-3.5" />Tải .json</button>
             </div>
           </div>
-          <textarea id="json-output" readOnly value={result} spellCheck={false} placeholder="Kết quả sẽ xuất hiện ở đây..." className="min-h-80 w-full resize-y rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-sm leading-6 text-slate-800 outline-none" />
+          <textarea id="json-output" readOnly value={result} spellCheck={false} placeholder="Kết quả sẽ xuất hiện ở đây..." className="min-h-80 w-full resize-y rounded-xl border border-[#e6e1d6] bg-[#faf8f4] p-4 font-mono text-sm leading-6 text-stone-900 outline-none" />
         </section>
       </div>
 
-      {error ? <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm leading-6 text-rose-800"><FileJson2 className="mr-2 inline h-4 w-4" />{error}</div> : null}
-      {stats ? <div className="flex flex-wrap gap-x-5 gap-y-2 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600"><span><strong className="text-slate-900">{stats.keys}</strong> keys</span><span><strong className="text-slate-900">{stats.depth}</strong> độ sâu tối đa</span><span><strong className="text-slate-900">{new Intl.NumberFormat("vi-VN").format(stats.bytes)} bytes</strong> sau định dạng</span></div> : null}
+      {error ? <div role="alert" className="rounded-xl border border-[#ecc8c5] bg-[#fdf0ef] px-4 py-3 text-sm leading-6 text-[#a93730]"><FileJson2 className="mr-2 inline h-4 w-4" />{error}</div> : null}
+      {stats ? <div className="flex flex-wrap gap-x-5 gap-y-2 rounded-xl border border-[#e6e1d6] bg-[#f7f4ee] px-4 py-3 text-sm text-stone-600 tabular-nums"><span><strong className="text-stone-950">{stats.keys}</strong> keys</span><span><strong className="text-stone-950">{stats.depth}</strong> độ sâu tối đa</span><span><strong className="text-stone-950">{new Intl.NumberFormat("vi-VN").format(stats.bytes)} bytes</strong> sau định dạng</span></div> : null}
     </div>
   );
 }

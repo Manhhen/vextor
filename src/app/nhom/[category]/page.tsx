@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ChevronRight, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { TOOL_METAS } from "@/lib/registry.generated";
 import { SITE_CONFIG } from "@/lib/site-config";
@@ -74,103 +74,76 @@ export default async function CategoryHubPage({
   };
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
+    <div className="mx-auto w-full max-w-7xl px-5 pb-16 pt-5 sm:px-8 lg:px-12">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <nav
-        aria-label="Breadcrumb"
-        className="mb-4 flex items-center gap-1.5 text-xs font-medium text-slate-500"
-      >
-        <Link href="/" className="hover:text-slate-900">
-          Trang chủ
-        </Link>
-        <ChevronRight className="h-3.5 w-3.5" />
-        <span className="text-slate-900">{cat.name}</span>
+      <nav aria-label="Đường dẫn" className="flex flex-wrap items-center gap-2 text-xs text-stone-600">
+        <Link href="/" className="py-2 hover:text-[#a4371c] hover:underline">Trang chủ</Link>
+        <ChevronRight aria-hidden="true" className="size-3 text-stone-400" />
+        <span aria-current="page">{cat.name}</span>
       </nav>
 
-      <header className="mb-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <div className="mb-3 inline-flex items-center gap-2">
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1 text-xs font-semibold ${cat.accentClass}`}
-          >
-            <CategoryIcon category={cat.id} className="h-4 w-4" />
-            <span>Nhóm công cụ</span>
-          </span>
-          <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
-            {tools.length} công cụ sẵn sàng
-          </span>
+      <header className="border-b border-stone-300 py-7 sm:py-10">
+        <div className="mb-3 flex items-center gap-2.5 text-sm font-medium text-[#a4371c]">
+          <CategoryIcon category={cat.id} className="size-5" />
+          <span>{tools.length} công cụ</span>
         </div>
-
-        <h1 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
-          Bộ công cụ {cat.name}
+        <h1 className="font-display text-4xl leading-tight tracking-tight text-stone-950 sm:text-5xl lg:text-6xl">
+          {cat.name}
         </h1>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
+        <p className="mt-4 max-w-[70ch] text-sm leading-7 text-stone-600 sm:text-base sm:leading-7">
           {cat.seoIntro}
         </p>
       </header>
 
-      {tools.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-600">
-          Nhóm này đang được bổ sung thêm công cụ mới. Hãy quay lại{" "}
-          <Link href="/" className="font-semibold text-blue-600 hover:underline">
-            Trang chủ
-          </Link>{" "}
-          để xem các công cụ khác.
-        </div>
-      ) : (
-        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {tools.map((tool) => (
-            <Link
-              key={tool.slug}
-              href={`/tools/${tool.slug}`}
-              className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md"
-            >
-              <div>
-                <div className="mb-2 flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-slate-500">{cat.shortName}</span>
-                  {tool.badge && (
-                    <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700">
-                      {tool.badge}
-                    </span>
-                  )}
-                </div>
-                <h2 className="text-lg font-bold text-slate-900 group-hover:text-blue-700">
-                  {tool.name}
-                </h2>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{tool.shortDesc}</p>
-              </div>
-              <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
-                <span className="inline-flex items-center gap-1">
-                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-                  <span>Xử lý tại trình duyệt</span>
-                </span>
-                <span className="inline-flex items-center gap-1 font-semibold text-blue-600">
-                  Mở công cụ <ArrowRight className="h-3.5 w-3.5" />
-                </span>
-              </div>
+      <div className="grid gap-y-10 pt-5 sm:pt-8 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-x-16 xl:gap-x-24">
+        {tools.length > 0 ? (
+          <ul aria-label="Công cụ trong nhóm" className="min-w-0 divide-y divide-stone-300 border-b border-stone-300">
+            {tools.map((tool) => (
+              <li key={tool.slug}>
+                <Link
+                  href={`/tools/${tool.slug}`}
+                  className="group flex items-start gap-4 rounded-sm py-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a4371c] sm:py-5"
+                >
+                  <div className="min-w-0 flex-1">
+                    <h2 className="text-lg font-semibold leading-snug tracking-tight text-stone-950 group-hover:text-[#a4371c] sm:text-xl">
+                      {tool.name}
+                    </h2>
+                    <p className="mt-1.5 max-w-[68ch] text-sm leading-6 text-stone-600">{tool.shortDesc}</p>
+                  </div>
+                  <ArrowUpRight aria-hidden="true" className="mt-1 size-5 shrink-0 text-stone-500 group-hover:text-[#a4371c]" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="py-5 text-sm leading-7 text-stone-600">
+            Nhóm này chưa có công cụ.{" "}
+            <Link href="/" className="font-medium text-[#a4371c] underline underline-offset-4">
+              Xem tất cả công cụ
             </Link>
-          ))}
-        </section>
-      )}
+          </p>
+        )}
 
-      {/* Hub & Spoke Cross-Links */}
-      <section className="mt-10 rounded-2xl border border-slate-200 bg-white p-6">
-        <h2 className="mb-3 text-base font-bold text-slate-900">Khám phá các nhóm công cụ khác</h2>
-        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-          {otherCategories.map((other) => (
-            <Link
-              key={other.id}
-              href={`/nhom/${other.id}`}
-              className="flex items-center gap-2.5 rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-slate-700 transition hover:border-blue-300 hover:bg-blue-50/40 hover:text-blue-700"
-            >
-              <CategoryIcon category={other.id} className="h-4 w-4 shrink-0" />
-              <span className="truncate">{other.name}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
+        <nav aria-labelledby="other-categories" className="lg:border-l lg:border-stone-300 lg:pl-7">
+          <h2 id="other-categories" className="mb-2 font-display text-2xl text-stone-950">Các nhóm khác</h2>
+          <ul className="grid gap-x-5 sm:grid-cols-2 lg:block">
+            {otherCategories.map((other) => (
+              <li key={other.id}>
+                <Link
+                  href={`/nhom/${other.id}`}
+                  className="flex min-h-11 items-center gap-2.5 py-2 text-sm text-stone-700 hover:text-[#a4371c] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a4371c]"
+                >
+                  <CategoryIcon category={other.id} className="size-4 shrink-0" />
+                  {other.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
     </div>
   );
 }

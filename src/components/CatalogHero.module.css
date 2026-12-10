@@ -1,0 +1,151 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28%;
+  grid-template-areas:
+    "headline art"
+    "search search";
+  align-items: center;
+  padding-block: clamp(1.8rem, 4vw, 3.6rem) clamp(1.6rem, 3.5vw, 3rem);
+}
+
+.headline {
+  grid-area: headline;
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: clamp(2.6rem, 8vw, 4rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+  color: var(--vextor-ink);
+}
+
+.headline em {
+  display: block;
+  color: var(--vextor-accent);
+}
+
+.art {
+  grid-area: art;
+  justify-self: center;
+  width: 100%;
+  height: auto;
+  max-width: 29rem;
+  mix-blend-mode: multiply;
+  filter: brightness(1.055);
+}
+
+.searchArea {
+  grid-area: search;
+  width: 100%;
+  max-width: 35rem;
+}
+
+.intro {
+  max-width: 32rem;
+  margin-block: 0.9rem 1.25rem;
+  color: #57534e;
+  font-size: clamp(0.9rem, 1.25vw, 1.03rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.search {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  padding: 0.3rem 0.3rem 0.3rem 0.9rem;
+  border: 1px solid #928b7f;
+  border-radius: 0.4rem;
+  background: #fffefa;
+  box-shadow: 0 2px 0 #25221b12;
+}
+
+.search:focus-within {
+  border-color: var(--vextor-accent);
+  outline: 2px solid #a4371c35;
+  outline-offset: 1px;
+}
+
+.input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  scroll-margin-top: 7rem;
+  outline: none;
+  font-size: 1rem;
+}
+
+.input::placeholder {
+  color: #686258;
+}
+
+.submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.95rem;
+  border-radius: 0.2rem;
+  background: #282620;
+  color: #fffefa;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.submit:hover {
+  background: var(--vextor-accent);
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.95rem;
+  margin-top: 0.45rem;
+  font-size: 0.75rem;
+  color: #6b665c;
+}
+
+.examples button {
+  padding-block: 0.4rem;
+  color: #584d42;
+  text-decoration: underline;
+  text-underline-offset: 0.22rem;
+  text-decoration-color: #c5baac;
+}
+
+.examples button:hover {
+  color: var(--vextor-accent);
+}
+
+@media (max-width: 23rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 24%;
+  }
+
+  .headline {
+    font-size: 2.35rem;
+  }
+
+  .examples {
+    column-gap: 0.55rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-areas:
+      "headline art"
+      "search art";
+    column-gap: clamp(2rem, 5vw, 5rem);
+  }
+
+  .headline {
+    font-size: clamp(3.6rem, 6.4vw, 5.55rem);
+    align-self: end;
+    line-height: 1.01;
+  }
+
+  .searchArea {
+    align-self: start;
+  }
+}

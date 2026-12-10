@@ -170,23 +170,23 @@ export default function SignaturePadGenerator({ onStart, onComplete }: ToolProps
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap gap-2" role="tablist" aria-label="Chế độ tạo chữ ký">
-        <button type="button" role="tab" aria-selected={mode === "draw"} onClick={() => { onStart(); setMode("draw"); }} className={`rounded-xl px-4 py-2.5 text-sm font-semibold transition ${mode === "draw" ? "bg-sky-600 text-white shadow-sm" : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`}>
+        <button type="button" role="tab" aria-selected={mode === "draw"} onClick={() => { onStart(); setMode("draw"); }} className={`rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ${mode === "draw" ? "border border-[#9a462c] bg-[#9a462c] text-white" : "border border-[#dcd5c7] bg-white text-stone-700 hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c]"}`}>
           Vẽ tay trực tiếp
         </button>
-        <button type="button" role="tab" aria-selected={mode === "name"} onClick={() => { onStart(); setMode("name"); }} className={`rounded-xl px-4 py-2.5 text-sm font-semibold transition ${mode === "name" ? "bg-sky-600 text-white shadow-sm" : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`}>
+        <button type="button" role="tab" aria-selected={mode === "name"} onClick={() => { onStart(); setMode("name"); }} className={`rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ${mode === "name" ? "border border-[#9a462c] bg-[#9a462c] text-white" : "border border-[#dcd5c7] bg-white text-stone-700 hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c]"}`}>
           Tạo theo tên
         </button>
       </div>
 
       {mode === "name" && (
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="space-y-2 text-sm font-semibold text-slate-700">
+          <label className="space-y-2 text-sm font-semibold text-stone-700">
             Tên hiển thị
-            <input value={name} onChange={(event) => { onStart(); setName(event.target.value); }} maxLength={36} placeholder="Nhập tên của bạn" className="w-full rounded-xl border border-slate-300 px-4 py-3 font-normal text-slate-900 outline-none focus:border-sky-500 focus:ring-4 focus:ring-sky-100" />
+            <input value={name} onChange={(event) => { onStart(); setName(event.target.value); }} maxLength={36} placeholder="Nhập tên của bạn" className="w-full rounded-xl border border-[#dcd5c7] bg-white px-4 py-3 font-normal text-stone-900 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15" />
           </label>
-          <label className="space-y-2 text-sm font-semibold text-slate-700">
+          <label className="space-y-2 text-sm font-semibold text-stone-700">
             Phong cách chữ ký
-            <select value={style} onChange={(event) => { onStart(); setStyle(event.target.value as "italic" | "bold"); }} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none focus:border-sky-500 focus:ring-4 focus:ring-sky-100">
+            <select value={style} onChange={(event) => { onStart(); setStyle(event.target.value as "italic" | "bold"); }} className="w-full rounded-xl border border-[#dcd5c7] bg-white px-4 py-3 text-stone-900 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15">
               <option value="italic">Nghiêng mềm mại</option>
               <option value="bold">Nét thanh đậm</option>
             </select>
@@ -194,46 +194,46 @@ export default function SignaturePadGenerator({ onStart, onComplete }: ToolProps
         </div>
       )}
 
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-xl bg-slate-50 px-4 py-3">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-xl border border-[#e6e1d6] bg-[#f7f4ee] px-4 py-3">
         <fieldset className="flex flex-wrap items-center gap-2">
-          <legend className="mr-1 text-xs font-semibold text-slate-600">Màu mực</legend>
+          <legend className="mr-1 text-xs font-semibold text-stone-600">Màu mực</legend>
           {INKS.map((option) => (
-            <button key={option.value} type="button" onClick={() => { onStart(); setInk(option.value); }} aria-label={option.name} aria-pressed={ink === option.value} className={`h-7 w-7 rounded-full border-2 transition ${ink === option.value ? "border-sky-500 ring-2 ring-sky-100" : "border-white shadow-sm"}`} style={{ backgroundColor: option.value }} />
+            <button key={option.value} type="button" onClick={() => { onStart(); setInk(option.value); }} aria-label={option.name} aria-pressed={ink === option.value} className={`h-7 w-7 rounded-full border-2 transition ${ink === option.value ? "border-[#9a462c] ring-3 ring-[#9a462c]/20" : "border-white ring-1 ring-[#dcd5c7]"}`} style={{ backgroundColor: option.value }} />
           ))}
-          <span className="text-xs text-slate-600">{INKS.find((option) => option.value === ink)?.name}</span>
+          <span className="text-xs text-stone-700">{INKS.find((option) => option.value === ink)?.name}</span>
         </fieldset>
         {mode === "draw" && (
-          <label className="flex min-w-44 flex-1 items-center gap-3 text-xs font-semibold text-slate-600">
+          <label className="flex min-w-44 flex-1 items-center gap-3 text-xs font-semibold text-stone-600">
             Độ dày nét
-            <input type="range" min="2" max="12" value={weight} onChange={(event) => { onStart(); setWeight(Number(event.target.value)); }} className="h-2 flex-1 accent-sky-600" />
-            <span className="w-8 text-right">{weight}px</span>
+            <input type="range" min="2" max="12" value={weight} onChange={(event) => { onStart(); setWeight(Number(event.target.value)); }} className="h-2 flex-1 accent-[#9a462c]" />
+            <span className="w-8 text-right tabular-nums">{weight}px</span>
           </label>
         )}
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div className="flex items-center justify-between border-b border-slate-100 px-4 py-2.5">
-          <span className="text-sm font-semibold text-slate-700">Khung chữ ký</span>
-          <span className="text-xs text-slate-500">Nền trong suốt</span>
+      <div className="overflow-hidden rounded-2xl border border-[#e6e1d6] bg-white">
+        <div className="flex items-center justify-between border-b border-[#e6e1d6] bg-[#faf8f4] px-4 py-2.5">
+          <span className="text-sm font-semibold text-stone-800">Khung chữ ký</span>
+          <span className="text-xs text-stone-500">Nền trong suốt</span>
         </div>
-        <canvas ref={canvasRef} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} onPointerDown={startStroke} onPointerMove={continueStroke} onPointerUp={endStroke} onPointerCancel={endStroke} className={`block h-auto w-full touch-none ${mode === "draw" ? "cursor-crosshair" : "cursor-default"}`} style={{ aspectRatio: `${CANVAS_WIDTH} / ${CANVAS_HEIGHT}`, backgroundImage: "linear-gradient(45deg, #f8fafc 25%, transparent 25%), linear-gradient(-45deg, #f8fafc 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #f8fafc 75%), linear-gradient(-45deg, transparent 75%, #f8fafc 75%)", backgroundSize: "20px 20px", backgroundPosition: "0 0, 0 10px, 10px -10px, -10px 0" }} aria-label={mode === "draw" ? "Khung vẽ chữ ký" : "Bản xem trước chữ ký theo tên"} />
+        <canvas ref={canvasRef} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} onPointerDown={startStroke} onPointerMove={continueStroke} onPointerUp={endStroke} onPointerCancel={endStroke} className={`block h-auto w-full touch-none ${mode === "draw" ? "cursor-crosshair" : "cursor-default"}`} style={{ aspectRatio: `${CANVAS_WIDTH} / ${CANVAS_HEIGHT}`, backgroundImage: "linear-gradient(45deg, #f5f2eb 25%, transparent 25%), linear-gradient(-45deg, #f5f2eb 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #f5f2eb 75%), linear-gradient(-45deg, transparent 75%, #f5f2eb 75%)", backgroundSize: "20px 20px", backgroundPosition: "0 0, 0 10px, 10px -10px, -10px 0" }} aria-label={mode === "draw" ? "Khung vẽ chữ ký" : "Bản xem trước chữ ký theo tên"} />
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex gap-2">
           {mode === "draw" && (
             <>
-              <button type="button" onClick={undo} disabled={strokeCount === 0} className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"><RotateCcw className="h-4 w-4" />Hoàn tác</button>
-              <button type="button" onClick={clear} className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"><Trash2 className="h-4 w-4" />Xóa vẽ lại</button>
+              <button type="button" onClick={undo} disabled={strokeCount === 0} className="inline-flex items-center gap-2 rounded-xl border border-[#dcd5c7] bg-white px-3.5 py-2.5 text-sm font-semibold text-stone-700 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c] disabled:cursor-not-allowed disabled:opacity-40"><RotateCcw className="h-4 w-4" />Hoàn tác</button>
+              <button type="button" onClick={clear} className="inline-flex items-center gap-2 rounded-xl border border-[#dcd5c7] bg-white px-3.5 py-2.5 text-sm font-semibold text-stone-700 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c]"><Trash2 className="h-4 w-4" />Xóa vẽ lại</button>
             </>
           )}
         </div>
-        <button type="button" onClick={download} disabled={!hasSignature} className="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-45">
+        <button type="button" onClick={download} disabled={!hasSignature} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#9a462c] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#7f3822] disabled:cursor-not-allowed disabled:opacity-45">
           {downloaded ? <Check className="h-4 w-4" /> : <Download className="h-4 w-4" />}
           {downloaded ? "Đã tải chữ ký" : "Tải chữ ký PNG"}
         </button>
       </div>
-      <p className="text-xs leading-relaxed text-slate-500">Ảnh được cắt gọn quanh chữ ký, giữ nền trong suốt và xử lý ngay trên thiết bị của bạn.</p>
+      <p className="text-xs leading-relaxed text-stone-500">Ảnh được cắt gọn quanh chữ ký, giữ nền trong suốt và xử lý ngay trên thiết bị của bạn.</p>
     </div>
   );
 }

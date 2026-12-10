@@ -15,10 +15,10 @@ const PRESETS = [
   { label: "15p Nghỉ dài", minutes: 15 },
 ];
 const CHANNELS: SoundChannel[] = [
-  { id: "rain", title: "Mưa rơi", detail: "Nhiễu hồng lọc dịu", color: "bg-sky-500" },
-  { id: "brown", title: "Quán cà phê", detail: "Nền nâu ấm áp", color: "bg-amber-600" },
-  { id: "waves", title: "Sóng biển", detail: "Nhịp sóng lên xuống", color: "bg-cyan-600" },
-  { id: "focus", title: "Gõ nhịp / Lửa trại", detail: "Nhịp nền nhẹ nhàng", color: "bg-orange-500" },
+  { id: "rain", title: "Mưa rơi", detail: "Nhiễu hồng lọc dịu", color: "bg-[#5f7d8c]" },
+  { id: "brown", title: "Quán cà phê", detail: "Nền nâu ấm áp", color: "bg-[#9a462c]" },
+  { id: "waves", title: "Sóng biển", detail: "Nhịp sóng lên xuống", color: "bg-[#2c5e46]" },
+  { id: "focus", title: "Gõ nhịp / Lửa trại", detail: "Nhịp nền nhẹ nhàng", color: "bg-[#b57c3a]" },
 ];
 
 function todayKey() {
@@ -198,49 +198,49 @@ export default function PomodoroWhiteNoiseTool({ onStart, onComplete }: ToolProp
   const isBreak = minutes === 5 || minutes === 15;
   return (
     <div className="space-y-6">
-      <section className="rounded-3xl bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-800 p-5 text-white shadow-lg sm:p-8">
+      <section className="rounded-3xl border border-stone-800 bg-[#221f1c] p-5 text-stone-50 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-sm font-semibold text-indigo-200">{isBreak ? "Thời gian nghỉ" : "Không gian tập trung"}</p>
-            <h2 className="mt-1 text-xl font-bold">Đồng hồ Pomodoro</h2>
+            <p className="text-sm font-semibold text-[#e2a996]">{isBreak ? "Thời gian nghỉ" : "Không gian tập trung"}</p>
+            <h2 className="mt-1 text-xl font-bold text-stone-50">Đồng hồ Pomodoro</h2>
           </div>
-          <div className="rounded-xl bg-white/10 px-3 py-2 text-sm font-medium text-indigo-100">Hôm nay <strong className="ml-1 text-white">{sessions}</strong> phiên</div>
+          <div className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm font-medium text-stone-300 tabular-nums">Hôm nay <strong className="ml-1 text-white tabular-nums">{sessions}</strong> phiên</div>
         </div>
         <div className="my-7 text-center">
-          <div className="font-mono text-6xl font-bold tracking-tight sm:text-7xl" aria-live="polite">{formatTime(remaining)}</div>
-          <p className="mt-2 text-sm text-slate-300">{running ? "Đang chạy — cứ tập trung nhé" : "Sẵn sàng cho phiên tiếp theo"}</p>
+          <div className="font-mono text-6xl font-bold tracking-tight text-stone-50 tabular-nums sm:text-7xl" aria-live="polite">{formatTime(remaining)}</div>
+          <p className="mt-2 text-sm text-stone-400">{running ? "Đang chạy, cứ tập trung nhé" : "Sẵn sàng cho phiên tiếp theo"}</p>
         </div>
         <div className="flex flex-wrap justify-center gap-2">
-          {PRESETS.map((preset) => <button key={preset.minutes} type="button" onClick={() => selectPreset(preset.minutes)} className={`rounded-full border px-3 py-2 text-sm font-semibold transition ${minutes === preset.minutes ? "border-indigo-300 bg-indigo-500 text-white" : "border-white/20 bg-white/5 text-slate-200 hover:bg-white/10"}`}>{preset.label}</button>)}
+          {PRESETS.map((preset) => <button key={preset.minutes} type="button" onClick={() => selectPreset(preset.minutes)} className={`rounded-full border px-3.5 py-2 text-sm font-semibold transition-colors ${minutes === preset.minutes ? "border-[#9a462c] bg-[#9a462c] text-white" : "border-white/15 bg-white/5 text-stone-200 hover:bg-white/10"}`}>{preset.label}</button>)}
         </div>
         <div className="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <label className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm text-slate-200">
+          <label className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm text-stone-200">
             Tùy chỉnh
-            <input aria-label="Số phút Pomodoro tùy chỉnh" type="number" min="1" max="180" value={minutes} onChange={(event) => { const value = Math.min(180, Math.max(1, Number(event.target.value) || 1)); onStart(); setMinutes(value); setRemaining(value * 60); setRunning(false); }} className="w-16 rounded-lg bg-white px-2 py-1 text-center font-semibold text-slate-900" /> phút
+            <input aria-label="Số phút Pomodoro tùy chỉnh" type="number" min="1" max="180" value={minutes} onChange={(event) => { const value = Math.min(180, Math.max(1, Number(event.target.value) || 1)); onStart(); setMinutes(value); setRemaining(value * 60); setRunning(false); }} className="w-16 rounded-lg bg-white px-2 py-1 text-center font-semibold text-stone-950 tabular-nums focus:outline-none focus:ring-2 focus:ring-[#9a462c]" /> phút
           </label>
           <div className="flex gap-2">
-            <button type="button" onClick={() => running ? (onStart(), setRunning(false)) : startTimer()} className="inline-flex min-w-36 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 font-bold text-indigo-950 shadow transition hover:bg-indigo-50">{running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}{running ? "Tạm dừng" : "Bắt đầu"}</button>
-            <button type="button" onClick={resetTimer} aria-label="Đặt lại đồng hồ" className="inline-flex items-center justify-center rounded-xl border border-white/20 px-4 py-3 text-white hover:bg-white/10"><RotateCcw className="h-4 w-4" /><span className="sr-only">Đặt lại</span></button>
+            <button type="button" onClick={() => running ? (onStart(), setRunning(false)) : startTimer()} className="inline-flex min-w-36 items-center justify-center gap-2 rounded-xl bg-[#f7f4ee] px-5 py-3 font-bold text-stone-950 transition-colors hover:bg-white">{running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}{running ? "Tạm dừng" : "Bắt đầu"}</button>
+            <button type="button" onClick={resetTimer} aria-label="Đặt lại đồng hồ" className="inline-flex items-center justify-center rounded-xl border border-white/15 px-4 py-3 text-stone-100 transition-colors hover:bg-white/10"><RotateCcw className="h-4 w-4" /><span className="sr-only">Đặt lại</span></button>
           </div>
         </div>
       </section>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <section className="rounded-2xl border border-[#e6e1d6] bg-white p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div><div className="flex items-center gap-2"><Volume2 className="h-5 w-5 text-indigo-600" /><h2 className="text-lg font-bold text-slate-900">Trộn tiếng nền</h2></div><p className="mt-1 text-sm text-slate-500">Âm thanh tổng hợp ngay trên thiết bị, không cần tải tệp.</p></div>
-          <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Web Audio · ngoại tuyến</span>
+          <div><div className="flex items-center gap-2"><Volume2 className="h-5 w-5 text-[#9a462c]" /><h2 className="text-lg font-bold text-stone-950">Trộn tiếng nền</h2></div><p className="mt-1 text-sm text-stone-500">Âm thanh tổng hợp ngay trên thiết bị, không cần tải tệp.</p></div>
+          <span className="rounded-full border border-[#c8ded1] bg-[#ebf3ee] px-3 py-1 text-xs font-semibold text-[#2c5e46]">Web Audio · ngoại tuyến</span>
         </div>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
-          {CHANNELS.map((channel) => <div key={channel.id} className="rounded-xl border border-slate-200 p-4">
+          {CHANNELS.map((channel) => <div key={channel.id} className="rounded-xl border border-[#e6e1d6] bg-[#faf8f4] p-4">
             <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-3"><span className={`mt-1 h-3 w-3 rounded-full ${enabled[channel.id] ? channel.color : "bg-slate-300"}`} /><div><h3 className="font-semibold text-slate-900">{channel.title}</h3><p className="text-xs text-slate-500">{channel.detail}</p></div></div>
-              <button type="button" role="switch" aria-checked={enabled[channel.id]} aria-label={`${enabled[channel.id] ? "Tắt" : "Bật"} ${channel.title}`} onClick={() => void toggleChannel(channel.id, !enabled[channel.id])} className={`relative h-6 w-11 rounded-full transition ${enabled[channel.id] ? "bg-indigo-600" : "bg-slate-300"}`}><span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${enabled[channel.id] ? "left-[22px]" : "left-0.5"}`} /></button>
+              <div className="flex items-center gap-3"><span className={`mt-1 h-3 w-3 rounded-full ${enabled[channel.id] ? channel.color : "bg-stone-300"}`} /><div><h3 className="font-semibold text-stone-950">{channel.title}</h3><p className="text-xs text-stone-500">{channel.detail}</p></div></div>
+              <button type="button" role="switch" aria-checked={enabled[channel.id]} aria-label={`${enabled[channel.id] ? "Tắt" : "Bật"} ${channel.title}`} onClick={() => void toggleChannel(channel.id, !enabled[channel.id])} className={`relative h-6 w-11 rounded-full transition-colors ${enabled[channel.id] ? "bg-[#9a462c]" : "bg-stone-300"}`}><span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-all ${enabled[channel.id] ? "left-[22px]" : "left-0.5"}`} /></button>
             </div>
-            <label className="mt-4 flex items-center gap-3 text-xs text-slate-500">Âm lượng <input type="range" min="0" max="100" value={volumes[channel.id]} onChange={(event) => { onStart(); setVolumes((state) => ({ ...state, [channel.id]: Number(event.target.value) })); }} aria-label={`Âm lượng ${channel.title}`} className="h-2 flex-1 cursor-pointer accent-indigo-600" /><span className="w-9 text-right font-semibold text-slate-700">{volumes[channel.id]}%</span></label>
+            <label className="mt-4 flex items-center gap-3 text-xs text-stone-500">Âm lượng <input type="range" min="0" max="100" value={volumes[channel.id]} onChange={(event) => { onStart(); setVolumes((state) => ({ ...state, [channel.id]: Number(event.target.value) })); }} aria-label={`Âm lượng ${channel.title}`} className="h-2 flex-1 cursor-pointer accent-[#9a462c]" /><span className="w-9 text-right font-semibold text-stone-700 tabular-nums">{volumes[channel.id]}%</span></label>
           </div>)}
         </div>
       </section>
-      <p className="text-center text-xs text-slate-500">Gợi ý: bật tiếng nền ở mức nhỏ để giữ sự tập trung và dễ chịu khi nghe lâu.</p>
+      <p className="text-center text-xs text-stone-500">Gợi ý: bật tiếng nền ở mức nhỏ để giữ sự tập trung và dễ chịu khi nghe lâu.</p>
     </div>
   );
 }
