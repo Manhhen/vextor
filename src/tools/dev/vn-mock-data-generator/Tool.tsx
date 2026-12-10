@@ -106,11 +106,11 @@ export default function VnMockDataGenerator({ onStart, onComplete }: ToolProps) 
           <div><h2 className="text-base font-bold text-stone-950">Trường dữ liệu</h2><p className="mt-1 text-sm text-stone-500">Chọn trường cần tạo và đặt tên cột theo ý bạn.</p></div>
           <button type="button" onClick={generate} className="inline-flex items-center gap-2 rounded-xl bg-[#9a462c] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#7f3822]"><RefreshCw className="h-4 w-4" />Tạo lại dữ liệu</button>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {FIELDS.map((field) => <div key={field.key} className="flex items-center gap-2 rounded-xl border border-[#e6e1d6] bg-[#faf8f4] p-3">
-            <input type="checkbox" checked={selected.includes(field.key)} onChange={() => toggleField(field.key)} aria-label={`Chọn ${field.label}`} className="h-4 w-4 accent-[#9a462c]" />
-            <label className="min-w-24 flex-1 text-sm font-medium text-stone-800">{field.label}</label>
-            <input value={names[field.key]} onChange={(e) => setFieldName(field.key, e.target.value)} aria-label={`Tên cột ${field.label}`} className="w-28 rounded-lg border border-[#dcd5c7] bg-white px-2.5 py-1.5 text-sm text-stone-900 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15" />
+            <input id={`field-${field.key}`} type="checkbox" checked={selected.includes(field.key)} onChange={() => toggleField(field.key)} aria-label={`Chọn ${field.label}`} className="h-4 w-4 shrink-0 accent-[#9a462c]" />
+            <label htmlFor={`field-${field.key}`} className="min-w-0 flex-1 text-sm font-medium text-stone-800">{field.label}</label>
+            <input value={names[field.key]} onChange={(e) => setFieldName(field.key, e.target.value)} aria-label={`Tên cột ${field.label}`} className="w-2/5 min-w-0 max-w-28 rounded-lg border border-[#dcd5c7] bg-white px-2.5 py-1.5 text-sm text-stone-900 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15" />
           </div>)}
         </div>
       </section>

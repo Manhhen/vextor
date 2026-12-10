@@ -219,7 +219,7 @@ export default function CsvJsonMarkdownConverter({ onStart, onComplete }: ToolPr
 
       {tab === "data" ? (
         <div className="space-y-4">
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <label htmlFor="data-input" className="text-sm font-semibold text-stone-700">Dán JSON mảng object hoặc CSV</label>
@@ -246,7 +246,7 @@ export default function CsvJsonMarkdownConverter({ onStart, onComplete }: ToolPr
           </div>
         </div>
       ) : (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <div className="space-y-2"><label htmlFor="markdown-input" className="text-sm font-semibold text-stone-700">Nội dung Markdown</label><textarea id="markdown-input" value={markdown} onChange={(event) => { onStart(); setMarkdown(event.target.value); onComplete(); }} spellCheck={false} className="h-80 w-full rounded-xl border border-[#dcd5c7] bg-white p-3 font-mono text-sm leading-6 text-stone-900 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15" /><p className="text-xs text-stone-500">Hỗ trợ tiêu đề, danh sách, in đậm, in nghiêng, liên kết, trích dẫn và khối mã.</p></div>
           <div className="space-y-2"><div className="flex items-center justify-between"><h3 className="text-sm font-semibold text-stone-700">Xem trước</h3><span className="text-xs text-stone-500">HTML</span></div><div className="markdown-preview h-80 overflow-auto rounded-xl border border-[#e6e1d6] bg-white p-4" dangerouslySetInnerHTML={{ __html: html }} /><div className="flex flex-wrap gap-2"><button type="button" onClick={() => void copyHtml()} className="inline-flex items-center gap-2 rounded-lg bg-[#9a462c] px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#7f3822]">{copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}{copied ? "Đã sao chép HTML" : "Sao chép HTML"}</button><button type="button" onClick={() => { onStart(); window.print(); onComplete(); }} className="inline-flex items-center gap-2 rounded-lg border border-[#dcd5c7] bg-white px-3 py-2 text-sm font-semibold text-stone-700 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c]"><Printer className="h-4 w-4" />In thành PDF</button></div></div>
         </div>

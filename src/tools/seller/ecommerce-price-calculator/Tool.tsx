@@ -89,7 +89,7 @@ export default function EcommercePriceCalculator({ onStart, onComplete }: ToolPr
 
       <section className="space-y-4">
         <h2 className="text-base font-bold text-stone-950">Chi phí và lợi nhuận mục tiêu</h2>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <NumberField label="Giá vốn sản phẩm" value={cost} onChange={updateNumber(setCost)} suffix="₫" />
           <NumberField label="Đóng gói / nhân công" value={handling} onChange={updateNumber(setHandling)} suffix="₫" />
           <div className="space-y-2">
@@ -108,7 +108,7 @@ export default function EcommercePriceCalculator({ onStart, onComplete }: ToolPr
 
       <section className="space-y-3">
         <div><h2 className="text-base font-bold text-stone-950">Tỷ lệ khấu trừ dự kiến</h2><p className="mt-1 text-xs text-stone-500">Mức sàn được điền tham khảo; bạn có thể tự chỉnh mọi tỷ lệ theo biểu phí shop.</p></div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <NumberField label="Phí cố định sàn" value={fixedFee} onChange={updateNumber(setFixedFee)} suffix="%" />
           <NumberField label="Phí thanh toán" value={paymentFee} onChange={updateNumber(setPaymentFee)} suffix="%" />
           <NumberField label="Freeship Xtra / Voucher Xtra" value={promoFee} onChange={updateNumber(setPromoFee)} suffix="%" />
@@ -122,7 +122,7 @@ export default function EcommercePriceCalculator({ onStart, onComplete }: ToolPr
         {valid ? <>
           <p className="text-sm font-medium text-stone-600">Giá bán tối thiểu để đạt lãi mục tiêu</p>
           <p className="mt-1 text-3xl font-bold tracking-tight tabular-nums text-stone-950 sm:text-4xl">{money(result.minimum)}</p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="rounded-xl border border-[#e6e1d6] bg-white p-3"><p className="text-xs text-stone-500 tabular-nums">Giá niêm yết gợi ý (+{percent(parse(markup))})</p><p className="mt-1 text-xl font-bold tabular-nums text-stone-950">{money(suggested)}</p></div>
             <div className="rounded-xl border border-[#e6e1d6] bg-white p-3"><p className="text-xs text-stone-500">Lãi ròng ước tính tại giá tối thiểu</p><p className="mt-1 text-xl font-bold tabular-nums text-[#2c5e46]">{money(result.net)} <span className="text-sm font-medium">({percent(result.minimum ? result.net / result.minimum * 100 : 0)} giá bán)</span></p></div>
           </div>

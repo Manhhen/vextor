@@ -175,7 +175,7 @@ export default function VnPaymentRequestDoc({ onStart, onComplete }: ToolProps) 
             <button onClick={() => { onStart(); setRows((current) => [...current, { ...EMPTY_ROW }]); }} className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#dcd5c7] bg-white px-3 py-2 text-sm font-semibold text-stone-700 transition-colors hover:border-[#cfa899] hover:bg-[#f7ebe6]/40 hover:text-[#9a462c]"><Plus className="h-4 w-4" />Thêm dòng</button>
           </div>
           <div className="space-y-3">
-            {rows.map((row, index) => <div key={index} className="grid gap-2 rounded-xl border border-[#e6e1d6] bg-[#faf8f4] p-3 sm:grid-cols-12">
+            {rows.map((row, index) => <div key={index} className="grid grid-cols-1 gap-2 rounded-xl border border-[#e6e1d6] bg-[#faf8f4] p-3 sm:grid-cols-12">
               <input aria-label="Tên hạng mục" placeholder="Tên hạng mục" value={row.name} onChange={(e) => updateRow(index, "name", e.target.value)} className="rounded-lg border border-[#dcd5c7] bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15 sm:col-span-4" />
               <input aria-label="Số lượng" type="number" min="0" placeholder="Số lượng" value={row.quantity} onChange={(e) => updateRow(index, "quantity", e.target.value)} className="rounded-lg border border-[#dcd5c7] bg-white px-3 py-2 text-sm tabular-nums text-stone-900 placeholder:text-stone-400 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15 sm:col-span-2" />
               <input aria-label="Đơn vị" placeholder="Đơn vị" value={row.unit} onChange={(e) => updateRow(index, "unit", e.target.value)} className="rounded-lg border border-[#dcd5c7] bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:border-[#9a462c] focus:outline-none focus:ring-3 focus:ring-[#9a462c]/15 sm:col-span-2" />
@@ -191,10 +191,10 @@ export default function VnPaymentRequestDoc({ onStart, onComplete }: ToolProps) 
           <div><h2 className="text-lg font-bold text-stone-950">Xem trước khổ giấy A4</h2><p className="text-sm text-stone-500">Bản in chỉ gồm nội dung văn bản, được căn lề phù hợp khổ A4.</p></div>
           <button onClick={printDocument} className="inline-flex items-center gap-2 rounded-lg bg-[#9a462c] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#7f3822]"><Printer className="h-4 w-4" />In / Lưu thành PDF</button>
         </div>
-        <article id="payment-doc-print" className="mx-auto min-h-[297mm] w-full max-w-[210mm] border border-[#dcd5c7] bg-white px-8 py-10 text-[13px] leading-relaxed text-black sm:px-14 sm:py-12">
+        <article id="payment-doc-print" aria-label="Bản xem trước A4" className="mx-auto min-h-[297mm] w-full max-w-[210mm] overflow-x-auto border border-[#dcd5c7] bg-white px-3 py-6 text-[13px] leading-relaxed text-black sm:px-14 sm:py-12 print:overflow-visible">
           <header className="grid grid-cols-2 gap-5 text-center text-[11px] font-bold leading-snug">
-            <div><p>{template === "lease" ? "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM" : "TÊN CƠ QUAN / ĐƠN VỊ"}</p><p className="mt-1">________________________</p></div>
-            <div><p>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</p><p className="mt-1">Độc lập - Tự do - Hạnh phúc</p><p className="mt-1">________________________</p></div>
+            <div><p>{template === "lease" ? "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM" : "TÊN CƠ QUAN / ĐƠN VỊ"}</p><hr className="mx-auto mt-1 max-w-28" /></div>
+            <div><p>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</p><p className="mt-1">Độc lập - Tự do - Hạnh phúc</p><hr className="mx-auto mt-1 max-w-28" /></div>
           </header>
           <p className="mt-7 text-right italic">{data.city}, ngày {data.date}</p>
           <h1 className="print-title my-5 text-center text-xl font-bold">{heading}</h1>
