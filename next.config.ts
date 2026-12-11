@@ -1,20 +1,28 @@
 import type { NextConfig } from "next";
 
-const CSP_DIRECTIVES = [
-  "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://img.vietqr.io",
-  "font-src 'self' data:",
-  "connect-src 'self' https://open.er-api.com",
-  "media-src 'self' blob:",
-  "worker-src 'self' blob:",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'none'",
-  "upgrade-insecure-requests",
-].join("; ");
+const ANALYTICS_TAG_ORIGIN = "https://www.googletagmanager.com";
+const ANALYTICS_EVENT_ORIGIN = "https://*.google-analytics.com";
+
+function contentSecurityPolicy(analytics = false) {
+  const googleTag = analytics ? ` ${ANALYTICS_TAG_ORIGIN}` : "";
+  const googleEvents = analytics ? `${googleTag} ${ANALYTICS_EVENT_ORIGIN}` : "";
+
+  return [
+    "default-src 'self'",
+    `script-src 'self' 'unsafe-inline'${googleTag}`,
+    "style-src 'self' 'unsafe-inline'",
+    `img-src 'self' data: blob: https://img.vietqr.io${googleEvents}`,
+    "font-src 'self' data:",
+    `connect-src 'self' https://open.er-api.com${googleEvents}`,
+    "media-src 'self' blob:",
+    "worker-src 'self' blob:",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+    "upgrade-insecure-requests",
+  ].join("; ");
+}
 
 const SECURITY_HEADERS = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -29,7 +37,7 @@ const SECURITY_HEADERS = [
     value: "max-age=31536000; includeSubDomains; preload",
   },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
-  { key: "Content-Security-Policy", value: CSP_DIRECTIVES },
+  { key: "Content-Security-Policy", value: contentSecurityPolicy() },
 ];
 
 const nextConfig: NextConfig = {
@@ -57,6 +65,10 @@ const nextConfig: NextConfig = {
         source: "/(.*)",
         headers: SECURITY_HEADERS,
       },
+      ...["/", "/nhom/:path*", "/tools/:path*", "/quyen-rieng-tu"].map((source) => ({
+        source,
+        headers: [{ key: "Content-Security-Policy", value: contentSecurityPolicy(true) }],
+      })),
       {
         source: "/dashboard",
         headers: [

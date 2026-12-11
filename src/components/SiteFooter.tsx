@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AnalyticsPreferences } from "@/components/AnalyticsPreferences";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { TOOL_CATEGORIES } from "@/lib/tool-types";
 
@@ -24,6 +25,7 @@ export function SiteFooter() {
             </Link>
           ))}
         </nav>
+        <AnalyticsPreferences />
       </div>
     </footer>
   );
