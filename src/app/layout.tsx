@@ -28,6 +28,9 @@ const spectral = Spectral({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   applicationName: SITE_CONFIG.name,
+  icons: {
+    icon: { url: SITE_CONFIG.iconPath, sizes: "192x192", type: "image/png" },
+  },
   title: {
     default: `${SITE_CONFIG.brandTagline}`,
     template: `%s | ${SITE_CONFIG.name}`,

@@ -9,6 +9,16 @@ export const SITE_CONFIG = {
     "Dùng miễn phí các công cụ trực tuyến của Vextor để ghép PDF, nén ảnh, tạo mã VietQR, đổi ngày âm dương và tính lương Gross Net.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://vextor.site").replace(/\/$/, ""),
   locale: "vi_VN",
+  iconPath: "/vextor-icon.png",
+  homeImagePath: "/hop-do-nghe.webp",
+};
+
+const shareImage = {
+  url: new URL("/vextor-share.jpg", SITE_CONFIG.url).href,
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "Vextor Tools, công cụ trực tuyến miễn phí, cùng hình minh họa hộp đồ nghề.",
 };
 
 export function pageMetadata(title: string, description: string, path: string): Metadata {
@@ -26,11 +36,13 @@ export function pageMetadata(title: string, description: string, path: string): 
       url,
       title: fullTitle,
       description,
+      images: [shareImage],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: fullTitle,
       description,
+      images: [{ url: shareImage.url, alt: shareImage.alt }],
     },
   };
 }

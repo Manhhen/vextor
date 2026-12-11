@@ -22,9 +22,17 @@ export default function HomePage() {
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    logo: new URL(SITE_CONFIG.iconPath, SITE_CONFIG.url).href,
     name: SITE_CONFIG.name,
     url: `${SITE_CONFIG.url}/`,
     description: SITE_CONFIG.description,
+  };
+
+  const pageJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    url: new URL("/", SITE_CONFIG.url).href,
+    primaryImageOfPage: new URL(SITE_CONFIG.homeImagePath, SITE_CONFIG.url).href,
   };
 
   const itemListJsonLd = {
@@ -53,6 +61,10 @@ export default function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd).replace(/</g, "\\u003c") }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd).replace(/</g, "\\u003c") }}
       />
       <HomeCatalog tools={TOOL_METAS} />
     </>

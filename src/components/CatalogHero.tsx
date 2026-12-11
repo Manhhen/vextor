@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowRight, Search, X } from "lucide-react";
 import type { RefObject } from "react";
+import { SITE_CONFIG } from "@/lib/site-config";
 import styles from "./CatalogHero.module.css";
 
 const examples = ["Ghép PDF", "Nén ảnh", "VietQR", "Âm lịch"];
@@ -26,8 +27,8 @@ export function CatalogHero({ toolCount, query, onQueryChange, searchRef }: Cata
         <em>miễn phí.</em>
       </h1>
       <Image
-        src="/hop-do-nghe.webp"
-        alt=""
+        src={SITE_CONFIG.homeImagePath}
+        alt="Hộp đồ nghề Vextor với máy tính, giấy tờ và thước kẻ"
         width={1000}
         height={667}
         sizes="(min-width: 1280px) 460px, (min-width: 768px) 37vw, 28vw"
