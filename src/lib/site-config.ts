@@ -8,10 +8,16 @@ export const SITE_CONFIG = {
   description:
     "Dùng miễn phí các công cụ trực tuyến của Vextor để ghép PDF, nén ảnh, tạo mã VietQR, đổi ngày âm dương và tính lương Gross Net.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://vextor.site").replace(/\/$/, ""),
+  supportEmail: "manhdoi2k7@gmail.com",
   locale: "vi_VN",
   iconPath: "/vextor-icon.png",
   homeImagePath: "/hop-do-nghe.webp",
 };
+
+export function supportMailto(subject: string, body = "") {
+  const mailto = `mailto:${SITE_CONFIG.supportEmail}?subject=${encodeURIComponent(subject)}`;
+  return body ? `${mailto}&body=${encodeURIComponent(body)}` : mailto;
+}
 
 const shareImage = {
   url: new URL("/vextor-share.jpg", SITE_CONFIG.url).href,

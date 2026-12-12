@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, ChevronDown, ChevronRight, Lock } from "lucide-react";
+import { ArrowUpRight, ChevronDown, ChevronRight, Lock, MessageSquare } from "lucide-react";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { ToolRunner } from "@/components/ToolRunner";
 import { TOOL_METAS, TOOL_META_BY_SLUG } from "@/lib/registry.generated";
-import { pageMetadata, SITE_CONFIG } from "@/lib/site-config";
+import { pageMetadata, SITE_CONFIG, supportMailto } from "@/lib/site-config";
 import { CATEGORY_MAP } from "@/lib/tool-types";
 
 export const dynamicParams = false;
@@ -49,6 +49,11 @@ export default async function ToolPage({
     .map((relatedSlug) => TOOL_META_BY_SLUG[relatedSlug])
     .filter(Boolean)
     .slice(0, 5);
+
+  const feedbackHref = supportMailto(
+    `[Vextor] Báo lỗi / Góp ý – ${tool.name}`,
+    `Công cụ: ${tool.name}\r\nTrang: ${SITE_CONFIG.url}/tools/${tool.slug}\r\n\r\nNội dung góp ý hoặc các bước gặp lỗi: \r\nKết quả mong muốn (nếu có): `,
+  );
 
   const webAppJsonLd = {
     "@context": "https://schema.org",
@@ -152,6 +157,14 @@ export default async function ToolPage({
       </header>
 
       <ToolRunner slug={tool.slug} />
+
+      <a
+        href={feedbackHref}
+        className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#d9d4c9] px-3 text-sm font-medium text-[#a4371c] hover:bg-[#f2efe7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a4371c]"
+      >
+        <MessageSquare aria-hidden="true" className="size-4" />
+        Báo lỗi / Góp ý
+      </a>
 
       {tool.formulaNote && (
         <section className="mt-6 border-l-2 border-[#a4371c] bg-[#f2efe7] px-4 py-4 sm:px-5">
