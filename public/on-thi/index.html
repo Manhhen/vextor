@@ -122,7 +122,7 @@ body.testing{background:white;min-height:100vh;color:#191923;--purple:#3458cf;--
 #viewer{width:96vw;max-width:96vw;padding:10px;max-height:94dvh}
 #viewer form{position:sticky;top:0;left:0;text-align:right}
 #large{display:block;min-width:100%;height:auto;margin:auto}
-</style>
+.quiz-item .prompt,.quiz-item .option span{white-space:pre-wrap;overflow-wrap:anywhere}</style>
 </head>
 <body>
 <header><div class="top">
@@ -170,1093 +170,7 @@ body.testing{background:white;min-height:100vh;color:#191923;--purple:#3458cf;--
 <div class="actions"><button class="btn" value="cancel" autofocus>Tiếp tục ôn</button><button class="btn primary" id="confirmFinish" value="finish">Xem kết quả</button></div>
 </form></dialog>
 <dialog id="viewer"><form method="dialog"><button class="btn">Đóng ×</button></form><img id="large" alt=""></dialog>
-<script type="application/json" id="pictures">{
- "1x15": [
-  466,
-  351,
-  "/on-thi/images/1x15.webp"
- ],
- "1x19": [
-  547,
-  276,
-  "/on-thi/images/1x19.webp"
- ],
- "1x26": [
-  466,
-  351,
-  "/on-thi/images/1x26.webp"
- ],
- "2x0": [
-  1058,
-  472,
-  "/on-thi/images/2x0.webp"
- ],
- "sol0": [
-  1058,
-  560,
-  "/on-thi/images/sol0.webp"
- ],
- "2x1": [
-  1058,
-  457,
-  "/on-thi/images/2x1.webp"
- ],
- "sol1": [
-  1058,
-  354,
-  "/on-thi/images/sol1.webp"
- ],
- "2x2": [
-  1058,
-  276,
-  "/on-thi/images/2x2.webp"
- ],
- "sol2": [
-  1058,
-  397,
-  "/on-thi/images/sol2.webp"
- ],
- "2x3": [
-  1058,
-  403,
-  "/on-thi/images/2x3.webp"
- ],
- "sol3": [
-  1058,
-  787,
-  "/on-thi/images/sol3.webp"
- ],
- "2x4": [
-  1058,
-  502,
-  "/on-thi/images/2x4.webp"
- ],
- "sol4": [
-  1058,
-  425,
-  "/on-thi/images/sol4.webp"
- ],
- "2x5": [
-  1058,
-  304,
-  "/on-thi/images/2x5.webp"
- ],
- "sol5": [
-  1058,
-  302,
-  "/on-thi/images/sol5.webp"
- ],
- "2x6": [
-  1058,
-  359,
-  "/on-thi/images/2x6.webp"
- ],
- "sol6": [
-  1058,
-  474,
-  "/on-thi/images/sol6.webp"
- ],
- "2x7": [
-  1058,
-  386,
-  "/on-thi/images/2x7.webp"
- ],
- "sol7": [
-  1058,
-  384,
-  "/on-thi/images/sol7.webp"
- ],
- "2x8": [
-  1058,
-  438,
-  "/on-thi/images/2x8.webp"
- ],
- "sol8": [
-  1058,
-  740,
-  "/on-thi/images/sol8.webp"
- ],
- "2x9": [
-  1058,
-  372,
-  "/on-thi/images/2x9.webp"
- ],
- "sol9": [
-  1058,
-  347,
-  "/on-thi/images/sol9.webp"
- ],
- "2x10": [
-  1058,
-  261,
-  "/on-thi/images/2x10.webp"
- ],
- "sol10": [
-  1058,
-  206,
-  "/on-thi/images/sol10.webp"
- ],
- "2x11": [
-  1058,
-  286,
-  "/on-thi/images/2x11.webp"
- ],
- "sol11": [
-  1058,
-  407,
-  "/on-thi/images/sol11.webp"
- ],
- "2x13": [
-  1058,
-  276,
-  "/on-thi/images/2x13.webp"
- ],
- "sol13": [
-  1058,
-  293,
-  "/on-thi/images/sol13.webp"
- ],
- "2x14": [
-  1058,
-  275,
-  "/on-thi/images/2x14.webp"
- ],
- "sol14": [
-  1058,
-  183,
-  "/on-thi/images/sol14.webp"
- ],
- "2x15": [
-  1058,
-  276,
-  "/on-thi/images/2x15.webp"
- ],
- "sol15": [
-  1058,
-  183,
-  "/on-thi/images/sol15.webp"
- ],
- "2x16": [
-  1058,
-  276,
-  "/on-thi/images/2x16.webp"
- ],
- "sol16": [
-  1058,
-  241,
-  "/on-thi/images/sol16.webp"
- ],
- "2x17": [
-  1058,
-  414,
-  "/on-thi/images/2x17.webp"
- ],
- "sol17": [
-  1058,
-  259,
-  "/on-thi/images/sol17.webp"
- ],
- "2x18": [
-  1058,
-  303,
-  "/on-thi/images/2x18.webp"
- ],
- "sol18": [
-  1058,
-  361,
-  "/on-thi/images/sol18.webp"
- ],
- "2x19": [
-  1058,
-  276,
-  "/on-thi/images/2x19.webp"
- ],
- "sol19": [
-  1058,
-  183,
-  "/on-thi/images/sol19.webp"
- ],
- "2x20": [
-  1058,
-  376,
-  "/on-thi/images/2x20.webp"
- ],
- "sol20": [
-  1058,
-  490,
-  "/on-thi/images/sol20.webp"
- ],
- "2x21": [
-  1058,
-  275,
-  "/on-thi/images/2x21.webp"
- ],
- "sol21": [
-  1058,
-  388,
-  "/on-thi/images/sol21.webp"
- ],
- "2x22": [
-  1058,
-  477,
-  "/on-thi/images/2x22.webp"
- ],
- "sol22": [
-  1058,
-  248,
-  "/on-thi/images/sol22.webp"
- ],
- "2x23": [
-  1058,
-  321,
-  "/on-thi/images/2x23.webp"
- ],
- "sol23": [
-  1058,
-  266,
-  "/on-thi/images/sol23.webp"
- ],
- "2x24": [
-  1058,
-  257,
-  "/on-thi/images/2x24.webp"
- ],
- "sol24": [
-  1058,
-  178,
-  "/on-thi/images/sol24.webp"
- ],
- "2x25": [
-  1058,
-  373,
-  "/on-thi/images/2x25.webp"
- ],
- "sol25": [
-  1058,
-  220,
-  "/on-thi/images/sol25.webp"
- ],
- "2x26": [
-  1058,
-  418,
-  "/on-thi/images/2x26.webp"
- ],
- "sol26": [
-  1058,
-  367,
-  "/on-thi/images/sol26.webp"
- ],
- "2x27": [
-  1058,
-  399,
-  "/on-thi/images/2x27.webp"
- ],
- "2x28": [
-  1058,
-  275,
-  "/on-thi/images/2x28.webp"
- ],
- "sol28": [
-  1058,
-  183,
-  "/on-thi/images/sol28.webp"
- ],
- "2x29": [
-  1058,
-  279,
-  "/on-thi/images/2x29.webp"
- ],
- "sol29": [
-  1058,
-  210,
-  "/on-thi/images/sol29.webp"
- ],
- "2x30": [
-  1058,
-  276,
-  "/on-thi/images/2x30.webp"
- ],
- "sol30": [
-  1058,
-  321,
-  "/on-thi/images/sol30.webp"
- ],
- "2x31": [
-  1058,
-  276,
-  "/on-thi/images/2x31.webp"
- ],
- "sol31": [
-  1058,
-  306,
-  "/on-thi/images/sol31.webp"
- ],
- "2x32": [
-  1058,
-  344,
-  "/on-thi/images/2x32.webp"
- ],
- "sol32": [
-  1058,
-  405,
-  "/on-thi/images/sol32.webp"
- ],
- "2x33": [
-  1058,
-  350,
-  "/on-thi/images/2x33.webp"
- ],
- "sol33": [
-  1058,
-  283,
-  "/on-thi/images/sol33.webp"
- ],
- "2x34": [
-  1058,
-  266,
-  "/on-thi/images/2x34.webp"
- ],
- "sol34": [
-  1058,
-  293,
-  "/on-thi/images/sol34.webp"
- ],
- "2x35": [
-  1058,
-  579,
-  "/on-thi/images/2x35.webp"
- ],
- "3x0": [
-  745,
-  267,
-  "/on-thi/images/3x0.webp"
- ],
- "3x1": [
-  701,
-  185,
-  "/on-thi/images/3x1.webp"
- ],
- "3x2": [
-  590,
-  461,
-  "/on-thi/images/3x2.webp"
- ],
- "3x3": [
-  802,
-  289,
-  "/on-thi/images/3x3.webp"
- ],
- "3x5": [
-  803,
-  196,
-  "/on-thi/images/3x5.webp"
- ],
- "3x7": [
-  885,
-  209,
-  "/on-thi/images/3x7.webp"
- ],
- "3x8": [
-  909,
-  202,
-  "/on-thi/images/3x8.webp"
- ],
- "3x9": [
-  1077,
-  298,
-  "/on-thi/images/3x9.webp"
- ],
- "3x10": [
-  1036,
-  236,
-  "/on-thi/images/3x10.webp"
- ],
- "3x11": [
-  792,
-  283,
-  "/on-thi/images/3x11.webp"
- ],
- "3x12": [
-  868,
-  244,
-  "/on-thi/images/3x12.webp"
- ],
- "3x13": [
-  1072,
-  247,
-  "/on-thi/images/3x13.webp"
- ],
- "3x14": [
-  836,
-  235,
-  "/on-thi/images/3x14.webp"
- ],
- "3x15": [
-  995,
-  242,
-  "/on-thi/images/3x15.webp"
- ],
- "3x16": [
-  980,
-  267,
-  "/on-thi/images/3x16.webp"
- ],
- "3x17": [
-  1110,
-  302,
-  "/on-thi/images/3x17.webp"
- ],
- "3x18": [
-  987,
-  676,
-  "/on-thi/images/3x18.webp"
- ],
- "3x19": [
-  793,
-  188,
-  "/on-thi/images/3x19.webp"
- ],
- "3x20": [
-  1032,
-  221,
-  "/on-thi/images/3x20.webp"
- ],
- "3x21": [
-  997,
-  260,
-  "/on-thi/images/3x21.webp"
- ],
- "3x22": [
-  827,
-  201,
-  "/on-thi/images/3x22.webp"
- ],
- "3x23": [
-  915,
-  417,
-  "/on-thi/images/3x23.webp"
- ],
- "3x25": [
-  910,
-  268,
-  "/on-thi/images/3x25.webp"
- ],
- "3x26": [
-  1044,
-  278,
-  "/on-thi/images/3x26.webp"
- ],
- "3x27": [
-  1050,
-  747,
-  "/on-thi/images/3x27.webp"
- ],
- "3x28": [
-  880,
-  263,
-  "/on-thi/images/3x28.webp"
- ],
- "4x0": [
-  498,
-  171,
-  "/on-thi/images/4x0.webp"
- ],
- "4x1": [
-  497,
-  245,
-  "/on-thi/images/4x1.webp"
- ],
- "4x2": [
-  525,
-  131,
-  "/on-thi/images/4x2.webp"
- ],
- "4x3": [
-  472,
-  147,
-  "/on-thi/images/4x3.webp"
- ],
- "4x4": [
-  500,
-  176,
-  "/on-thi/images/4x4.webp"
- ],
- "4x5": [
-  512,
-  162,
-  "/on-thi/images/4x5.webp"
- ],
- "4x6": [
-  476,
-  199,
-  "/on-thi/images/4x6.webp"
- ],
- "4x7": [
-  459,
-  127,
-  "/on-thi/images/4x7.webp"
- ],
- "4x8": [
-  458,
-  153,
-  "/on-thi/images/4x8.webp"
- ],
- "4x9": [
-  467,
-  159,
-  "/on-thi/images/4x9.webp"
- ],
- "4x10": [
-  461,
-  118,
-  "/on-thi/images/4x10.webp"
- ],
- "4x11": [
-  469,
-  137,
-  "/on-thi/images/4x11.webp"
- ],
- "4x12": [
-  495,
-  143,
-  "/on-thi/images/4x12.webp"
- ],
- "4x13": [
-  483,
-  125,
-  "/on-thi/images/4x13.webp"
- ],
- "4x14": [
-  461,
-  140,
-  "/on-thi/images/4x14.webp"
- ],
- "4x15": [
-  498,
-  136,
-  "/on-thi/images/4x15.webp"
- ],
- "4x16": [
-  458,
-  157,
-  "/on-thi/images/4x16.webp"
- ],
- "4x17": [
-  516,
-  180,
-  "/on-thi/images/4x17.webp"
- ],
- "4x18": [
-  435,
-  141,
-  "/on-thi/images/4x18.webp"
- ],
- "4x19": [
-  486,
-  186,
-  "/on-thi/images/4x19.webp"
- ],
- "4x20": [
-  476,
-  173,
-  "/on-thi/images/4x20.webp"
- ],
- "4x21": [
-  457,
-  174,
-  "/on-thi/images/4x21.webp"
- ],
- "4x22": [
-  450,
-  139,
-  "/on-thi/images/4x22.webp"
- ],
- "4x23": [
-  460,
-  169,
-  "/on-thi/images/4x23.webp"
- ],
- "4x24": [
-  491,
-  175,
-  "/on-thi/images/4x24.webp"
- ],
- "4x25": [
-  490,
-  153,
-  "/on-thi/images/4x25.webp"
- ],
- "4x26": [
-  480,
-  153,
-  "/on-thi/images/4x26.webp"
- ],
- "4x27": [
-  511,
-  162,
-  "/on-thi/images/4x27.webp"
- ],
- "4x28": [
-  486,
-  245,
-  "/on-thi/images/4x28.webp"
- ],
- "4x29": [
-  488,
-  146,
-  "/on-thi/images/4x29.webp"
- ],
- "4x30": [
-  519,
-  175,
-  "/on-thi/images/4x30.webp"
- ],
- "4x31": [
-  490,
-  139,
-  "/on-thi/images/4x31.webp"
- ],
- "4x32": [
-  507,
-  230,
-  "/on-thi/images/4x32.webp"
- ],
- "4x33": [
-  473,
-  214,
-  "/on-thi/images/4x33.webp"
- ],
- "4x34": [
-  485,
-  179,
-  "/on-thi/images/4x34.webp"
- ],
- "4x35": [
-  476,
-  346,
-  "/on-thi/images/4x35.webp"
- ],
- "5x0": [
-  978,
-  412,
-  "/on-thi/images/5x0.webp"
- ],
- "5x1": [
-  940,
-  236,
-  "/on-thi/images/5x1.webp"
- ],
- "5x2": [
-  949,
-  269,
-  "/on-thi/images/5x2.webp"
- ],
- "5x3": [
-  944,
-  273,
-  "/on-thi/images/5x3.webp"
- ],
- "5x4": [
-  972,
-  229,
-  "/on-thi/images/5x4.webp"
- ],
- "5x5": [
-  394,
-  305,
-  "/on-thi/images/5x5.webp"
- ],
- "5x6": [
-  981,
-  409,
-  "/on-thi/images/5x6.webp"
- ],
- "5x7": [
-  731,
-  396,
-  "/on-thi/images/5x7.webp"
- ],
- "5x8": [
-  954,
-  628,
-  "/on-thi/images/5x8.webp"
- ],
- "5x9": [
-  856,
-  263,
-  "/on-thi/images/5x9.webp"
- ],
- "5x10": [
-  981,
-  274,
-  "/on-thi/images/5x10.webp"
- ],
- "5x11": [
-  636,
-  292,
-  "/on-thi/images/5x11.webp"
- ],
- "5x12": [
-  937,
-  256,
-  "/on-thi/images/5x12.webp"
- ],
- "5x13": [
-  846,
-  308,
-  "/on-thi/images/5x13.webp"
- ],
- "5x14": [
-  546,
-  250,
-  "/on-thi/images/5x14.webp"
- ],
- "5x15": [
-  822,
-  306,
-  "/on-thi/images/5x15.webp"
- ],
- "5x16": [
-  961,
-  268,
-  "/on-thi/images/5x16.webp"
- ],
- "5x17": [
-  704,
-  310,
-  "/on-thi/images/5x17.webp"
- ],
- "5x18": [
-  482,
-  350,
-  "/on-thi/images/5x18.webp"
- ],
- "5x19": [
-  620,
-  299,
-  "/on-thi/images/5x19.webp"
- ],
- "5x20": [
-  846,
-  319,
-  "/on-thi/images/5x20.webp"
- ],
- "5x21": [
-  626,
-  290,
-  "/on-thi/images/5x21.webp"
- ],
- "5x22": [
-  926,
-  245,
-  "/on-thi/images/5x22.webp"
- ],
- "5x23": [
-  720,
-  312,
-  "/on-thi/images/5x23.webp"
- ],
- "5x24": [
-  834,
-  330,
-  "/on-thi/images/5x24.webp"
- ],
- "5x25": [
-  970,
-  263,
-  "/on-thi/images/5x25.webp"
- ],
- "5x26": [
-  615,
-  303,
-  "/on-thi/images/5x26.webp"
- ],
- "5x27": [
-  353,
-  306,
-  "/on-thi/images/5x27.webp"
- ],
- "5x28": [
-  994,
-  660,
-  "/on-thi/images/5x28.webp"
- ],
- "5x29": [
-  818,
-  307,
-  "/on-thi/images/5x29.webp"
- ],
- "6x0": [
-  828,
-  189,
-  "/on-thi/images/6x0.webp"
- ],
- "6x1": [
-  821,
-  406,
-  "/on-thi/images/6x1.webp"
- ],
- "6x2": [
-  821,
-  185,
-  "/on-thi/images/6x2.webp"
- ],
- "6x3": [
-  822,
-  189,
-  "/on-thi/images/6x3.webp"
- ],
- "6x4": [
-  835,
-  195,
-  "/on-thi/images/6x4.webp"
- ],
- "6x5": [
-  827,
-  196,
-  "/on-thi/images/6x5.webp"
- ],
- "6x6": [
-  821,
-  188,
-  "/on-thi/images/6x6.webp"
- ],
- "6x7": [
-  833,
-  193,
-  "/on-thi/images/6x7.webp"
- ],
- "6x8": [
-  817,
-  177,
-  "/on-thi/images/6x8.webp"
- ],
- "6x9": [
-  825,
-  195,
-  "/on-thi/images/6x9.webp"
- ],
- "6x10": [
-  810,
-  429,
-  "/on-thi/images/6x10.webp"
- ],
- "6x11": [
-  826,
-  199,
-  "/on-thi/images/6x11.webp"
- ],
- "6x12": [
-  825,
-  134,
-  "/on-thi/images/6x12.webp"
- ],
- "6x13": [
-  814,
-  203,
-  "/on-thi/images/6x13.webp"
- ],
- "6x14": [
-  810,
-  191,
-  "/on-thi/images/6x14.webp"
- ],
- "6x15": [
-  837,
-  192,
-  "/on-thi/images/6x15.webp"
- ],
- "6x16": [
-  832,
-  259,
-  "/on-thi/images/6x16.webp"
- ],
- "6x17": [
-  830,
-  224,
-  "/on-thi/images/6x17.webp"
- ],
- "6x18": [
-  827,
-  134,
-  "/on-thi/images/6x18.webp"
- ],
- "6x19": [
-  839,
-  214,
-  "/on-thi/images/6x19.webp"
- ],
- "6x20": [
-  799,
-  507,
-  "/on-thi/images/6x20.webp"
- ],
- "6x21": [
-  831,
-  195,
-  "/on-thi/images/6x21.webp"
- ],
- "6x22": [
-  832,
-  244,
-  "/on-thi/images/6x22.webp"
- ],
- "6x23": [
-  817,
-  222,
-  "/on-thi/images/6x23.webp"
- ],
- "6x24": [
-  809,
-  192,
-  "/on-thi/images/6x24.webp"
- ],
- "6x25": [
-  812,
-  452,
-  "/on-thi/images/6x25.webp"
- ],
- "6x26": [
-  830,
-  199,
-  "/on-thi/images/6x26.webp"
- ],
- "6x27": [
-  833,
-  195,
-  "/on-thi/images/6x27.webp"
- ],
- "6x28": [
-  829,
-  191,
-  "/on-thi/images/6x28.webp"
- ],
- "6x29": [
-  823,
-  188,
-  "/on-thi/images/6x29.webp"
- ],
- "6x30": [
-  826,
-  193,
-  "/on-thi/images/6x30.webp"
- ],
- "6x31": [
-  822,
-  210,
-  "/on-thi/images/6x31.webp"
- ],
- "6x32": [
-  838,
-  230,
-  "/on-thi/images/6x32.webp"
- ],
- "6x33": [
-  881,
-  598,
-  "/on-thi/images/6x33.webp"
- ],
- "6x34": [
-  813,
-  184,
-  "/on-thi/images/6x34.webp"
- ],
- "6x35": [
-  812,
-  164,
-  "/on-thi/images/6x35.webp"
- ],
- "6x36": [
-  816,
-  193,
-  "/on-thi/images/6x36.webp"
- ],
- "6x37": [
-  830,
-  210,
-  "/on-thi/images/6x37.webp"
- ],
- "6x38": [
-  827,
-  209,
-  "/on-thi/images/6x38.webp"
- ],
- "6x39": [
-  820,
-  203,
-  "/on-thi/images/6x39.webp"
- ],
- "6x40": [
-  851,
-  580,
-  "/on-thi/images/6x40.webp"
- ],
- "6x41": [
-  831,
-  223,
-  "/on-thi/images/6x41.webp"
- ],
- "6x42": [
-  816,
-  215,
-  "/on-thi/images/6x42.webp"
- ],
- "6x43": [
-  789,
-  584,
-  "/on-thi/images/6x43.webp"
- ],
- "6x44": [
-  827,
-  194,
-  "/on-thi/images/6x44.webp"
- ],
- "6x45": [
-  817,
-  136,
-  "/on-thi/images/6x45.webp"
- ],
- "6x46": [
-  803,
-  210,
-  "/on-thi/images/6x46.webp"
- ],
- "6x47": [
-  810,
-  213,
-  "/on-thi/images/6x47.webp"
- ],
- "6x48": [
-  840,
-  591,
-  "/on-thi/images/6x48.webp"
- ],
- "6x49": [
-  804,
-  148,
-  "/on-thi/images/6x49.webp"
- ],
- "6x50": [
-  826,
-  203,
-  "/on-thi/images/6x50.webp"
- ],
- "6x51": [
-  822,
-  210,
-  "/on-thi/images/6x51.webp"
- ],
- "6x52": [
-  837,
-  193,
-  "/on-thi/images/6x52.webp"
- ],
- "6x53": [
-  826,
-  226,
-  "/on-thi/images/6x53.webp"
- ]
-}</script>
+<script type="application/json" id="pictures">{"1x15": [466, 351, "/on-thi/images/1x15.webp"], "1x19": [547, 276, "/on-thi/images/1x19.webp"], "1x26": [466, 351, "/on-thi/images/1x26.webp"], "2x0": [1058, 472, "/on-thi/images/2x0.webp"], "sol0": [1058, 560, "/on-thi/images/sol0.webp"], "2x1": [1058, 457, "/on-thi/images/2x1.webp"], "sol1": [1058, 354, "/on-thi/images/sol1.webp"], "2x2": [1058, 276, "/on-thi/images/2x2.webp"], "sol2": [1058, 397, "/on-thi/images/sol2.webp"], "2x3": [1058, 403, "/on-thi/images/2x3.webp"], "sol3": [1058, 787, "/on-thi/images/sol3.webp"], "2x4": [1058, 502, "/on-thi/images/2x4.webp"], "sol4": [1058, 425, "/on-thi/images/sol4.webp"], "2x5": [1058, 304, "/on-thi/images/2x5.webp"], "sol5": [1058, 302, "/on-thi/images/sol5.webp"], "2x6": [1058, 359, "/on-thi/images/2x6.webp"], "sol6": [1058, 474, "/on-thi/images/sol6.webp"], "2x7": [1058, 386, "/on-thi/images/2x7.webp"], "sol7": [1058, 384, "/on-thi/images/sol7.webp"], "2x8": [1058, 438, "/on-thi/images/2x8.webp"], "sol8": [1058, 740, "/on-thi/images/sol8.webp"], "2x9": [1058, 372, "/on-thi/images/2x9.webp"], "sol9": [1058, 347, "/on-thi/images/sol9.webp"], "2x10": [1058, 261, "/on-thi/images/2x10.webp"], "sol10": [1058, 206, "/on-thi/images/sol10.webp"], "2x11": [1058, 286, "/on-thi/images/2x11.webp"], "sol11": [1058, 407, "/on-thi/images/sol11.webp"], "2x13": [1058, 276, "/on-thi/images/2x13.webp"], "sol13": [1058, 293, "/on-thi/images/sol13.webp"], "2x14": [1058, 275, "/on-thi/images/2x14.webp"], "sol14": [1058, 183, "/on-thi/images/sol14.webp"], "2x15": [1058, 276, "/on-thi/images/2x15.webp"], "sol15": [1058, 183, "/on-thi/images/sol15.webp"], "2x16": [1058, 276, "/on-thi/images/2x16.webp"], "sol16": [1058, 241, "/on-thi/images/sol16.webp"], "2x17": [1058, 414, "/on-thi/images/2x17.webp"], "sol17": [1058, 259, "/on-thi/images/sol17.webp"], "2x18": [1058, 303, "/on-thi/images/2x18.webp"], "sol18": [1058, 361, "/on-thi/images/sol18.webp"], "2x19": [1058, 276, "/on-thi/images/2x19.webp"], "sol19": [1058, 183, "/on-thi/images/sol19.webp"], "2x20": [1058, 376, "/on-thi/images/2x20.webp"], "sol20": [1058, 490, "/on-thi/images/sol20.webp"], "2x21": [1058, 275, "/on-thi/images/2x21.webp"], "sol21": [1058, 388, "/on-thi/images/sol21.webp"], "2x22": [1058, 477, "/on-thi/images/2x22.webp"], "sol22": [1058, 248, "/on-thi/images/sol22.webp"], "2x23": [1058, 321, "/on-thi/images/2x23.webp"], "sol23": [1058, 266, "/on-thi/images/sol23.webp"], "2x24": [1058, 257, "/on-thi/images/2x24.webp"], "sol24": [1058, 178, "/on-thi/images/sol24.webp"], "2x25": [1058, 373, "/on-thi/images/2x25.webp"], "sol25": [1058, 220, "/on-thi/images/sol25.webp"], "2x26": [1058, 418, "/on-thi/images/2x26.webp"], "sol26": [1058, 367, "/on-thi/images/sol26.webp"], "2x27": [1058, 399, "/on-thi/images/2x27.webp"], "2x28": [1058, 275, "/on-thi/images/2x28.webp"], "sol28": [1058, 183, "/on-thi/images/sol28.webp"], "2x29": [1058, 279, "/on-thi/images/2x29.webp"], "sol29": [1058, 210, "/on-thi/images/sol29.webp"], "2x30": [1058, 276, "/on-thi/images/2x30.webp"], "sol30": [1058, 321, "/on-thi/images/sol30.webp"], "2x31": [1058, 276, "/on-thi/images/2x31.webp"], "sol31": [1058, 306, "/on-thi/images/sol31.webp"], "2x32": [1058, 344, "/on-thi/images/2x32.webp"], "sol32": [1058, 405, "/on-thi/images/sol32.webp"], "2x33": [1058, 350, "/on-thi/images/2x33.webp"], "sol33": [1058, 283, "/on-thi/images/sol33.webp"], "2x34": [1058, 266, "/on-thi/images/2x34.webp"], "sol34": [1058, 293, "/on-thi/images/sol34.webp"], "2x35": [1058, 579, "/on-thi/images/2x35.webp"], "3x0": [745, 267, "/on-thi/images/3x0.webp"], "3x1": [701, 185, "/on-thi/images/3x1.webp"], "3x2": [590, 461, "/on-thi/images/3x2.webp"], "3x3": [802, 289, "/on-thi/images/3x3.webp"], "3x5": [803, 196, "/on-thi/images/3x5.webp"], "3x7": [885, 209, "/on-thi/images/3x7.webp"], "3x8": [909, 202, "/on-thi/images/3x8.webp"], "3x9": [1077, 298, "/on-thi/images/3x9.webp"], "3x10": [1036, 236, "/on-thi/images/3x10.webp"], "3x11": [792, 283, "/on-thi/images/3x11.webp"], "3x12": [868, 244, "/on-thi/images/3x12.webp"], "3x13": [1072, 247, "/on-thi/images/3x13.webp"], "3x14": [836, 235, "/on-thi/images/3x14.webp"], "3x15": [995, 242, "/on-thi/images/3x15.webp"], "3x16": [980, 267, "/on-thi/images/3x16.webp"], "3x17": [1110, 302, "/on-thi/images/3x17.webp"], "3x18": [987, 676, "/on-thi/images/3x18.webp"], "3x19": [793, 188, "/on-thi/images/3x19.webp"], "3x20": [1032, 221, "/on-thi/images/3x20.webp"], "3x21": [997, 260, "/on-thi/images/3x21.webp"], "3x22": [827, 201, "/on-thi/images/3x22.webp"], "3x23": [915, 417, "/on-thi/images/3x23.webp"], "3x25": [910, 268, "/on-thi/images/3x25.webp"], "3x26": [1044, 278, "/on-thi/images/3x26.webp"], "3x27": [1050, 747, "/on-thi/images/3x27.webp"], "3x28": [880, 263, "/on-thi/images/3x28.webp"], "4x0": [498, 171, "/on-thi/images/4x0.webp"], "4x1": [497, 245, "/on-thi/images/4x1.webp"], "4x2": [525, 131, "/on-thi/images/4x2.webp"], "4x3": [472, 147, "/on-thi/images/4x3.webp"], "4x4": [500, 176, "/on-thi/images/4x4.webp"], "4x5": [512, 162, "/on-thi/images/4x5.webp"], "4x6": [476, 199, "/on-thi/images/4x6.webp"], "4x7": [459, 127, "/on-thi/images/4x7.webp"], "4x8": [458, 153, "/on-thi/images/4x8.webp"], "4x9": [467, 159, "/on-thi/images/4x9.webp"], "4x10": [461, 118, "/on-thi/images/4x10.webp"], "4x11": [469, 137, "/on-thi/images/4x11.webp"], "4x12": [495, 143, "/on-thi/images/4x12.webp"], "4x13": [483, 125, "/on-thi/images/4x13.webp"], "4x14": [461, 140, "/on-thi/images/4x14.webp"], "4x15": [498, 136, "/on-thi/images/4x15.webp"], "4x16": [458, 157, "/on-thi/images/4x16.webp"], "4x17": [516, 180, "/on-thi/images/4x17.webp"], "4x18": [435, 141, "/on-thi/images/4x18.webp"], "4x19": [486, 186, "/on-thi/images/4x19.webp"], "4x20": [476, 173, "/on-thi/images/4x20.webp"], "4x21": [457, 174, "/on-thi/images/4x21.webp"], "4x22": [450, 139, "/on-thi/images/4x22.webp"], "4x23": [460, 169, "/on-thi/images/4x23.webp"], "4x24": [491, 175, "/on-thi/images/4x24.webp"], "4x25": [490, 153, "/on-thi/images/4x25.webp"], "4x26": [480, 153, "/on-thi/images/4x26.webp"], "4x27": [511, 162, "/on-thi/images/4x27.webp"], "4x28": [486, 245, "/on-thi/images/4x28.webp"], "4x29": [488, 146, "/on-thi/images/4x29.webp"], "4x30": [519, 175, "/on-thi/images/4x30.webp"], "4x31": [490, 139, "/on-thi/images/4x31.webp"], "4x32": [507, 230, "/on-thi/images/4x32.webp"], "4x33": [473, 214, "/on-thi/images/4x33.webp"], "4x34": [485, 179, "/on-thi/images/4x34.webp"], "4x35": [476, 346, "/on-thi/images/4x35.webp"], "5x0": [978, 412, "/on-thi/images/5x0.webp"], "5x1": [940, 236, "/on-thi/images/5x1.webp"], "5x2": [949, 269, "/on-thi/images/5x2.webp"], "5x3": [944, 273, "/on-thi/images/5x3.webp"], "5x4": [972, 229, "/on-thi/images/5x4.webp"], "5x5": [394, 305, "/on-thi/images/5x5.webp"], "5x6": [981, 409, "/on-thi/images/5x6.webp"], "5x7": [731, 396, "/on-thi/images/5x7.webp"], "5x8": [954, 628, "/on-thi/images/5x8.webp"], "5x9": [856, 263, "/on-thi/images/5x9.webp"], "5x10": [981, 274, "/on-thi/images/5x10.webp"], "5x11": [636, 292, "/on-thi/images/5x11.webp"], "5x12": [937, 256, "/on-thi/images/5x12.webp"], "5x13": [846, 308, "/on-thi/images/5x13.webp"], "5x14": [546, 250, "/on-thi/images/5x14.webp"], "5x15": [822, 306, "/on-thi/images/5x15.webp"], "5x16": [961, 268, "/on-thi/images/5x16.webp"], "5x17": [704, 310, "/on-thi/images/5x17.webp"], "5x18": [482, 350, "/on-thi/images/5x18.webp"], "5x19": [620, 299, "/on-thi/images/5x19.webp"], "5x20": [846, 319, "/on-thi/images/5x20.webp"], "5x21": [626, 290, "/on-thi/images/5x21.webp"], "5x22": [926, 245, "/on-thi/images/5x22.webp"], "5x23": [720, 312, "/on-thi/images/5x23.webp"], "5x24": [834, 330, "/on-thi/images/5x24.webp"], "5x25": [970, 263, "/on-thi/images/5x25.webp"], "5x26": [615, 303, "/on-thi/images/5x26.webp"], "5x27": [353, 306, "/on-thi/images/5x27.webp"], "5x28": [994, 660, "/on-thi/images/5x28.webp"], "5x29": [818, 307, "/on-thi/images/5x29.webp"], "6x0": [828, 189, "/on-thi/images/6x0.webp"], "6x1": [821, 406, "/on-thi/images/6x1.webp"], "6x2": [821, 185, "/on-thi/images/6x2.webp"], "6x3": [822, 189, "/on-thi/images/6x3.webp"], "6x4": [835, 195, "/on-thi/images/6x4.webp"], "6x5": [827, 196, "/on-thi/images/6x5.webp"], "6x6": [821, 188, "/on-thi/images/6x6.webp"], "6x7": [833, 193, "/on-thi/images/6x7.webp"], "6x8": [817, 177, "/on-thi/images/6x8.webp"], "6x9": [825, 195, "/on-thi/images/6x9.webp"], "6x10": [810, 429, "/on-thi/images/6x10.webp"], "6x11": [826, 199, "/on-thi/images/6x11.webp"], "6x12": [825, 134, "/on-thi/images/6x12.webp"], "6x13": [814, 203, "/on-thi/images/6x13.webp"], "6x14": [810, 191, "/on-thi/images/6x14.webp"], "6x15": [837, 192, "/on-thi/images/6x15.webp"], "6x16": [832, 259, "/on-thi/images/6x16.webp"], "6x17": [830, 224, "/on-thi/images/6x17.webp"], "6x18": [827, 134, "/on-thi/images/6x18.webp"], "6x19": [839, 214, "/on-thi/images/6x19.webp"], "6x20": [799, 507, "/on-thi/images/6x20.webp"], "6x21": [831, 195, "/on-thi/images/6x21.webp"], "6x22": [832, 244, "/on-thi/images/6x22.webp"], "6x23": [817, 222, "/on-thi/images/6x23.webp"], "6x24": [809, 192, "/on-thi/images/6x24.webp"], "6x25": [812, 452, "/on-thi/images/6x25.webp"], "6x26": [830, 199, "/on-thi/images/6x26.webp"], "6x27": [833, 195, "/on-thi/images/6x27.webp"], "6x28": [829, 191, "/on-thi/images/6x28.webp"], "6x29": [823, 188, "/on-thi/images/6x29.webp"], "6x30": [826, 193, "/on-thi/images/6x30.webp"], "6x31": [822, 210, "/on-thi/images/6x31.webp"], "6x32": [838, 230, "/on-thi/images/6x32.webp"], "6x33": [881, 598, "/on-thi/images/6x33.webp"], "6x34": [813, 184, "/on-thi/images/6x34.webp"], "6x35": [812, 164, "/on-thi/images/6x35.webp"], "6x36": [816, 193, "/on-thi/images/6x36.webp"], "6x37": [830, 210, "/on-thi/images/6x37.webp"], "6x38": [827, 209, "/on-thi/images/6x38.webp"], "6x39": [820, 203, "/on-thi/images/6x39.webp"], "6x40": [851, 580, "/on-thi/images/6x40.webp"], "6x41": [831, 223, "/on-thi/images/6x41.webp"], "6x42": [816, 215, "/on-thi/images/6x42.webp"], "6x43": [789, 584, "/on-thi/images/6x43.webp"], "6x44": [827, 194, "/on-thi/images/6x44.webp"], "6x45": [817, 136, "/on-thi/images/6x45.webp"], "6x46": [803, 210, "/on-thi/images/6x46.webp"], "6x47": [810, 213, "/on-thi/images/6x47.webp"], "6x48": [840, 591, "/on-thi/images/6x48.webp"], "6x49": [804, 148, "/on-thi/images/6x49.webp"], "6x50": [826, 203, "/on-thi/images/6x50.webp"], "6x51": [822, 210, "/on-thi/images/6x51.webp"], "6x52": [837, 193, "/on-thi/images/6x52.webp"], "6x53": [826, 226, "/on-thi/images/6x53.webp"], "oop8_1": [1114, 525, "/on-thi/images/oop8_1.webp"], "oop8_2": [1114, 728, "/on-thi/images/oop8_2.webp"], "oop8_3": [1114, 757, "/on-thi/images/oop8_3.webp"], "oop8_4": [1114, 538, "/on-thi/images/oop8_4.webp"], "oop8_5": [1114, 897, "/on-thi/images/oop8_5.webp"], "oop8_6": [1089, 251, "/on-thi/images/oop8_6.webp"], "oop8_7": [949, 222, "/on-thi/images/oop8_7.webp"], "oop8_8": [1114, 865, "/on-thi/images/oop8_8.webp"], "oop8_9": [1114, 570, "/on-thi/images/oop8_9.webp"], "oop8_10": [1114, 957, "/on-thi/images/oop8_10.webp"], "oop8_11": [1114, 602, "/on-thi/images/oop8_11.webp"], "oop8_12": [1092, 685, "/on-thi/images/oop8_12.webp"], "oop8_13": [1114, 413, "/on-thi/images/oop8_13.webp"], "oop8_14": [1114, 740, "/on-thi/images/oop8_14.webp"], "oop8_15": [668, 357, "/on-thi/images/oop8_15.webp"], "oop8_16": [1091, 308, "/on-thi/images/oop8_16.webp"], "oop8_17": [1091, 252, "/on-thi/images/oop8_17.webp"], "oop8_18": [1090, 278, "/on-thi/images/oop8_18.webp"], "oop8_19": [1114, 478, "/on-thi/images/oop8_19.webp"], "oop8_20": [1114, 821, "/on-thi/images/oop8_20.webp"], "oop8_21": [1114, 1431, "/on-thi/images/oop8_21.webp"], "oop8_22": [1114, 466, "/on-thi/images/oop8_22.webp"], "oop8_23": [1091, 385, "/on-thi/images/oop8_23.webp"], "oop8_24": [750, 217, "/on-thi/images/oop8_24.webp"], "oop8_25": [1114, 758, "/on-thi/images/oop8_25.webp"], "oop8_26": [1114, 981, "/on-thi/images/oop8_26.webp"], "oop8_27": [1092, 903, "/on-thi/images/oop8_27.webp"], "oop8_28": [1093, 802, "/on-thi/images/oop8_28.webp"], "oop8_29": [1114, 634, "/on-thi/images/oop8_29.webp"], "oop8_30": [1114, 601, "/on-thi/images/oop8_30.webp"], "oop8_31": [1114, 586, "/on-thi/images/oop8_31.webp"], "oop8_32": [1092, 744, "/on-thi/images/oop8_32.webp"], "oop8_33": [1090, 370, "/on-thi/images/oop8_33.webp"], "oop8_34": [1114, 723, "/on-thi/images/oop8_34.webp"], "oop8_35": [1114, 665, "/on-thi/images/oop8_35.webp"], "oop8_36": [1035, 358, "/on-thi/images/oop8_36.webp"], "oop8_37": [1114, 665, "/on-thi/images/oop8_37.webp"], "oop8_38": [1114, 635, "/on-thi/images/oop8_38.webp"], "oop4_1": [1460, 656, "/on-thi/images/oop4_1.webp"], "oop4_2": [1460, 419, "/on-thi/images/oop4_2.webp"], "oop4_3": [845, 248, "/on-thi/images/oop4_3.webp"], "oop4_4": [1157, 248, "/on-thi/images/oop4_4.webp"], "oop4_5": [1340, 298, "/on-thi/images/oop4_5.webp"], "oop4_6": [1460, 985, "/on-thi/images/oop4_6.webp"], "oop4_7": [770, 346, "/on-thi/images/oop4_7.webp"], "oop4_8": [1460, 870, "/on-thi/images/oop4_8.webp"], "oop4_9": [1460, 664, "/on-thi/images/oop4_9.webp"], "oop4_10": [476, 272, "/on-thi/images/oop4_10.webp"], "oop4_11": [1460, 602, "/on-thi/images/oop4_11.webp"], "oop4_12": [1460, 1004, "/on-thi/images/oop4_12.webp"], "oop4_13": [1154, 249, "/on-thi/images/oop4_13.webp"], "oop4_14": [1460, 803, "/on-thi/images/oop4_14.webp"], "oop4_15": [1460, 798, "/on-thi/images/oop4_15.webp"], "oop4_16": [1460, 316, "/on-thi/images/oop4_16.webp"], "oop4_17": [1460, 698, "/on-thi/images/oop4_17.webp"], "oop4_18": [1460, 822, "/on-thi/images/oop4_18.webp"], "oop4_19": [993, 298, "/on-thi/images/oop4_19.webp"], "oop4_20": [1460, 1236, "/on-thi/images/oop4_20.webp"], "oop4_21": [1460, 789, "/on-thi/images/oop4_21.webp"], "oop4_22": [1460, 665, "/on-thi/images/oop4_22.webp"], "oop4_23": [1460, 984, "/on-thi/images/oop4_23.webp"], "oop4_24": [1460, 1104, "/on-thi/images/oop4_24.webp"], "oop4_25": [1344, 346, "/on-thi/images/oop4_25.webp"], "oop4_26": [1460, 443, "/on-thi/images/oop4_26.webp"], "oop4_27": [1460, 1158, "/on-thi/images/oop4_27.webp"], "oop4_28": [1460, 989, "/on-thi/images/oop4_28.webp"], "oop4_29": [1460, 976, "/on-thi/images/oop4_29.webp"], "oop4_30": [1460, 987, "/on-thi/images/oop4_30.webp"], "oop4_31": [1460, 1073, "/on-thi/images/oop4_31.webp"], "oop4_32": [1460, 1068, "/on-thi/images/oop4_32.webp"], "oop16_1": [836, 407, "/on-thi/images/oop16_1.webp"], "oop16_2": [810, 104, "/on-thi/images/oop16_2.webp"], "oop16_3": [953, 628, "/on-thi/images/oop16_3.webp"], "oop16_5": [929, 191, "/on-thi/images/oop16_5.webp"], "oop16_6": [889, 190, "/on-thi/images/oop16_6.webp"], "oop16_7": [952, 248, "/on-thi/images/oop16_7.webp"], "oop16_8": [691, 275, "/on-thi/images/oop16_8.webp"], "oop16_9": [877, 261, "/on-thi/images/oop16_9.webp"], "oop16_10": [648, 352, "/on-thi/images/oop16_10.webp"], "oop16_11": [677, 98, "/on-thi/images/oop16_11.webp"], "oop16_12": [466, 648, "/on-thi/images/oop16_12.webp"], "oop16_13": [598, 214, "/on-thi/images/oop16_13.webp"], "oop16_14": [463, 283, "/on-thi/images/oop16_14.webp"], "oop16_15": [812, 171, "/on-thi/images/oop16_15.webp"], "oop16_16": [631, 192, "/on-thi/images/oop16_16.webp"], "oop16_17": [792, 184, "/on-thi/images/oop16_17.webp"], "oop16_18": [852, 158, "/on-thi/images/oop16_18.webp"], "oop16_19": [493, 591, "/on-thi/images/oop16_19.webp"], "oop16_20": [657, 102, "/on-thi/images/oop16_20.webp"], "oop16_21": [953, 630, "/on-thi/images/oop16_21.webp"], "oop16_22": [953, 218, "/on-thi/images/oop16_22.webp"], "oop16_23": [506, 266, "/on-thi/images/oop16_23.webp"], "oop16_24": [952, 98, "/on-thi/images/oop16_24.webp"], "oop16_25": [576, 386, "/on-thi/images/oop16_25.webp"], "oop16_26": [952, 218, "/on-thi/images/oop16_26.webp"], "oop16_27": [797, 104, "/on-thi/images/oop16_27.webp"], "oop16_28": [656, 276, "/on-thi/images/oop16_28.webp"], "oop16_29": [924, 168, "/on-thi/images/oop16_29.webp"], "oop16_30": [600, 184, "/on-thi/images/oop16_30.webp"], "oop16_31": [516, 387, "/on-thi/images/oop16_31.webp"], "oop16_32": [946, 280, "/on-thi/images/oop16_32.webp"], "oop16_33": [625, 194, "/on-thi/images/oop16_33.webp"], "oop16_34": [794, 188, "/on-thi/images/oop16_34.webp"], "oop16_35": [683, 130, "/on-thi/images/oop16_35.webp"], "oop16_36": [953, 251, "/on-thi/images/oop16_36.webp"], "oop7_2": [936, 616, "/on-thi/images/oop7_2.webp"], "oop7_3": [936, 484, "/on-thi/images/oop7_3.webp"], "oop7_4": [936, 586, "/on-thi/images/oop7_4.webp"], "oop7_5": [936, 458, "/on-thi/images/oop7_5.webp"], "oop7_7": [554, 630, "/on-thi/images/oop7_7.webp"], "oop7_8": [692, 326, "/on-thi/images/oop7_8.webp"], "oop7_9": [820, 666, "/on-thi/images/oop7_9.webp"], "oop7_10": [936, 704, "/on-thi/images/oop7_10.webp"], "oop7_11": [936, 398, "/on-thi/images/oop7_11.webp"], "oop7_12": [936, 450, "/on-thi/images/oop7_12.webp"], "oop7_13": [580, 662, "/on-thi/images/oop7_13.webp"], "oop7_14": [472, 634, "/on-thi/images/oop7_14.webp"], "oop7_16": [592, 292, "/on-thi/images/oop7_16.webp"], "oop7_17": [814, 446, "/on-thi/images/oop7_17.webp"], "oop7_18": [936, 380, "/on-thi/images/oop7_18.webp"], "oop7_19": [432, 682, "/on-thi/images/oop7_19.webp"], "oop7_20": [684, 726, "/on-thi/images/oop7_20.webp"], "oop7_21": [644, 550, "/on-thi/images/oop7_21.webp"], "oop7_22": [428, 824, "/on-thi/images/oop7_22.webp"], "oop7_23": [780, 682, "/on-thi/images/oop7_23.webp"], "oop7_24": [512, 796, "/on-thi/images/oop7_24.webp"], "oop7_25": [668, 492, "/on-thi/images/oop7_25.webp"], "oop7_26": [380, 604, "/on-thi/images/oop7_26.webp"], "oop7_27": [936, 690, "/on-thi/images/oop7_27.webp"], "oop7_28": [936, 432, "/on-thi/images/oop7_28.webp"], "oop7_29": [520, 578, "/on-thi/images/oop7_29.webp"], "oop7_30": [448, 568, "/on-thi/images/oop7_30.webp"], "oop7_31": [406, 562, "/on-thi/images/oop7_31.webp"], "oop7_32": [936, 412, "/on-thi/images/oop7_32.webp"], "oop7_33": [888, 486, "/on-thi/images/oop7_33.webp"], "oop7_34": [424, 532, "/on-thi/images/oop7_34.webp"], "oop7_35": [632, 598, "/on-thi/images/oop7_35.webp"], "oop7_36": [936, 680, "/on-thi/images/oop7_36.webp"], "oop7_40": [500, 680, "/on-thi/images/oop7_40.webp"], "oop7_41": [502, 858, "/on-thi/images/oop7_41.webp"], "oop7_42": [456, 396, "/on-thi/images/oop7_42.webp"], "oop7_43": [758, 578, "/on-thi/images/oop7_43.webp"], "oop7_48": [460, 358, "/on-thi/images/oop7_48.webp"], "oop7_51": [532, 628, "/on-thi/images/oop7_51.webp"], "oop7_63": [914, 930, "/on-thi/images/oop7_63.webp"]}</script>
 <script>
 (() => {
 const $ = id => document.getElementById(id);
@@ -4420,6 +3334,5684 @@ Object.assign(catalog,{
       }
     ]
   }
+});
+Object.assign(catalog,{
+ "oop12": {
+  "title": "Giữa kỳ 2026.1",
+  "subject": "Lập trình hướng đối tượng",
+  "code": "IT3100",
+  "minutes": 10,
+  "source": "Đáp án tham khảo",
+  "questions": [
+   {
+    "prompt": "Chọn nhận xét sai về phạm vi truy cập trong Java.",
+    "options": [
+     "protected chính là chỉ định truy cập mặc định.",
+     "Thành viên public của lớp công khai có thể truy cập từ bên ngoài gói.",
+     "private cho phép truy cập trong chính lớp đó.",
+     "Phạm vi mặc định lớn hơn private và nhỏ hơn public."
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn nhận xét sai về kế thừa.",
+    "options": [
+     "Lớp con kế thừa thành phần protected của lớp cha.",
+     "Lớp con kế thừa thành phần public của lớp cha.",
+     "Lớp con không kế thừa thành phần private của lớp cha.",
+     "Lớp con luôn kế thừa thành phần có quyền mặc định, kể cả khác gói."
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn nhận xét sai.",
+    "options": [
+     "Đối tượng Integer luôn được cấp phát trên ngăn xếp.",
+     "int là kiểu nguyên thủy.",
+     "Integer là lớp bao của int.",
+     "Có thể dùng Integer i = new Integer(7); trong Java 8."
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "C là lớp con của P. Xét đoạn mã sau trong Java.\nC c = new C();\nP p = new P();\np = c;\nc = (C)p;",
+    "options": [
+     "Lỗi biên dịch tại p = c",
+     "Lỗi biên dịch tại c = (C)p",
+     "Lỗi lúc chạy",
+     "Biên dịch và chạy thành công"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Phương thức chưa có định nghĩa trong giao diện Java bắt buộc phải ghi từ khóa abstract. Đúng hay sai?",
+    "options": [
+     "Đúng",
+     "Sai"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   }
+  ]
+ },
+ "oop9": {
+  "title": "Cuối kỳ 2024.2",
+  "subject": "Lập trình hướng đối tượng",
+  "code": "IT3100",
+  "minutes": 40,
+  "source": "Đáp án tham khảo",
+  "questions": [
+   {
+    "prompt": "Những phép gán nào cần sửa để biên dịch được? Biết methodOne(long l) trả về short, d là double và f là float.",
+    "options": [
+     "int i = l;",
+     "float f = d;",
+     "byte b = methodOne((long) f);"
+    ],
+    "multi": true,
+    "answer": "0,1,2",
+    "explanation": "",
+    "adapted": "Đã chuẩn hóa phương án từ nội dung đề."
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "CSVWriter mở rộng ngoại lệ được kiểm tra thành Exception.",
+    "pic": "oop8_28"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "2",
+    "explanation": "",
+    "pic": "oop4_26"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G"
+    ],
+    "multi": false,
+    "answer": 6,
+    "explanation": "",
+    "pic": "oop8_15"
+   },
+   {
+    "prompt": "Chọn phát biểu đúng về kết tập (Aggregation).",
+    "options": [
+     "Kết tập là quan hệ chứa hoặc là một phần.",
+     "Kết tập tái sử dụng thông qua lớp.",
+     "Có lớp toàn thể và lớp bộ phận.",
+     "Đối tượng toàn thể là thuộc tính của bộ phận.",
+     "Lớp toàn thể tái sử dụng dữ liệu và hành vi qua đối tượng thành phần."
+    ],
+    "multi": true,
+    "answer": "0,2,4",
+    "explanation": ""
+   },
+   {
+    "prompt": "String s1 = new String(\"test\"), s2 = new String(\"test\");\nString s3 = \"test\", s4 = \"test\";\nBiểu thức nào trả về true?",
+    "options": [
+     "s1 == s2",
+     "s3 == s4",
+     "s1 == s3",
+     "s1.equals(s2)",
+     "s2.equals(s3)"
+    ],
+    "multi": true,
+    "answer": "1,3,4",
+    "explanation": ""
+   },
+   {
+    "prompt": "System.out.println(032);\nSystem.out.println(0x2a);\nSystem.out.println(0X2a);\nSystem.out.println(0x2A);\nSystem.out.println(0X2A);\nCác số in ra lần lượt là gì?",
+    "options": [
+     "26 42 42 42 42",
+     "32 42 42 42 42",
+     "26 32 32 32 32",
+     "Lỗi biên dịch"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "",
+    "adapted": "Đã chuẩn hóa phương án từ nội dung đề."
+   },
+   {
+    "prompt": "Lớp nào có lỗi biên dịch?\nabstract class Person { public abstract String print() { } }\nabstract class Employee extends Person { }\nclass Manager extends Employee { }",
+    "options": [
+     "Person",
+     "Employee",
+     "Manager"
+    ],
+    "multi": true,
+    "answer": "0,2",
+    "explanation": "",
+    "adapted": "Đã chuẩn hóa phương án từ nội dung đề."
+   },
+   {
+    "prompt": "Chọn thứ tự nới rộng kiểu dữ liệu hợp lệ cho char, int, byte, short, long, float và double.",
+    "options": [
+     "byte short char long float double",
+     "byte char short long float double",
+     "byte char short float long double",
+     "byte short char float long double",
+     "Không có phương án nào ở trên"
+    ],
+    "multi": false,
+    "answer": 4,
+    "explanation": "byte → short → int → long → float → double. char có thể mở rộng thành int nhưng không thể tự động chuyển đổi qua lại với short."
+   },
+   {
+    "prompt": "static void convert(String s) { s = \"String convert\"; }\nTrong main chạy đoạn sau thì kết quả là gì?\nString str = \"This is a string literal.\";\nconvert(str); System.out.println(\"str = \" + str);",
+    "options": [
+     "str = String convert",
+     "str = This is a string literal.",
+     "Lỗi biên dịch"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "",
+    "adapted": "Đã chuẩn hóa phương án từ nội dung đề."
+   },
+   {
+    "prompt": "Hai lớp Person và Group cùng gói p1. Person khai báo private int a1; int a2; protected int a3; public int a4;\nTrong Group.print(Person p), truy cập nào gây lỗi?",
+    "options": [
+     "p.a1",
+     "p.a2",
+     "p.a3",
+     "p.a4"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "",
+    "adapted": "Đã chuẩn hóa phương án từ nội dung đề."
+   },
+   {
+    "prompt": "1. public class Employee {\n2.   public static final String COMPANY;\n3.   private int age;\n4.   public Employee(String name) {\n5.     COMPANY = \"FPT\";\n6.   }\n7. }\nPhép gán nào gây lỗi?",
+    "options": [
+     "Dòng 2",
+     "Dòng 5",
+     "Dòng 2 và 5",
+     "Không có lỗi"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Phát biểu nào sai?",
+    "options": [
+     "Phương thức final có thể nạp chồng.",
+     "Phương thức final có thể bị ghi đè.",
+     "Có thể khai báo phương thức abstract final.",
+     "Không thể khai báo phương thức abstract final."
+    ],
+    "multi": true,
+    "answer": "1,2",
+    "explanation": ""
+   },
+   {
+    "prompt": "Có thể khai báo một phương thức abstract final trong Java không?",
+    "options": [
+     "Có",
+     "Không"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "",
+    "adapted": "Đã chuẩn hóa phương án từ nội dung đề."
+   },
+   {
+    "prompt": "Chọn những phát biểu đúng về kế thừa.",
+    "options": [
+     "Có lớp cơ sở và lớp dẫn xuất.",
+     "Lớp cơ sở còn gọi là lớp con.",
+     "Lớp cơ sở kế thừa lớp dẫn xuất.",
+     "Kế thừa thể hiện quan hệ is-a-kind-of.",
+     "Kế thừa tái sử dụng thông qua đối tượng."
+    ],
+    "multi": true,
+    "answer": "0,3",
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn phát biểu đúng về các lớp và ép kiểu tham chiếu trong Java.",
+    "options": [
+     "Các lớp đều có equals và toString.",
+     "Upcasting tự động và an toàn.",
+     "Downcasting hợp lệ giữa lớp cha và con luôn gây lỗi biên dịch.",
+     "Y là lớp con của X. Xem tham chiếu kiểu Y như kiểu X là upcasting.",
+     "M là cha của N. Xem tham chiếu kiểu M như kiểu N là downcasting."
+    ],
+    "multi": true,
+    "answer": "0,1,3,4",
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn phát biểu đúng về kết tập.",
+    "options": [
+     "Hình thoi đặt ở lớp toàn thể.",
+     "Đối tượng thành phần luôn phải được tạo trước đối tượng toàn thể.",
+     "Kết tập là một loại hợp thành.",
+     "Kết tập là một loại liên kết."
+    ],
+    "multi": true,
+    "answer": "0,3",
+    "explanation": ""
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "multi": true,
+    "answer": "0,1,2,3",
+    "explanation": "default ở đây là quyền truy cập trong gói khi không ghi từ khóa.",
+    "pic": "oop4_7",
+    "adapted": "Đã chuẩn hóa phương án từ nội dung đề."
+   },
+   {
+    "prompt": "Trong main, đoạn mã sau có kết quả gì?\nfor (int x = 0; x < 5; x++) { System.out.print(x); }\nSystem.out.print(x);",
+    "options": [
+     "01234",
+     "012345",
+     "Lỗi biên dịch"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Biến x chỉ có phạm vi bên trong vòng lặp."
+   }
+  ]
+ },
+ "oop8": {
+  "title": "Cuối kỳ 2024.1",
+  "subject": "Lập trình hướng đối tượng",
+  "code": "IT3100",
+  "minutes": 80,
+  "source": "Đáp án tham khảo",
+  "questions": [
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "b += 8 tự ép kiểu về byte. Biểu thức b + 7 có kiểu int, không thể gán trực tiếp vào byte.",
+    "pic": "oop8_1"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Manager thu hẹp phạm vi phương thức từ public xuống protected.",
+    "pic": "oop8_2"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "",
+    "pic": "oop8_3"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "i++ trả về 123 còn ++j trả về 457.",
+    "pic": "oop8_4"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "210.2 là double nên gọi method(double) và trả về 1.0.",
+    "pic": "oop8_5"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0,1",
+    "explanation": "",
+    "pic": "oop8_6"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0,1,2,3",
+    "explanation": "",
+    "pic": "oop8_7"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "",
+    "pic": "oop8_8"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "",
+    "pic": "oop8_9"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Person không ghi đè equals. p1 và p2 khác đối tượng, còn p3 và p2 cùng tham chiếu.",
+    "pic": "oop8_10"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "",
+    "pic": "oop8_11"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "",
+    "pic": "oop8_12"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "2,3",
+    "explanation": "",
+    "pic": "oop8_13"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "",
+    "pic": "oop8_14"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G"
+    ],
+    "multi": false,
+    "answer": 6,
+    "explanation": "",
+    "pic": "oop8_15"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0,1,2",
+    "explanation": "Java cho phép kiểu trả về hiệp biến. Quy tắc hạn chế ngoại lệ mới áp dụng cho ngoại lệ được kiểm tra.",
+    "pic": "oop8_16"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "",
+    "pic": "oop8_17"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0,2,3",
+    "explanation": "Từ Java 9, giao diện có thể có phương thức private.",
+    "pic": "oop8_18"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "",
+    "pic": "oop8_19"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "",
+    "pic": "oop8_20"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Thay đổi tuổi tác động lên đối tượng. Đổi chỗ hai tham số chỉ đổi các bản sao tham chiếu.",
+    "pic": "oop8_21"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "",
+    "pic": "oop8_22"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G"
+    ],
+    "multi": true,
+    "answer": "0,1,2,3,5,6",
+    "explanation": "Dấu chấm phân tách tên gói. Gói con không kế thừa quyền truy cập của gói cha.",
+    "pic": "oop8_23"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "",
+    "pic": "oop8_24"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Giá trị trả về được xác định trước khi chạy finally.",
+    "pic": "oop8_25"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "2,4",
+    "explanation": "",
+    "pic": "oop8_26"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "String bất biến, còn delete trên StringBuffer sửa trực tiếp nội dung.",
+    "pic": "oop8_27"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "CSVWriter mở rộng ngoại lệ được kiểm tra thành Exception.",
+    "pic": "oop8_28"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "",
+    "pic": "oop8_29"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": false,
+    "answer": 4,
+    "explanation": "",
+    "pic": "oop8_30"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Biến e chưa khởi tạo. Ngoài ra, catch RuntimeException không thể đặt sau catch Exception.",
+    "pic": "oop8_31"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Các đối tượng lần lượt là Employee, Manager và Person. Phương thức được chọn theo đối tượng thực.",
+    "pic": "oop8_32"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "multi": true,
+    "answer": "0,1,3,5",
+    "explanation": "Getter và setter có thể kiểm soát truy cập. Đóng gói cũng có thể được thực hiện bằng các phương thức nghiệp vụ.",
+    "pic": "oop8_33"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "",
+    "pic": "oop8_34"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H"
+    ],
+    "multi": true,
+    "answer": "2,6",
+    "explanation": "",
+    "pic": "oop8_35"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G"
+    ],
+    "multi": true,
+    "answer": "4,5",
+    "explanation": "",
+    "pic": "oop8_36"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "",
+    "pic": "oop8_37"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "",
+    "pic": "oop8_38"
+   }
+  ]
+ },
+ "oop7": {
+  "title": "Cuối kỳ 2023.2 · Tổng hợp",
+  "subject": "Lập trình hướng đối tượng",
+  "code": "IT3100",
+  "minutes": 200,
+  "source": "Đáp án tham khảo",
+  "questions": [
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "0,2,3",
+    "explanation": "finalize không bảo đảm được gọi và không thay thế được hàm hủy một cách đáng tin cậy.",
+    "pic": "oop4_5"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0",
+    "explanation": "",
+    "pic": "oop7_2"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "1",
+    "explanation": "List kế thừa Collection. Map cung cấp cấu trúc từ điển và thuộc Collections Framework nhưng không phải kiểu con của Collection.",
+    "pic": "oop7_3"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "",
+    "pic": "oop7_4"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "2",
+    "explanation": "",
+    "pic": "oop7_5"
+   },
+   {
+    "prompt": "Trong lớp A, phương thức nào nạp chồng public int method(int a)?",
+    "options": [
+     "protected int method(int a)",
+     "public double method(int a)",
+     "Không có phương thức nào",
+     "public int method(double a)",
+     "int method(int a, int b) trong lớp B độc lập"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "counter thuộc từng đối tượng. sCounter là biến static dùng chung.",
+    "pic": "oop7_7"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0,3",
+    "explanation": "",
+    "pic": "oop7_8"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "2",
+    "explanation": "",
+    "pic": "oop7_9"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Lớp cha chỉ có constructor nhận int nên cần truyền đối số khi gọi super.",
+    "pic": "oop7_10"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "0,1,2,3",
+    "explanation": "",
+    "pic": "oop7_11",
+    "adapted": "Xét hợp thành theo mô hình sở hữu độc quyền của đề."
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "1,2",
+    "explanation": "",
+    "pic": "oop7_12"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "1,3,4",
+    "explanation": "",
+    "pic": "oop7_13"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "",
+    "pic": "oop7_14"
+   },
+   {
+    "prompt": "class Person { protected String name; }\nclass Employee extends Person {\n  private int salary; Employee(int salary) { this.salary = salary; }\n  public int getSalary() { return salary; }\n}\nTrong main của Employee, dòng nào lỗi?\n13. Person p = new Employee(15);\n14. System.out.println(p.getSalary());",
+    "options": [
+     "Dòng 13",
+     "Dòng 14",
+     "In ra 0",
+     "In ra 15"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Kiểu khai báo Person không có getSalary()."
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "2",
+    "explanation": "",
+    "pic": "oop7_16"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "2",
+    "explanation": "",
+    "pic": "oop7_17"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "3",
+    "explanation": "",
+    "pic": "oop7_18"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "",
+    "pic": "oop7_19"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0",
+    "explanation": "Hello không phải lớp public. short được mở rộng thành int và 10 + 6 bằng 16.",
+    "pic": "oop7_20"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0",
+    "explanation": "",
+    "pic": "oop7_21"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Phương thức static được chọn theo kiểu khai báo A.",
+    "pic": "oop7_22"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "2,3",
+    "explanation": "",
+    "pic": "oop7_23"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "",
+    "pic": "oop7_24",
+    "adapted": "Giả sử mỗi lớp public được đặt trong tệp riêng."
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0",
+    "explanation": "",
+    "pic": "oop7_25"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Phương thức được chọn theo đối tượng B. Trường i được đọc theo kiểu tham chiếu A.",
+    "pic": "oop7_26"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "3",
+    "explanation": "",
+    "pic": "oop7_27"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0",
+    "explanation": "",
+    "pic": "oop7_28"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C"
+    ],
+    "multi": true,
+    "answer": "1",
+    "explanation": "",
+    "pic": "oop7_29"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "",
+    "pic": "oop7_30"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "0,1,2",
+    "explanation": "",
+    "pic": "oop7_31"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "0,1,2,3,4",
+    "explanation": "",
+    "pic": "oop7_32",
+    "adapted": "Xét mô hình hướng đối tượng thuần túy."
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "",
+    "pic": "oop7_33"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "",
+    "pic": "oop7_34"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "3",
+    "explanation": "",
+    "pic": "oop7_35"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0",
+    "explanation": "",
+    "pic": "oop7_36",
+    "adapted": "Giả sử chạy java Test không kèm tham số."
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "1,2",
+    "explanation": "",
+    "pic": "oop4_24"
+   },
+   {
+    "prompt": "Đoạn mã lỗi ở những dòng nào?\nstatic short check(long l) {\n  int i = (int) l;\n  return i;\n}\nTrong main có các lệnh\ndouble d = 10.25;\nfloat f = d;\nbyte b = (byte) check(f);",
+    "options": [
+     "int i = (int) l;",
+     "return i;",
+     "float f = d;",
+     "byte b = (byte) check(f);"
+    ],
+    "multi": true,
+    "answer": "1,2,3",
+    "explanation": ""
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "",
+    "pic": "oop7_40"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "In 50, rồi 250, cuối cùng 500.",
+    "pic": "oop7_41"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "0",
+    "explanation": "",
+    "pic": "oop7_42"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "2",
+    "explanation": "",
+    "pic": "oop7_43"
+   },
+   {
+    "prompt": "Person khai báo private String print1(), protected String print2() và protected String print3(). Employee extends Person dùng @Override cho private void print1(), protected String print2() và protected String print3(). Phương thức nào báo lỗi?",
+    "options": [
+     "print1",
+     "print2",
+     "print3",
+     "Không có lỗi"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Phương thức private không được kế thừa."
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "2,4",
+    "explanation": "",
+    "pic": "oop4_32"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0,1,2",
+    "explanation": "",
+    "pic": "oop7_48"
+   },
+   {
+    "prompt": "static int methodReturningValue() {\n  try { int i = Integer.parseInt(\"abc\"); return 20; }\n  finally { return 50; }\n}\nKết quả khi in giá trị trả về?",
+    "options": [
+     "20",
+     "Báo lỗi",
+     "50"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "return trong finally thay thế ngoại lệ đang chờ lan truyền."
+   },
+   {
+    "prompt": "Có thể gọi super() và this() để gọi hàm khởi tạo từ đâu?",
+    "options": [
+     "Mọi phương thức",
+     "Phương thức khởi tạo",
+     "Phương thức thường và khởi tạo",
+     "Chỉ phương thức thường"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0",
+    "explanation": "",
+    "pic": "oop7_51"
+   },
+   {
+    "prompt": "class P { private String name; public P(String name) {} }\nclass S1 extends P { public void test() {} }\nclass S2 extends P { public S2() {} }\nLớp nào bị lỗi biên dịch?",
+    "options": [
+     "S1 và S2",
+     "S1",
+     "S2",
+     "Không có lớp nào"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "class Person {\n  private int age; private String name;\n  public static void main(String[] args) {\n    Person p = new Person();\n    System.out.println(p.age); System.out.println(p.name);\n  }\n}\nKết quả là gì?",
+    "options": [
+     "Lỗi do chưa viết constructor",
+     "Lỗi vì chưa khởi tạo age",
+     "0 và null",
+     "0 và undefined"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Điều gì xảy ra nếu tham chiếu trực tiếp một trường không tĩnh từ một phương thức static mà không có đối tượng?",
+    "options": [
+     "Chạy thành công",
+     "NonStaticException",
+     "NullPointerException",
+     "Lỗi biên dịch"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "abstract class Person { public abstract String printName(); }\nabstract class Employee extends Person { protected String id; public abstract void printId(); }\nclass Doctor extends Employee { public void printId() { System.out.println(id); } }\nLớp nào lỗi biên dịch?",
+    "options": [
+     "Person",
+     "Employee",
+     "Doctor",
+     "Không có lớp nào"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn những từ khóa xử lý ngoại lệ trong Java.",
+    "options": [
+     "try",
+     "catch",
+     "finally",
+     "throw",
+     "throws",
+     "Error",
+     "Exception"
+    ],
+    "multi": true,
+    "answer": "0,1,2,3,4",
+    "explanation": ""
+   },
+   {
+    "prompt": "Trong OOP, một đối tượng tương tác với đối tượng khác được gọi là gì?",
+    "options": [
+     "Đọc thông điệp",
+     "Đọc dữ liệu",
+     "Truyền thông điệp",
+     "Liên kết dữ liệu"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Kiểu nào không phải lớp con của Node trong JavaFX?",
+    "options": [
+     "Parent",
+     "Canvas",
+     "ImageView",
+     "Point"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "class Student {\n  private int age; private String name;\n  Student(int age) { this.age = age; }\n  Student(int age, String name) { this(age); this.name = name; }\n  public void main(String[] args) { Student s = new Student(); System.out.println(s.age); }\n}\nLệnh nào không biên dịch được?",
+    "options": [
+     "this(age);",
+     "Khai báo main không static",
+     "Student s = new Student();",
+     "System.out.println(s.age);"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "multi": false,
+    "answer": 5,
+    "explanation": "Phép chia cho 0 trong catch gây ngoại lệ mới. finally vẫn chạy, còn End không được in.",
+    "pic": "oop7_63"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "",
+    "pic": "oop4_1"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "",
+    "pic": "oop4_2"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "2",
+    "explanation": "",
+    "pic": "oop4_3"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0,1,2",
+    "explanation": "",
+    "pic": "oop4_4"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "multi": true,
+    "answer": "0,1,2,3",
+    "explanation": "default ở đây là quyền truy cập trong gói khi không ghi từ khóa.",
+    "pic": "oop4_7"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0,2",
+    "explanation": "",
+    "pic": "oop4_8"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "0,1,2",
+    "explanation": "",
+    "pic": "oop4_10"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H"
+    ],
+    "multi": true,
+    "answer": "2,6",
+    "explanation": "",
+    "pic": "oop4_12"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0,1,2",
+    "explanation": "Có thể trả về kiểu con và khai báo ngoại lệ không kiểm tra mới.",
+    "pic": "oop4_13"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "",
+    "pic": "oop4_15"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "0,1,2",
+    "explanation": "",
+    "pic": "oop4_16"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H",
+     "I"
+    ],
+    "multi": true,
+    "answer": "0,2,3,6,7",
+    "explanation": "Ép p2 sang Manager hợp lệ khi biên dịch nhưng gây ClassCastException lúc chạy.",
+    "pic": "oop4_17"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "",
+    "pic": "oop4_18"
+   },
+   {
+    "prompt": "Chọn thứ tự nới rộng kiểu dữ liệu hợp lệ cho char, int, byte, short, long, float và double.",
+    "options": [
+     "byte short char long float double",
+     "byte char short long float double",
+     "byte char short float long double",
+     "byte short char float long double",
+     "Không có phương án nào ở trên"
+    ],
+    "multi": false,
+    "answer": 4,
+    "explanation": "byte → short → int → long → float → double. char có thể mở rộng thành int nhưng không thể tự động chuyển đổi qua lại với short."
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "",
+    "pic": "oop4_20"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "",
+    "pic": "oop4_21"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "",
+    "pic": "oop4_22"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "",
+    "pic": "oop4_23"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "multi": true,
+    "answer": "0,2,5",
+    "explanation": "Rê chuột thông thường dùng MouseEvent. DragEvent dành cho kéo thả.",
+    "pic": "oop4_25"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "2",
+    "explanation": "",
+    "pic": "oop4_26"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "",
+    "pic": "oop4_27"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "",
+    "pic": "oop4_28"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "",
+    "pic": "oop4_30"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "",
+    "pic": "oop4_31"
+   },
+   {
+    "prompt": "int a = 3; a = a + 2; System.out.println(a);",
+    "options": [
+     "4",
+     "5",
+     "6",
+     "Xuất hiện Exception"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Ngôn ngữ lập trình nào hướng đối tượng?",
+    "options": [
+     "Java",
+     "C",
+     "Pascal chuẩn",
+     "Không có đáp án nào đúng"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "1. C là ngôn ngữ lập trình hướng đối tượng.\n2. Java không phải là ngôn ngữ lập trình hướng đối tượng.\n3. C ra đời trước Java.\nLựa chọn nào đúng?",
+    "options": [
+     "Tất cả đều đúng",
+     "Tất cả đều sai",
+     "1 và 3 đúng, 2 sai",
+     "3 đúng, 1 và 2 sai"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Khẩu hiệu WORE của Java có nghĩa là gì?",
+    "options": [
+     "War on Religious Extremists",
+     "Write Once, Run Everywhere",
+     "Who Orders Real Estate"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Ai được coi là cha đẻ của ngôn ngữ Java?",
+    "options": [
+     "Dennis Ritchie",
+     "Bjarne Stroustrup",
+     "James Gosling"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Tệp A.java chứa mã sau. Điều gì xảy ra?\n1. public class A {\n2.   public static void main(String args[]) {\n3.     abcdefghijk;\n4.   }\n5. }",
+    "options": [
+     "Chạy nhưng không in gì",
+     "Ngoại lệ khi chạy",
+     "Lỗi biên dịch dòng 3",
+     "Lỗi biên dịch dòng 2"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "int a = 3; a = a - 2; System.out.println(a);",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "Lỗi biên dịch"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Các tính chất quan trọng của công nghệ hướng đối tượng là gì?",
+    "options": [
+     "Trừu tượng hóa",
+     "Đóng gói",
+     "Kế thừa",
+     "Đa hình",
+     "Không có tính chất nào nêu trên"
+    ],
+    "multi": true,
+    "answer": "0,1,2,3",
+    "explanation": ""
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "multi": true,
+    "answer": "0,3",
+    "explanation": "",
+    "pic": "oop16_1"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "1,3,4",
+    "explanation": "",
+    "pic": "oop16_2"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "1,2",
+    "explanation": "Ô tô tải kế thừa các trường từ OTo. Động cơ và bánh xe là các thành phần của xe.",
+    "pic": "oop16_3"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "1,2,3",
+    "explanation": "",
+    "pic": "oop16_5"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "1,2",
+    "explanation": "",
+    "pic": "oop16_6"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "1,2",
+    "explanation": "",
+    "pic": "oop16_7"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "1,2",
+    "explanation": "",
+    "pic": "oop16_8"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "2,3",
+    "explanation": "",
+    "pic": "oop16_9"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "0,2",
+    "explanation": "",
+    "pic": "oop16_10"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "0,2,3,4",
+    "explanation": "",
+    "pic": "oop16_11"
+   },
+   {
+    "prompt": "class Hello { int add(int i, int j) { return i+j; } }\nclass B extends Hello {\n  public static void main(String[] args) {\n    short s = 9;\n    System.out.println(add(s,6));\n  }\n}\nLệnh nào gây lỗi?",
+    "options": [
+     "Khai báo add",
+     "Gọi add(s,6) trong main",
+     "Khai báo short s",
+     "Không lỗi, in ra 15"
+    ],
+    "answer": 1,
+    "explanation": "add là phương thức thực thể. main là phương thức tĩnh nên cần có đối tượng để gọi add."
+   }
+  ]
+ },
+ "oop6": {
+  "title": "Cuối kỳ 2023.1 · Phân loại UML",
+  "subject": "Lập trình hướng đối tượng",
+  "code": "IT3100",
+  "minutes": 15,
+  "source": "Đáp án tham khảo",
+  "questions": [
+   {
+    "prompt": "Trong UML, biểu đồ ca sử dụng (use case) thuộc nhóm nào?",
+    "options": [
+     "Static – biểu đồ cấu trúc",
+     "Dynamic – biểu đồ hành vi"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Biểu đồ lớp, đối tượng và triển khai mô tả cấu trúc. Biểu đồ ca sử dụng, hoạt động và trình tự mô tả hành vi.",
+    "adapted": "Tách từ câu 1 của đề gốc."
+   },
+   {
+    "prompt": "Trong UML, biểu đồ hoạt động (activity) thuộc nhóm nào?",
+    "options": [
+     "Static – biểu đồ cấu trúc",
+     "Dynamic – biểu đồ hành vi"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Biểu đồ lớp, đối tượng và triển khai mô tả cấu trúc. Biểu đồ ca sử dụng, hoạt động và trình tự mô tả hành vi.",
+    "adapted": "Tách từ câu 1 của đề gốc."
+   },
+   {
+    "prompt": "Trong UML, biểu đồ trình tự (sequence) thuộc nhóm nào?",
+    "options": [
+     "Static – biểu đồ cấu trúc",
+     "Dynamic – biểu đồ hành vi"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Biểu đồ lớp, đối tượng và triển khai mô tả cấu trúc. Biểu đồ ca sử dụng, hoạt động và trình tự mô tả hành vi.",
+    "adapted": "Tách từ câu 1 của đề gốc."
+   },
+   {
+    "prompt": "Trong UML, biểu đồ triển khai (deployment) thuộc nhóm nào?",
+    "options": [
+     "Static – biểu đồ cấu trúc",
+     "Dynamic – biểu đồ hành vi"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Biểu đồ lớp, đối tượng và triển khai mô tả cấu trúc. Biểu đồ ca sử dụng, hoạt động và trình tự mô tả hành vi.",
+    "adapted": "Tách từ câu 1 của đề gốc."
+   },
+   {
+    "prompt": "Trong UML, biểu đồ đối tượng (object) thuộc nhóm nào?",
+    "options": [
+     "Static – biểu đồ cấu trúc",
+     "Dynamic – biểu đồ hành vi"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Biểu đồ lớp, đối tượng và triển khai mô tả cấu trúc. Biểu đồ ca sử dụng, hoạt động và trình tự mô tả hành vi.",
+    "adapted": "Tách từ câu 1 của đề gốc."
+   },
+   {
+    "prompt": "Trong UML, biểu đồ lớp (class) thuộc nhóm nào?",
+    "options": [
+     "Static – biểu đồ cấu trúc",
+     "Dynamic – biểu đồ hành vi"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Biểu đồ lớp, đối tượng và triển khai mô tả cấu trúc. Biểu đồ ca sử dụng, hoạt động và trình tự mô tả hành vi.",
+    "adapted": "Tách từ câu 1 của đề gốc."
+   }
+  ]
+ },
+ "oop5": {
+  "title": "Cuối kỳ 2022.2 · Bộ ảnh",
+  "subject": "Lập trình hướng đối tượng",
+  "code": "IT3100",
+  "minutes": 120,
+  "source": "Đáp án tham khảo",
+  "questions": [
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "0,2,3",
+    "explanation": "finalize không bảo đảm được gọi và không thay thế được hàm hủy một cách đáng tin cậy.",
+    "pic": "oop4_5"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0",
+    "explanation": "",
+    "pic": "oop7_2"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "1",
+    "explanation": "List kế thừa Collection. Map cung cấp cấu trúc từ điển và thuộc Collections Framework nhưng không phải kiểu con của Collection.",
+    "pic": "oop7_3"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "",
+    "pic": "oop7_4"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "2",
+    "explanation": "",
+    "pic": "oop7_5"
+   },
+   {
+    "prompt": "Trong lớp A, phương thức nào nạp chồng public int method(int a)?",
+    "options": [
+     "protected int method(int a)",
+     "public double method(int a)",
+     "Không có phương thức nào",
+     "public int method(double a)",
+     "int method(int a, int b) trong lớp B độc lập"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "counter thuộc từng đối tượng. sCounter là biến static dùng chung.",
+    "pic": "oop7_7"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0,3",
+    "explanation": "",
+    "pic": "oop7_8"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "2",
+    "explanation": "",
+    "pic": "oop7_9"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Lớp cha chỉ có constructor nhận int nên cần truyền đối số khi gọi super.",
+    "pic": "oop7_10"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "0,1,2,3",
+    "explanation": "",
+    "pic": "oop7_11",
+    "adapted": "Xét hợp thành theo mô hình sở hữu độc quyền của đề."
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "1,2",
+    "explanation": "",
+    "pic": "oop7_12"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "1,3,4",
+    "explanation": "",
+    "pic": "oop7_13"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "",
+    "pic": "oop7_14"
+   },
+   {
+    "prompt": "class Person { protected String name; }\nclass Employee extends Person {\n  private int salary; Employee(int salary) { this.salary = salary; }\n  public int getSalary() { return salary; }\n}\nTrong main của Employee, dòng nào lỗi?\n13. Person p = new Employee(15);\n14. System.out.println(p.getSalary());",
+    "options": [
+     "Dòng 13",
+     "Dòng 14",
+     "In ra 0",
+     "In ra 15"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Kiểu khai báo Person không có getSalary()."
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "2",
+    "explanation": "",
+    "pic": "oop7_16"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "2",
+    "explanation": "",
+    "pic": "oop7_17"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "3",
+    "explanation": "",
+    "pic": "oop7_18"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "",
+    "pic": "oop7_19"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0",
+    "explanation": "Hello không phải lớp public. short được mở rộng thành int và 10 + 6 bằng 16.",
+    "pic": "oop7_20"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0",
+    "explanation": "",
+    "pic": "oop7_21"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Phương thức static được chọn theo kiểu khai báo A.",
+    "pic": "oop7_22"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "2,3",
+    "explanation": "",
+    "pic": "oop7_23"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "",
+    "pic": "oop7_24",
+    "adapted": "Giả sử mỗi lớp public được đặt trong tệp riêng."
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0",
+    "explanation": "",
+    "pic": "oop7_25"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Phương thức được chọn theo đối tượng B. Trường i được đọc theo kiểu tham chiếu A.",
+    "pic": "oop7_26"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "3",
+    "explanation": "",
+    "pic": "oop7_27"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0",
+    "explanation": "",
+    "pic": "oop7_28"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C"
+    ],
+    "multi": true,
+    "answer": "1",
+    "explanation": "",
+    "pic": "oop7_29"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "",
+    "pic": "oop7_30"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "0,1,2",
+    "explanation": "",
+    "pic": "oop7_31"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "0,1,2,3,4",
+    "explanation": "",
+    "pic": "oop7_32",
+    "adapted": "Xét mô hình hướng đối tượng thuần túy."
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "",
+    "pic": "oop7_33"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "",
+    "pic": "oop7_34"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "3",
+    "explanation": "",
+    "pic": "oop7_35"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0",
+    "explanation": "",
+    "pic": "oop7_36",
+    "adapted": "Giả sử chạy java Test không kèm tham số."
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "1,2",
+    "explanation": "",
+    "pic": "oop4_24"
+   },
+   {
+    "prompt": "Đoạn mã lỗi ở những dòng nào?\nstatic short check(long l) {\n  int i = (int) l;\n  return i;\n}\nTrong main có các lệnh\ndouble d = 10.25;\nfloat f = d;\nbyte b = (byte) check(f);",
+    "options": [
+     "int i = (int) l;",
+     "return i;",
+     "float f = d;",
+     "byte b = (byte) check(f);"
+    ],
+    "multi": true,
+    "answer": "1,2,3",
+    "explanation": ""
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "",
+    "pic": "oop7_40"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "In 50, rồi 250, cuối cùng 500.",
+    "pic": "oop7_41"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "0",
+    "explanation": "",
+    "pic": "oop7_42"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "2",
+    "explanation": "",
+    "pic": "oop7_43"
+   },
+   {
+    "prompt": "Person khai báo private String print1(), protected String print2() và protected String print3(). Employee extends Person dùng @Override cho private void print1(), protected String print2() và protected String print3(). Phương thức nào báo lỗi?",
+    "options": [
+     "print1",
+     "print2",
+     "print3",
+     "Không có lỗi"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Phương thức private không được kế thừa."
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "2,4",
+    "explanation": "",
+    "pic": "oop4_32"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0,1,2",
+    "explanation": "",
+    "pic": "oop7_48"
+   },
+   {
+    "prompt": "static int methodReturningValue() {\n  try { int i = Integer.parseInt(\"abc\"); return 20; }\n  finally { return 50; }\n}\nKết quả khi in giá trị trả về?",
+    "options": [
+     "20",
+     "Báo lỗi",
+     "50"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "return trong finally thay thế ngoại lệ đang chờ lan truyền."
+   },
+   {
+    "prompt": "Có thể gọi super() và this() để gọi hàm khởi tạo từ đâu?",
+    "options": [
+     "Mọi phương thức",
+     "Phương thức khởi tạo",
+     "Phương thức thường và khởi tạo",
+     "Chỉ phương thức thường"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0",
+    "explanation": "",
+    "pic": "oop7_51"
+   },
+   {
+    "prompt": "class P { private String name; public P(String name) {} }\nclass S1 extends P { public void test() {} }\nclass S2 extends P { public S2() {} }\nLớp nào bị lỗi biên dịch?",
+    "options": [
+     "S1 và S2",
+     "S1",
+     "S2",
+     "Không có lớp nào"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "class Person {\n  private int age; private String name;\n  public static void main(String[] args) {\n    Person p = new Person();\n    System.out.println(p.age); System.out.println(p.name);\n  }\n}\nKết quả là gì?",
+    "options": [
+     "Lỗi do chưa viết constructor",
+     "Lỗi vì chưa khởi tạo age",
+     "0 và null",
+     "0 và undefined"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Điều gì xảy ra nếu tham chiếu trực tiếp một trường không tĩnh từ một phương thức static mà không có đối tượng?",
+    "options": [
+     "Chạy thành công",
+     "NonStaticException",
+     "NullPointerException",
+     "Lỗi biên dịch"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "abstract class Person { public abstract String printName(); }\nabstract class Employee extends Person { protected String id; public abstract void printId(); }\nclass Doctor extends Employee { public void printId() { System.out.println(id); } }\nLớp nào lỗi biên dịch?",
+    "options": [
+     "Person",
+     "Employee",
+     "Doctor",
+     "Không có lớp nào"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn những từ khóa xử lý ngoại lệ trong Java.",
+    "options": [
+     "try",
+     "catch",
+     "finally",
+     "throw",
+     "throws",
+     "Error",
+     "Exception"
+    ],
+    "multi": true,
+    "answer": "0,1,2,3,4",
+    "explanation": ""
+   },
+   {
+    "prompt": "Trong OOP, một đối tượng tương tác với đối tượng khác được gọi là gì?",
+    "options": [
+     "Đọc thông điệp",
+     "Đọc dữ liệu",
+     "Truyền thông điệp",
+     "Liên kết dữ liệu"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Kiểu nào không phải lớp con của Node trong JavaFX?",
+    "options": [
+     "Parent",
+     "Canvas",
+     "ImageView",
+     "Point"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "class Student {\n  private int age; private String name;\n  Student(int age) { this.age = age; }\n  Student(int age, String name) { this(age); this.name = name; }\n  public void main(String[] args) { Student s = new Student(); System.out.println(s.age); }\n}\nLệnh nào không biên dịch được?",
+    "options": [
+     "this(age);",
+     "Khai báo main không static",
+     "Student s = new Student();",
+     "System.out.println(s.age);"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "multi": false,
+    "answer": 5,
+    "explanation": "Phép chia cho 0 trong catch gây ngoại lệ mới. finally vẫn chạy, còn End không được in.",
+    "pic": "oop7_63"
+   },
+   {
+    "prompt": "class Hello { int add(int i, int j) { return i+j; } }\nclass B extends Hello {\n  public static void main(String[] args) {\n    short s = 9;\n    System.out.println(add(s,6));\n  }\n}\nLệnh nào gây lỗi?",
+    "options": [
+     "Khai báo add",
+     "Gọi add(s,6) trong main",
+     "Khai báo short s",
+     "Không lỗi, in ra 15"
+    ],
+    "answer": 1,
+    "explanation": "add là phương thức thực thể. main là phương thức tĩnh nên cần có đối tượng để gọi add."
+   }
+  ]
+ },
+ "oop4": {
+  "title": "Cuối kỳ 2022.1",
+  "subject": "Lập trình hướng đối tượng",
+  "code": "IT3100",
+  "minutes": 65,
+  "source": "Đáp án tham khảo",
+  "questions": [
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "",
+    "pic": "oop4_1"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "",
+    "pic": "oop4_2"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "2",
+    "explanation": "",
+    "pic": "oop4_3"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0,1,2",
+    "explanation": "",
+    "pic": "oop4_4"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "0,2,3",
+    "explanation": "finalize không bảo đảm được gọi và không thay thế được hàm hủy một cách đáng tin cậy.",
+    "pic": "oop4_5"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "0,1",
+    "explanation": "",
+    "pic": "oop4_6"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "multi": true,
+    "answer": "0,1,2,3",
+    "explanation": "default ở đây là quyền truy cập trong gói khi không ghi từ khóa.",
+    "pic": "oop4_7"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0,2",
+    "explanation": "",
+    "pic": "oop4_8"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "",
+    "pic": "oop4_9"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "0,1,2",
+    "explanation": "",
+    "pic": "oop4_10"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": false,
+    "answer": 4,
+    "explanation": "",
+    "pic": "oop4_11"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H"
+    ],
+    "multi": true,
+    "answer": "2,6",
+    "explanation": "",
+    "pic": "oop4_12"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0,1,2",
+    "explanation": "Có thể trả về kiểu con và khai báo ngoại lệ không kiểm tra mới.",
+    "pic": "oop4_13"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "",
+    "pic": "oop4_14"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "",
+    "pic": "oop4_15"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "0,1,2",
+    "explanation": "",
+    "pic": "oop4_16"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H",
+     "I"
+    ],
+    "multi": true,
+    "answer": "0,2,3,6,7",
+    "explanation": "Ép p2 sang Manager hợp lệ khi biên dịch nhưng gây ClassCastException lúc chạy.",
+    "pic": "oop4_17"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "",
+    "pic": "oop4_18"
+   },
+   {
+    "prompt": "Chọn thứ tự nới rộng kiểu dữ liệu hợp lệ cho char, int, byte, short, long, float và double.",
+    "options": [
+     "byte short char long float double",
+     "byte char short long float double",
+     "byte char short float long double",
+     "byte short char float long double",
+     "Không có phương án nào ở trên"
+    ],
+    "multi": false,
+    "answer": 4,
+    "explanation": "byte → short → int → long → float → double. char có thể mở rộng thành int nhưng không thể tự động chuyển đổi qua lại với short."
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "",
+    "pic": "oop4_20"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "",
+    "pic": "oop4_21"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "",
+    "pic": "oop4_22"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "",
+    "pic": "oop4_23"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "1,2",
+    "explanation": "",
+    "pic": "oop4_24"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "multi": true,
+    "answer": "0,2,5",
+    "explanation": "Rê chuột thông thường dùng MouseEvent. DragEvent dành cho kéo thả.",
+    "pic": "oop4_25"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "2",
+    "explanation": "",
+    "pic": "oop4_26"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "",
+    "pic": "oop4_27"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "",
+    "pic": "oop4_28"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "0,1,2",
+    "explanation": "Ở gói khác, lớp con không được truy cập a3 qua biến p có kiểu Person.",
+    "pic": "oop4_29"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "",
+    "pic": "oop4_30"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "",
+    "pic": "oop4_31"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "2,4",
+    "explanation": "",
+    "pic": "oop4_32"
+   }
+  ]
+ },
+ "oop3": {
+  "title": "Cuối kỳ 2021.1",
+  "subject": "Lập trình hướng đối tượng",
+  "code": "IT3100",
+  "minutes": 30,
+  "source": "Đáp án tham khảo",
+  "questions": [
+   {
+    "prompt": "class A { int i = 10; }\nclass B extends A { int i = 20; }\nTrong main chạy A a = new B(); System.out.println(a.i);",
+    "options": [
+     "0",
+     "10",
+     "Lỗi biên dịch",
+     "Không in gì",
+     "20"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "class A { void method() { System.out.println(\"Class A\"); } }\nclass B extends A { void method() { System.out.println(\"Class B\"); } }\nTrong main chạy A a = new B(); a.method();",
+    "options": [
+     "Không in gì",
+     "Class A",
+     "Lỗi thực thi",
+     "Class B",
+     "Lỗi biên dịch"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "class Test {\n  static int x = 11; private int y = 33;\n  void method1(int x) {\n    Test t = new Test(); this.x = 22; y = 44;\n    System.out.print(\"Test.x\" + Test.x);\n    System.out.print(\" t.x\" + t.x);\n    System.out.print(\" t.y\" + t.y);\n    System.out.print(\" y\" + y);\n  }\n}\nKhi gọi new Test().method1(5), kết quả là gì?",
+    "options": [
+     "Test.x22 t.x11 t.y33 y44",
+     "Test.x22 t.x22 t.y33 y44",
+     "Test.x11 t.x22 t.y33 y44",
+     "Test.x11 t.x22 t.y44 y44"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Đâu là các ấn bản Java do Oracle phát hành?",
+    "options": [
+     "Java SE",
+     "Java EE",
+     "Java ME",
+     "Java FX",
+     "Java Virtual Machine"
+    ],
+    "multi": true,
+    "answer": "0,1,2",
+    "explanation": ""
+   },
+   {
+    "prompt": "class X { X() { System.out.print(\"Class X.\"); } }\nclass Y extends X { Y() { System.out.print(\"Class Y.\"); } }\nTrong main, new Y(); in ra gì?",
+    "options": [
+     "Class Y.",
+     "Class X.Class Y.",
+     "Lỗi biên dịch",
+     "Không in gì"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Trong lớp A, phương thức nào nạp chồng int method(int a)?",
+    "options": [
+     "protected int method(int a)",
+     "public double method(int a)",
+     "public int method(double a)"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "class Animal { public Animal(String color, double weight) {} }\nKhai báo nào nạp chồng hàm khởi tạo?",
+    "options": [
+     "Animal(double weight, String color) {}",
+     "public Object Animal(String color, double weight) {}",
+     "public void Animal(String color) {}",
+     "public double Animal() {}"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Theo Java 8, đoạn mã sau lỗi ở dòng nào?\n1. class A {\n2. }\n4. class B extends A {\n5.   public B() {\n7.     System.out.println(1);\n8.     super();\n9.     System.out.println(2);\n10.  }\n11. }",
+    "options": [
+     "2",
+     "4",
+     "5",
+     "8"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Hai phương thức cùng lớp có cùng tên nhưng danh sách tham số khác nhau được gọi là gì?",
+    "options": [
+     "Đáp án khác",
+     "Method overloading",
+     "Operator overloading",
+     "Method overriding"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "class X { int i = 50; }\nclass Y { int i = 100; X x; }\nTrong main chạy đoạn mã sau.\nX x = new X(); Y y = new Y(); y.x = x;\nSystem.out.print(x.i); System.out.print(y.i); System.out.print(y.x.i);",
+    "options": [
+     "5050100",
+     "1005050",
+     "5010050"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Những phát biểu nào đúng về mô hình dịch của Java?",
+    "options": [
+     "JIT nằm trong JVM.",
+     "Java hỗ trợ viết một lần, chạy trên nhiều nền tảng có JVM tương thích.",
+     "JRE gồm máy ảo Java.",
+     "Mô hình dịch Java chỉ thông dịch và bỏ qua biên dịch."
+    ],
+    "multi": true,
+    "answer": "0,1,2",
+    "explanation": ""
+   },
+   {
+    "prompt": "class GenericClass<T> {\n  T t; GenericClass(T t) { this.t = t; }\n  void set(T t) { this.t = t; } T get() { return t; }\n}\nĐoạn mã trong main lỗi ở dòng nào?\n16. GenericClass<String> g = new GenericClass<String>(\"x\");\n17. g.set(\"Change\");\n18. String t = (String)g.get();\n19. g.set(new Integer(123));\n20. g.set(new Double(123.5));",
+    "options": [
+     "16",
+     "17",
+     "19",
+     "20"
+    ],
+    "multi": true,
+    "answer": "2,3",
+    "explanation": ""
+   },
+   {
+    "prompt": "class Demo {\n  static int i = 111, j = 222;\n  static void methodOne(int i, int j) { System.out.print(i + \" \"); System.out.print(j); }\n}\nDemo.methodOne(333, 444) in ra gì?",
+    "options": [
+     "333 444",
+     "111 444",
+     "111 222",
+     "333 222",
+     "Không có phương án nào"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G"
+    ],
+    "multi": true,
+    "answer": "0,1,2,3,5,6",
+    "explanation": "Dấu chấm phân tách tên gói. Gói con không kế thừa quyền truy cập của gói cha.",
+    "pic": "oop8_23"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "String bất biến, còn delete trên StringBuffer sửa trực tiếp nội dung.",
+    "pic": "oop8_27"
+   }
+  ]
+ },
+ "oop61": {
+  "title": "Cuối kỳ 2016.1",
+  "subject": "Lập trình hướng đối tượng",
+  "code": "IT3100",
+  "minutes": 10,
+  "source": "Đáp án tham khảo",
+  "questions": [
+   {
+    "prompt": "class A { A() { System.out.println(\"Class A.\"); } }\nclass B extends A { B() { System.out.println(\"Class B.\"); } }\nDòng lệnh B a = new A(); cho kết quả gì?",
+    "options": [
+     "Class A.",
+     "Class B.",
+     "Class A. rồi Class B.",
+     "Lỗi chương trình"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "class Test {\n  String s1 = \"A\", s2 = \"B\";\n  void foo(String a, String b) { String temp = a; a = b; b = temp; }\n  Test(int a) { foo(s1,s2); System.out.println(\"int \" + s1 + s2); }\n  Test(String a) { foo(s1,s2); System.out.println(\"String \" + s1 + s2); }\n}\nKết quả khi chạy Test t = new Test(\"c\"); là gì?",
+    "options": [
+     "int AB",
+     "String AB",
+     "int BA",
+     "String BA"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   }
+  ]
+ },
+ "oop11": {
+  "title": "Giữa kỳ 2023.2",
+  "subject": "Lập trình hướng đối tượng",
+  "code": "IT3100",
+  "minutes": 50,
+  "source": "Đáp án tham khảo",
+  "questions": [
+   {
+    "prompt": "String c = \"Hello i love java\";\nSystem.out.println(c.startsWith(\"hello\"));\nKết quả là gì?",
+    "options": [
+     "0",
+     "true",
+     "1",
+     "false"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Từ khóa nào dùng để định nghĩa giao diện Java?",
+    "options": [
+     "intf",
+     "Intf",
+     "interface",
+     "Interface"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "StringBuffer s1 = new StringBuffer(\"Quiz\");\nStringBuffer s2 = s1.reverse();\nSystem.out.println(s2);",
+    "options": [
+     "QuizziuQ",
+     "ziuQQuiz",
+     "Quiz",
+     "ziuQ"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Integer i = new Integer(257);\nbyte x = i.byteValue();\nSystem.out.print(x);",
+    "options": [
+     "257",
+     "256",
+     "1",
+     "0"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "double x = 2.0, y = 3.0;\nSystem.out.print(Math.pow(x, y));",
+    "options": [
+     "9.0",
+     "8.0",
+     "4.0",
+     "2.0"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Lớp nào là lớp cha gốc của các lớp Java?",
+    "options": [
+     "ArrayList",
+     "Abstract class",
+     "Object",
+     "String"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "double x = 3.14;\nint y = (int) Math.ceil(x);\nSystem.out.print(y);",
+    "options": [
+     "3",
+     "0",
+     "4",
+     "3.0"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "ArrayList obj = new ArrayList();\nobj.add(\"A\"); obj.add(\"B\"); obj.add(\"C\");\nobj.add(1, \"D\");\nSystem.out.println(obj);",
+    "options": [
+     "[A, D, C]",
+     "[A, B, C]",
+     "[A, B, C, D]",
+     "[A, D, B, C]"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "StackOverflowError nằm trong gói nào?",
+    "options": [
+     "java.io",
+     "java.system",
+     "java.lang",
+     "java.util"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "LinkedList list = new LinkedList();\nlist.add(2); list.add(8); list.add(5); list.add(1);\nIterator i = list.iterator();\nCollections.reverse(list); Collections.sort(list);\nwhile (i.hasNext()) System.out.print(i.next() + \" \");",
+    "options": [
+     "1 2 5 8",
+     "2 1 8 5",
+     "1 5 8 2",
+     "2 8 5 1"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Từ khóa nào dùng để bắt ngoại lệ?",
+    "options": [
+     "check",
+     "throw",
+     "catch",
+     "try"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Từ nào không phải chỉ định truy cập?",
+    "options": [
+     "protected",
+     "void",
+     "public",
+     "private"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "final class A { int i; }\nclass B extends A { int j; System.out.println(j + \" \" + i); }\nclass inheritance { public static void main(String[] args) { B obj = new B(); obj.display(); } }",
+    "options": [
+     "2 2",
+     "3 3",
+     "Runtime Error",
+     "Compilation Error"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Phạm vi giá trị kiểu char trong Java là gì?",
+    "options": [
+     "0 đến 256",
+     "−128 đến 127",
+     "0 đến 65535",
+     "0 đến 32767"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "class overload {\n  int x; double y;\n  void add(int a, int b) { x = a + b; }\n  void add(double c, double d) { y = c + d; }\n  overload() { x = 0; y = 0; }\n}\nTrong main, kết quả là gì?\noverload obj = new overload();\nint a = 2; double b = 3.2;\nobj.add(a,a); obj.add(b,b);\nSystem.out.println(obj.x + \" \" + obj.y);",
+    "options": [
+     "4 6.4",
+     "4 6",
+     "6.4 6.4",
+     "6 6"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Lớp nào cài đặt mảng động?",
+    "options": [
+     "AbstractList",
+     "LinkedList",
+     "ArrayList",
+     "AbstractSet"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Lớp nào tạo mảng có thể tự động tăng và giảm số phần tử?",
+    "options": [
+     "ArrayList",
+     "DynamicList",
+     "LinkedList",
+     "MallocList"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Phương thức nào giúp tăng dung lượng ArrayList theo yêu cầu?",
+    "options": [
+     "Capacity()",
+     "increaseCapacity()",
+     "increasecapacity()",
+     "ensureCapacity(int)"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Phương thức nào trả về số phần tử hiện tại của ArrayList?",
+    "options": [
+     "size()",
+     "length()",
+     "index()",
+     "capacity()"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Phương thức nào chuyển ArrayList thành mảng?",
+    "options": [
+     "Array()",
+     "covertArray()",
+     "toArray()",
+     "covertoArray()"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "try {\n  int i, sum = 10;\n  for (i = -1; i < 3; ++i) sum = sum / i;\n} catch (ArithmeticException e) {\n  System.out.print(\"0\");\n}\nSystem.out.print(sum);\nĐoạn mã trong main cho kết quả gì?",
+    "options": [
+     "Lỗi biên dịch vì sum nằm ngoài phạm vi",
+     "0",
+     "05",
+     "Lỗi thực thi"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "int i = 0; boolean flag;\ndo {\n  flag = false; System.out.print(i++);\n  flag = i <= 5; continue;\n} while (flag);",
+    "options": [
+     "00000",
+     "012345",
+     "01234",
+     "Báo lỗi"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Từ khóa nào ngăn kế thừa từ một lớp?",
+    "options": [
+     "prevent",
+     "final",
+     "lock",
+     "restrict"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Ứng dụng giả lập mô tả tốc độ, độ cao, góc bay. Ứng dụng đặt vé chỉ mô tả vị trí ghế và ngày khởi hành. Đây là tính chất nào?",
+    "options": [
+     "Trừu tượng",
+     "Đóng gói",
+     "Kế thừa",
+     "Đa hình"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "An thay thuật toán bên trong sapXep() của lớp MangSoNguyen. Bình vẫn dùng lớp đó mà không cần biết thay đổi. Đây là tính chất nào?",
+    "options": [
+     "Trừu tượng",
+     "Đóng gói",
+     "Kế thừa",
+     "Đa hình"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   }
+  ]
+ },
+ "oop13": {
+  "title": "Thi thử 2022.2 · Lọc câu trùng",
+  "subject": "Lập trình hướng đối tượng",
+  "code": "IT3100",
+  "minutes": 20,
+  "source": "Đáp án tham khảo",
+  "questions": [
+   {
+    "prompt": "int a = 3; a = a + 2; System.out.println(a);",
+    "options": [
+     "4",
+     "5",
+     "6",
+     "Xuất hiện Exception"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Ngôn ngữ lập trình nào hướng đối tượng?",
+    "options": [
+     "Java",
+     "C",
+     "Pascal chuẩn",
+     "Không có đáp án nào đúng"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "1. C là ngôn ngữ lập trình hướng đối tượng.\n2. Java không phải là ngôn ngữ lập trình hướng đối tượng.\n3. C ra đời trước Java.\nLựa chọn nào đúng?",
+    "options": [
+     "Tất cả đều đúng",
+     "Tất cả đều sai",
+     "1 và 3 đúng, 2 sai",
+     "3 đúng, 1 và 2 sai"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Khẩu hiệu WORE của Java có nghĩa là gì?",
+    "options": [
+     "War on Religious Extremists",
+     "Write Once, Run Everywhere",
+     "Who Orders Real Estate"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Ai được coi là cha đẻ của ngôn ngữ Java?",
+    "options": [
+     "Dennis Ritchie",
+     "Bjarne Stroustrup",
+     "James Gosling"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Tệp A.java chứa mã sau. Điều gì xảy ra?\n1. public class A {\n2.   public static void main(String args[]) {\n3.     abcdefghijk;\n4.   }\n5. }",
+    "options": [
+     "Chạy nhưng không in gì",
+     "Ngoại lệ khi chạy",
+     "Lỗi biên dịch dòng 3",
+     "Lỗi biên dịch dòng 2"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "int a = 3; a = a - 2; System.out.println(a);",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "Lỗi biên dịch"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Các tính chất quan trọng của công nghệ hướng đối tượng là gì?",
+    "options": [
+     "Trừu tượng hóa",
+     "Đóng gói",
+     "Kế thừa",
+     "Đa hình",
+     "Không có tính chất nào nêu trên"
+    ],
+    "multi": true,
+    "answer": "0,1,2,3",
+    "explanation": ""
+   }
+  ]
+ },
+ "oop16": {
+  "title": "Đề mẫu 2020.2",
+  "subject": "Lập trình hướng đối tượng",
+  "code": "IT3100",
+  "minutes": 75,
+  "source": "Đáp án tham khảo",
+  "questions": [
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "multi": true,
+    "answer": "0,3",
+    "explanation": "",
+    "pic": "oop16_1"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "1,3,4",
+    "explanation": "",
+    "pic": "oop16_2"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "1,2",
+    "explanation": "Ô tô tải kế thừa các trường từ OTo. Động cơ và bánh xe là các thành phần của xe.",
+    "pic": "oop16_3"
+   },
+   {
+    "prompt": "Trong Java, những kiểu nào trong danh sách được truyền theo tham chiếu?",
+    "options": [
+     "int",
+     "Mảng",
+     "byte",
+     "float",
+     "String",
+     "Các kiểu nguyên thủy",
+     "Không có kiểu nào"
+    ],
+    "answer": 6,
+    "explanation": "Java luôn truyền tham trị. Khi truyền đối tượng, giá trị được sao chép là tham chiếu.",
+    "adapted": "Đã thêm lựa chọn vì đề gốc thiếu đáp án đúng."
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "1,2,3",
+    "explanation": "",
+    "pic": "oop16_5"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "1,2",
+    "explanation": "",
+    "pic": "oop16_6"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "1,2",
+    "explanation": "",
+    "pic": "oop16_7"
+   },
+   {
+    "prompt": "public class Student { public Student(String name, int age) {} }\nXét riêng từng phương án, khai báo nào là hàm khởi tạo nạp chồng?",
+    "options": [
+     "Student() {}",
+     "protected Student() {}",
+     "private Student(int age, String name) {}",
+     "public Object Student(String name, int age) {}",
+     "public void Student(String name, byte age) {}"
+    ],
+    "multi": true,
+    "answer": "0,1,2",
+    "explanation": "Hai hàm không tham số đều hợp lệ nếu xét riêng, nhưng không thể khai báo cùng lúc."
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "2,3",
+    "explanation": "",
+    "pic": "oop16_9"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "0,2",
+    "explanation": "",
+    "pic": "oop16_10"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "0,2,3,4",
+    "explanation": "",
+    "pic": "oop16_11"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "",
+    "pic": "oop16_12"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Nạp chồng cho phép dùng chung tên cho nhiều danh sách tham số.",
+    "pic": "oop16_13"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "multi": true,
+    "answer": "0,1,3,5",
+    "explanation": "Đề ghi chọn ba nhưng cả bốn phép so sánh đều đúng do mở hộp và chuyển kiểu số.",
+    "pic": "oop16_14",
+    "adapted": "Chọn tất cả biểu thức đúng. Số đáp án đúng ghi trong đề gốc có sai sót."
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0,2",
+    "explanation": "Theo Java 8 trở lên, giao diện có thể khai báo phương thức default và static.",
+    "pic": "oop16_15"
+   },
+   {
+    "prompt": "Theo Java 8, switch(x) { default: System.out.println(\"Hello\"); } cho phép x có những kiểu nào trong danh sách đã bỏ phương án trùng?",
+    "options": [
+     "byte",
+     "float",
+     "Long",
+     "Short",
+     "long"
+    ],
+    "multi": true,
+    "answer": "0,3",
+    "explanation": "byte và Short có thể dùng trong switch ở Java 8."
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "3,4",
+    "explanation": "",
+    "pic": "oop16_17"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "",
+    "pic": "oop16_18"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "multi": false,
+    "answer": 4,
+    "explanation": "",
+    "pic": "oop16_19"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "0,1,2,4",
+    "explanation": "",
+    "pic": "oop16_20"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "3,4",
+    "explanation": "OtoKhach chứa động cơ, không kế thừa từ động cơ. Vì vậy lựa chọn tất cả đúng cũng sai.",
+    "pic": "oop16_21"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "0,1,3",
+    "explanation": "",
+    "pic": "oop16_22"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "multi": true,
+    "answer": "0,1,4,5",
+    "explanation": "Có bốn biểu thức đúng, gồm cả g == 10.0.",
+    "pic": "oop16_23",
+    "adapted": "Chọn tất cả biểu thức đúng. Số đáp án đúng ghi trong đề gốc có sai sót."
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "",
+    "pic": "oop16_24"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "2,3",
+    "explanation": "",
+    "pic": "oop16_25"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "0,1,2",
+    "explanation": "",
+    "pic": "oop16_26"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "3",
+    "explanation": "",
+    "pic": "oop16_27"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "2,3",
+    "explanation": "",
+    "pic": "oop16_28"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "0,2",
+    "explanation": "",
+    "pic": "oop16_29"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Nạp chồng giúp sử dụng một tên cho các cách gọi khác nhau.",
+    "pic": "oop16_30"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "",
+    "pic": "oop16_31"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Theo Java 8, xét lời gọi trực tiếp đến super khi không ủy quyền qua this.",
+    "pic": "oop16_32",
+    "adapted": "Xét Java 8, khi lớp cha chỉ có constructor có tham số và lớp con không gọi this()."
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "multi": true,
+    "answer": "1,2,3,4",
+    "explanation": "Theo Java 8, String cũng dùng được với switch.",
+    "pic": "oop16_33",
+    "adapted": "Xét Java 8 và chọn tất cả phương án hợp lệ."
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "multi": true,
+    "answer": "1,4",
+    "explanation": "",
+    "pic": "oop16_34"
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "multi": true,
+    "answer": "0,1,2,3,4,5",
+    "explanation": "Java luôn truyền tham trị. Với đối tượng, giá trị được sao chép là tham chiếu.",
+    "pic": "oop16_35",
+    "adapted": "Chọn tất cả loại được truyền theo tham trị, kể cả giá trị tham chiếu."
+   },
+   {
+    "prompt": "",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "multi": true,
+    "answer": "2,3",
+    "explanation": "",
+    "pic": "oop16_36"
+   }
+  ]
+ },
+ "oop0": {
+  "title": "Bài tập tổng hợp",
+  "subject": "Lập trình hướng đối tượng",
+  "code": "IT3100",
+  "minutes": 20,
+  "source": "Đáp án tham khảo",
+  "questions": [
+   {
+    "prompt": "Lựa chọn nào sau đây là tên biến không hợp \nlệ trong Java?",
+    "options": [
+     "$char",
+     "1MyNumber",
+     "case",
+     "_int"
+    ],
+    "multi": true,
+    "answer": "1,2",
+    "explanation": ""
+   },
+   {
+    "prompt": "Câu lệnh nào dưới đây không sinh ra lỗi biên \ndịch?",
+    "options": [
+     "char my_char = 'c';",
+     "char your_char = 'int';",
+     "char what = 'Hello';",
+     "char what_char = \"L\";"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho đoạn mã nguồn dưới đây:\npublic class Unary{\npublic static void main(String[] args) {\nint x = 7;\nint y = 6*x++;\nSystem.out.println (\" y= \" + y);\nint a = 7;\nint b = 6*++a;\nSystem.out.println (\" b= \" + b);\n}\n}\n Kết quả nhận được khi thực thi đoạn mã này?",
+    "options": [
+     "y= 48 b= 48",
+     "y= 42 b= 48",
+     "y= 48 b= 42"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho đoạn mã nguồn dưới đây:\nbyte a = 7;\nshort b = 3;\nc = a * ++b;\n Giả sử đoạn mã hoạt động chính xác, hãy \ncho biết kiểu dữ liệu có thể của biến c?",
+    "options": [
+     "short, int, long, float, double",
+     "short, char, int, float, double",
+     "byte, short, int, long, float, double",
+     "int, long, float, double"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho đoạn mã nguồn dưới đây:\nint x = 9;\nint y = -2;\nSystem.out.println(\"output: \" + x%y);\n Kết quả nhận được khi thực thi đoạn mã \nnày?",
+    "options": [
+     "output: -1",
+     "output: 1",
+     "output: 4.5",
+     "output: 4"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chú trọng đến các tính chất quan trọng trong \nkhi bỏ qua các chi tiết ít quan trọng được gọi \nlà:",
+    "options": [
+     "Trừu tượng hóa",
+     "Đa hình",
+     "Đóng gói",
+     "Che giấu thông tin"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "\"Che đi các chi tiết cài đặt và chỉ cho thấy \ngiao diện của mô-đun\" là đặc điểm của khái \nniệm nào?",
+    "options": [
+     "Trừu tượng hóa",
+     "Đa hình",
+     "Đóng gói",
+     "Tái sử dụng"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Phương án nào là khai báo phương thức hợp \nlệ?",
+    "options": [
+     "void method1 { /* ... */ }",
+     "void method2() { /* ... */ }",
+     "void method3(void) { /* ... */ }",
+     "method4() { /* ... */ }",
+     "method5(void) { /* ... */ }"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   }
+  ]
+ },
+ "oop141": {
+  "title": "Ôn tập 1 · Nền tảng OOP và Java",
+  "subject": "Lập trình hướng đối tượng",
+  "code": "IT3100",
+  "minutes": 75,
+  "source": "Đáp án tham khảo",
+  "questions": [
+   {
+    "prompt": "Integer n1 = 9, n2 = 9;\nInteger n3 = 222, n4 = 222;\nSystem.out.println(n1 == n2);\nSystem.out.println(n3 == n4);\nKết quả khi bộ nhớ đệm Integer dùng giới hạn mặc định −128 đến 127?",
+    "options": [
+     "true true",
+     "false true",
+     "false false",
+     "true false"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Hai biến chứa 9 trỏ tới cùng đối tượng trong bộ nhớ đệm."
+   },
+   {
+    "prompt": "Trong các tên gọi sau đây thì tên nào ám chỉ rằng đây là một phương thức không làm thay đổi trạng thái",
+    "options": [
+     "inherited operation",
+     "query operation",
+     "overload operation",
+     "override operation",
+     "Không có đáp án nào đúng"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Trong UML, thuộc tính static sẽ",
+    "options": [
+     "Được viết bình thường",
+     "Được gạch chân",
+     "Được in nghiêng",
+     "Được in đậm"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Khai báo nào trong một interface sẽ bị trình biên dịch báo lỗi ?",
+    "options": [
+     "public static int answer = 42;",
+     "private final static int answer = 42;",
+     "final static int answer = 42;",
+     "public int answer = 42;",
+     "int answer;"
+    ],
+    "multi": true,
+    "answer": "1,4",
+    "explanation": ""
+   },
+   {
+    "prompt": "Trong các phát biểu sau, phát biểu nào là đúng về lớp và đối tượng. Được phép chọn nhiều",
+    "options": [
+     "Số lượng lớp phải nhiều hơn số lượng đối tượng",
+     "Có thể có đối tượng không thuộc lớp nào cả",
+     "Có thể có lớp không có đối tượng nào cả",
+     "Tất cả đều sai",
+     "Số lượng đối tượng có thể nhiều hơn số lượng lớp"
+    ],
+    "multi": true,
+    "answer": "2,4",
+    "explanation": ""
+   },
+   {
+    "prompt": "Một lớp có thuộc tính là mảng, hàm get trả về mảng đó và bên ngoài gọi hàm get, bên ngoài lấy được mảng, và sửa được các phần tử bên trong mảng. Liệu điều này có vi phạm nguyên lý gì không?",
+    "options": [
+     "Điều này vi phạm nguyên lý trừu tượng hoá",
+     "Không vi phạm nguyên lý nào cả",
+     "Điều này không thể xảy ra",
+     "Điều này vi phạm nguyên lý đa hình",
+     "Điều này vi phạm nguyên lý đóng gói"
+    ],
+    "multi": false,
+    "answer": 4,
+    "explanation": ""
+   },
+   {
+    "prompt": "Nếu trừu tượng hoá dữ liệu và trừu tượng hoá điều khiển không đồng bộ với nhau, cụ thể là trừu tượng hoá dữ liệu quá mức so với trừu tượng hoá điều khiển thì chuyện gì có thể xảy ra?",
+    "options": [
+     "Có thể bị thiếu dữ liệu để hành vi có thể hoạt động",
+     "Có thể bị thiếu hành vi để quản lý/truy cập dữ liệu",
+     "Có thể có dữ liệu bị thừa không sử dụng bao giờ",
+     "Có thể có hành vi bị thừa không sử dụng bao giờ"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Trong Java, những phát biểu nào sau đây là ĐÚNG khi nói về lớp trừu tượng (abstract class) và phương thức trừu tượng (abstract method)?",
+    "options": [
+     "Nếu một lớp chứa ít nhất một phương thức trừu tượng, lớp đó bắt buộc phải được khai báo là abstract.",
+     "Lớp con kế thừa từ lớp trừu tượng bắt buộc phải ghi đè tất cả các phương thức trừu tượng, trừ khi lớp con đó cũng là abstract.",
+     "Một phương thức abstract không thể đi kèm từ khóa static",
+     "Một lớp trừu tượng có thể chứa các phương thức có phần thân xử lý (concrete methods)."
+    ],
+    "multi": true,
+    "answer": "0,1,2,3",
+    "explanation": ""
+   },
+   {
+    "prompt": "class Test { static int x = 5; static int y = x * 2; static { x = 10; } }\nSau khởi tạo lớp, x và y bằng bao nhiêu?",
+    "options": [
+     "5 và 10",
+     "10 và 10",
+     "10 và 20",
+     "5 và 20"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Human có public static void walk() in “Human walks”. Boy extends Human khai báo public static void walk() in “Boy walks”.\nHuman obj1 = new Boy(); Human obj2 = new Human(); Boy obj3 = new Boy();\nobj1.walk(); obj2.walk(); obj3.walk(); obj1 = obj3; obj1.walk();\nThứ tự đối tượng được nhắc trong kết quả?",
+    "options": [
+     "Boy Human Boy Boy",
+     "Human Human Boy Boy",
+     "Human Human Boy Human",
+     "Boy Human Boy Human"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "class A { void f(Number x) { System.out.println(\"A: Number\"); } }\nclass B extends A { void f(Integer x) { System.out.println(\"B: Integer\"); } }\nA a = new B(); B b = new B(); a.f(10); b.f(10);\nKết quả?",
+    "options": [
+     "B: Integer rồi B: Integer",
+     "A: Number rồi B: Integer",
+     "Lỗi biên dịch",
+     "A: Number rồi A: Number"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "class Demo {\nstatic void hello() {\nSystem.out.println(\"Hello static\");\n}\n}\npublic class Test {\npublic static void main(String[] args) {\nDemo d = null;\nd.hello();\n}\n}",
+    "options": [
+     "Chương trình báo lỗi runtime NullPointerException khi chạy",
+     "Cách gọi tốt nhất là dùng Demo.hello() thay vì d.hello()",
+     "Chương trình chạy thành công và in ra: Hello static",
+     "Chương trình chạy nhưng không in ra gì",
+     "Dòng d.hello(); gây lỗi biên dịch (Compile Error)"
+    ],
+    "multi": true,
+    "answer": "1,2",
+    "explanation": ""
+   },
+   {
+    "prompt": "public class Main {\npublic static void main(String[] args) {\nString s = \"ABC\";\nCharSequence cs = s;\nObject o = cs;\ncs = o; // (1)\ns = cs; // (2)\ns = (String) cs; // (3)\n}\n}\nĐoạn code sau bị lỗi biên dịch ở dòng nào?",
+    "options": [
+     "Đoạn code trên không bị lỗi biên dịch",
+     "(3) lỗi biên dịch",
+     "(1) (3) lỗi biên dịch",
+     "(1) (2) lỗi biên dịch",
+     "(2) (3) lỗi biên dịch",
+     "(1) lỗi biên dịch",
+     "(2) lỗi biên dịch"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Double[] arr = {3.0, Double.NaN, 2.0};\nArrays.sort(arr);\nSystem.out.println(Arrays.toString(arr));\nTheo chuẩn Java, NaN sẽ được sắp xếp:",
+    "options": [
+     "Đầu mảng",
+     "Cuối mảng",
+     "Ở giữa",
+     "Không xác định"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "double x = Double.NaN;\nSystem.out.println(Math.max(4, x) - Math.min(3, x));\nKết quả là:",
+    "options": [
+     "4",
+     "NaN",
+     "1",
+     "Lỗi thực thi",
+     "Lỗi biên dịch"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Swing là thư viện:",
+    "options": [
+     "Không phụ thuộc nền tảng (lightweight)",
+     "Phụ thuộc hệ điều hành giống AWT",
+     "Viết bằng Java",
+     "Chỉ chạy trên Windows"
+    ],
+    "multi": true,
+    "answer": "0,2",
+    "explanation": ""
+   },
+   {
+    "prompt": "String s = null;\nSystem.out.println(s == null);\nSystem.out.println(s.equals(null));\nkết quả in ra?",
+    "options": [
+     "false true",
+     "lỗi thực thi",
+     "lỗi biên dịch",
+     "true true",
+     "true false",
+     "true sau đó bị lỗi thực thi"
+    ],
+    "multi": false,
+    "answer": 5,
+    "explanation": ""
+   },
+   {
+    "prompt": "Phương thức nào của lớp ArrayList được dùng để giảm dung lượng mảng nội bộ về đúng bằng size hiện tại?",
+    "options": [
+     "shrink()",
+     "trimToSize()",
+     "compact()",
+     "reduceCapacity()"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Phương thức nào của Collections tạo một khung nhìn chỉ đọc của List?",
+    "options": [
+     "unmodifiableList()",
+     "immutableList()",
+     "readOnlyList()",
+     "fixedList()"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Thành phần nào sau đây được coi là 'Vật chứa gốc' (Root container) cấp cao nhất của một ứng dụng JavaFX, thường đại diện cho cửa sổ?",
+    "options": [
+     "Stage",
+     "Group",
+     "Pane",
+     "Scene"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn tất cả các phát biểu ĐÚNG dựa trên phân cấp ngoại lệ trong Java:",
+    "options": [
+     "Lớp Error đại diện cho các lỗi nghiêm trọng của hệ thống (như OutOfMemoryError), ứng dụng thường không thể phục hồi và không cần phải bắt (catch) chúng.",
+     "Nếu một phương thức có khả năng ném ra IOException (Checked Exception), phương thức đó phải khai báo throws IOException hoặc phải xử lý nó trong khối try-catch.",
+     "Từ khóa throw và throws có thể dùng hoán đổi cho nhau.",
+     "Tất cả các lớp ngoại lệ kế thừa từ Exception đều là Checked Exception (ngoại lệ bắt buộc phải kiểm tra).",
+     "ArithmeticException (lỗi chia cho 0), NullPointerException, và IndexOutOfBoundsException đều là RuntimeException, do đó trình biên dịch không bắt buộc lập trình viên phải try-catch."
+    ],
+    "multi": true,
+    "answer": "0,1,4",
+    "explanation": ""
+   },
+   {
+    "prompt": "Trong UML, phạm vi truy cập protected được biểu diễn như nào?",
+    "options": [
+     "+",
+     "#",
+     "-",
+     "!"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Swing thuộc gói nào?",
+    "options": [
+     "javax.swing",
+     "javafx.swing",
+     "java.awt",
+     "java.swing"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Câu lệnh nào tạo một nút bấm có chữ \"OK\" trong swing?",
+    "options": [
+     "JButton b = new JButton(\"OK\");",
+     "new Button.OK();",
+     "Button b = new Button(\"OK\");",
+     "new JButton.OK();"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho đoạn code về Generics sau. Dòng nào sẽ gây lỗi biên dịch? 1. List<Object> list1 = new ArrayList<Object>();\n2. List<Object> list2 = new ArrayList<String>();\n3. List<? extends Object> list3 = new ArrayList<String>();\n4. List<?> list4 = new ArrayList<String>();",
+    "options": [
+     "Dòng 2",
+     "Dòng 1",
+     "Dòng 3",
+     "Dòng 4"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "double x = Double.NaN;\nSystem.out.print(x < 0);\nSystem.out.print(\" \");\nSystem.out.print(x > 0);\nSystem.out.print(\" \");\nSystem.out.print(x == 0);\nKết quả là?",
+    "options": [
+     "true true false",
+     "false false false",
+     "false false true",
+     "true false false"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Gói nào chứa lớp Scanner dùng để nhập dữ liệu từ bàn phím?",
+    "options": [
+     "java.text",
+     "java.io",
+     "java.lang",
+     "java.util"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "int a = 0;\nif (a != 0 && 10/a > 1) System.out.print(\"A\");\nif (a != 0 & 10/a > 1) System.out.print(\"B\");\nKết quả in ra?",
+    "options": [
+     "AB",
+     "A",
+     "B",
+     "Lỗi biên dịch",
+     "Lỗi thực thi"
+    ],
+    "multi": false,
+    "answer": 4,
+    "explanation": ""
+   },
+   {
+    "prompt": "Gói nào chứa ngoại lệ ArithmeticException trong Java?",
+    "options": [
+     "java.io",
+     "java.system",
+     "java.util",
+     "java.lang"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Mối quan hệ dependency (phụ thuộc) được biểu diễn trên biểu đồ lớp là:",
+    "options": [
+     "mũi tên liên tục",
+     "mũi tên rời rạc",
+     "mũi tên liên tục với hình thoi rỗng ở đầu",
+     "mũi tên rời rạc với hình tam giác rỗng ở đầu"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Phương thức nào của interface ListIterator dùng để lấy phần tử liền trước con trỏ hiện tại?",
+    "options": [
+     "previous()",
+     "peekPrevious()",
+     "getPrevious()",
+     "last()"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Phát biểu nào sau đây đúng về đoạn code sau: public class Main {\npublic static void main(String[] args) {\nObject o = 10;\nInteger i = (Integer) o; // (1)\nString s = (String) o; // (2)\n}\n}",
+    "options": [
+     "Lỗi biên dịch ở (2)",
+     "Lỗi biên dịch ở (1)",
+     "Biên dịch được, runtime lỗi ở (2)",
+     "Biên dịch được, runtime lỗi ở (1)"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "layout nào sau đây trong Javafx được chia thành 5 vùng riêng biệt, mỗi vùng có thể chứa được 1 thành phần con?",
+    "options": [
+     "HBox",
+     "FlowPane",
+     "BorderPane",
+     "VBox"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "public class FinalTest {\npublic void process(final StringBuilder sb) {\nsb.append(\"Added\"); // Line 1\nsb = new StringBuilder(); // Line 2\n}\npublic static void main(String[] args) {\nfinal StringBuilder s = new StringBuilder(\"Start\");\nnew FinalTest().process(s);\nSystem.out.println(s);\n}\n}",
+    "options": [
+     "Chỉ Line 1 hợp lệ, Line 2 không hợp lệ.",
+     "Cả Line 1 và Line 2 đều hợp lệ.",
+     "Line 1 gây lỗi biên dịch vì sb là final.",
+     "Chương trình biên dịch thành công nhưng in ra \"StartAdded”.",
+     "Line 2 gây lỗi biên dịch vì không được gán lại tham chiếu sb."
+    ],
+    "multi": true,
+    "answer": "0,4",
+    "explanation": ""
+   },
+   {
+    "prompt": "Trong Java, những phát biểu nào sau đây là ĐÚNG về cấu trúc tệp tin nguồn (.java)?",
+    "options": [
+     "Một tệp .java có thể chứa tối đa hai lớp được khai báo là public.",
+     "Khi biên dịch một tệp .java chứa nhiều lớp, trình biên dịch sẽ tạo ra các tệp .class riêng biệt cho mỗi lớp đó. (giả sử biên dịch không gặp lỗi)",
+     "Một tệp .java hoàn toàn có thể không chứa bất kỳ lớp public nào.",
+     "Nếu có lớp public ở cấp cao nhất, tên tệp phải trùng tên lớp đó và có đuôi .java."
+    ],
+    "multi": true,
+    "answer": "1,2,3",
+    "explanation": ""
+   },
+   {
+    "prompt": "class Config {\nprivate int value = 10;\nprivate static int counter = 0;\npublic Config() {\ncounter++;\nvalue = counter;\n}\npublic static void printInfo() {\nSystem.out.println(\"Counter: \" + counter);\n}\n}\npublic class TestStatic {\npublic static void main(String[] args) {\nConfig c1 = new Config(); // 1\nConfig c2 = new Config(); // 2\nc1.printInfo(); // A\nc2.printInfo(); // B\n}\n}\nKết quả in ra màn hình của các dòng được đánh dấu // A\nvà // B\nlà gì?",
+    "options": [
+     "Dòng A: Counter: 1, Dòng B: Counter: 2",
+     "Dòng A: Counter: 1, Dòng B: Counter: 1",
+     "Đoạn mã không biên dịch được vì printInfo() là phương thức static không thể gọi thông qua đối tượng",
+     "Dòng A: Counter: 2, Dòng B: Counter: 2"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   }
+  ]
+ },
+ "oop142": {
+  "title": "Ôn tập 2 · Kiểu dữ liệu, Collections và JavaFX",
+  "subject": "Lập trình hướng đối tượng",
+  "code": "IT3100",
+  "minutes": 80,
+  "source": "Đáp án tham khảo",
+  "questions": [
+   {
+    "prompt": "Trong các đối tượng sau đây, đối tượng nào được coi là có tính bất biến (được phép chọn nhiều):",
+    "options": [
+     "Double",
+     "Integer",
+     "StringBuffer",
+     "Tất cả đều không phải là bất biến",
+     "Character",
+     "Tất cả đều là bất biến",
+     "StringBuilder",
+     "Float",
+     "String"
+    ],
+    "multi": true,
+    "answer": "0,1,4,7,8",
+    "explanation": ""
+   },
+   {
+    "prompt": "Phát biểu nào đúng khi Java thực hiện ép kiểu của giá trị infinity sang int?",
+    "options": [
+     "gây ArithmeticException",
+     "Java sẽ chặn về các giá trị biên của kiểu int",
+     "Java wrap-around như overflow số nguyên",
+     "Hành vi phụ thuộc JVM"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Lệnh nào sau đây sẽ gây lỗi biên dịch khi sử dụng Wildcard? List<? extends Number> list = new ArrayList<Integer>();",
+    "options": [
+     "Number n = list.get(0);",
+     "int size = list.size();",
+     "list.clear();",
+     "list.add(10);"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "import java.util.*;\npublic class Q1 {\nstatic void print(Collection<String> c) {\nSystem.out.println(\"Collection\");\n}\nstatic void print(List<String> l) {\nSystem.out.println(\"List\");\n}\npublic static void main(String[] args) {\nArrayList<String> data = null;\nprint(data);\nprint(null);\n}\n}\nChương trình trên:",
+    "options": [
+     "In ra Collection rồi Collection",
+     "Không biên dịch được do lời gọi print(null) mơ hồ",
+     "In ra List rồi List",
+     "In ra Collection rồi List"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "int a = (int)Double.POSITIVE_INFINITY;\nint b = (int)Double.NEGATIVE_INFINITY;\nint c = (int)Double.NaN;\nSystem.out.println(a + b + c);\nKết quả là:",
+    "options": [
+     "0",
+     "-1",
+     "2147483647",
+     "-2147483648",
+     "lỗi biên dịch",
+     "lỗi thực thi",
+     "1"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Ngoại lệ InputMismatchException thuộc gói nào trong Java?",
+    "options": [
+     "java.io",
+     "java.util",
+     "java.net",
+     "java.lang"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Nếu Product implements Comparable theo id, nhưng TreeSet được tạo với Comparator theo price thì thứ tự nào được dùng?",
+    "options": [
+     "Lỗi runtime",
+     "Comparable",
+     "Cả hai",
+     "Comparator"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho đoạn code sau: class Test{ void g(List<Number> list) {\nSystem.out.println(\"Number list\");\n}\nvoid g(List<Integer> list) {\nSystem.out.println(\"Integer list\");\n}\npublic static void main(String[] args) {\nList<Integer> li = new ArrayList<>();\nnew Test().g(li);\n}\nKết quả của đoạn code trên là gì? }",
+    "options": [
+     "In ra Integer list",
+     "Lỗi biên dịch do có 2 phương thức trùng chữ ký",
+     "In ra Number list",
+     "Lỗi biên dịch do tìm được 2 phương thức phù hợp"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Tại sao vòng lặp for này bị lặp vô hạn for (double x = 0; x != 10; x += 0.1){ }",
+    "options": [
+     "Không hề lặp vô hạn",
+     "do x bị giảm dần",
+     "Do không bao giờ x bằng 10",
+     "Do x chỉ tăng đến 9 và các vòng lặp x không đổi nữa"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Double a = Double.NaN;\nDouble b = Double.NaN;\nSystem.out.print(a.equals(b) + \" \");\nSystem.out.print(a == b);\nKết quả là: Giả sử hai lần đóng hộp tạo hai đối tượng khác nhau.",
+    "options": [
+     "true true",
+     "true false",
+     "false true",
+     "false false"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Bạn có một danh sách List<Product> và muốn sắp xếp nó. Lớp Product có các thuộc tính id, name, price. Chọn tất cả các phát biểu ĐÚNG:",
+    "options": [
+     "Nếu lớp Product KHÔNG thực thi Comparable, bạn vẫn có thể sắp xếp danh sách bằng cách truyền thêm một đối tượng Comparator vào phương thức sort: Collections.sort(list, myComparator).",
+     "TreeSet sẽ tự động sắp xếp các phần tử khi thêm vào. Nếu Product không thực thi Comparable và bạn không cung cấp Comparator khi khởi tạo TreeSet, chương trình sẽ bị lỗi (ClassCastException) khi chạy.",
+     "LinkedHashSet là lựa chọn tốt nhất nếu bạn muốn danh sách tự động sắp xếp Product theo giá (price) tăng dần mỗi khi thêm phần tử mới.",
+     "Phương thức compare(o1, o2) của giao diện Comparator trả về giá trị boolean (true nếu o1 > o2, false ngược lại).",
+     "Nếu bạn gọi Collections.sort(list), lớp Product bắt buộc phải thực thi (implements) giao diện Comparable."
+    ],
+    "multi": true,
+    "answer": "0,1,4",
+    "explanation": ""
+   },
+   {
+    "prompt": "Ngoại lệ FileNotFoundException thuộc gói nào trong Java?",
+    "options": [
+     "java.util",
+     "java.lang",
+     "java.io",
+     "java.net"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Em có đoạn code sau: import java.util.ArrayList;\nimport java.util.List;\nclass Order {\nList<String> items;\nOrder(List<String> items) {\nthis.items = items;\n}\n}\npublic class Main {\npublic static void main(String[] args) {\nList<String> base = new ArrayList<>();\nbase.add(\"A\");\nbase.add(\"B\");\nOrder o1 = new Order(base);\nOrder o2 = new Order(base);\no1.items.add(\"C\");\nSystem.out.println(o1.items);\nSystem.out.println(o2.items);\n}\n}Đoạn code trên in ra gì?",
+    "options": [
+     "2 dòng A,B,C",
+     "A,B A,B,C",
+     "2 dòng A,B",
+     "A,B,C A,B"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Trong UML, bội số liên kết nào có thể sử dụng để thể hiện ý nghĩa \"0 hoặc nhiều hơn\"?",
+    "options": [
+     "0..*",
+     "*",
+     "Mặc định (không cần ghi cũng được)",
+     ">=0"
+    ],
+    "multi": true,
+    "answer": "0,1",
+    "explanation": ""
+   },
+   {
+    "prompt": "Lớp nào là lớp cơ sở (base class) cho tất cả các thành phần trong cây cảnh (Scene Graph) của JavaFX?",
+    "options": [
+     "java.lang.Object",
+     "javafx.stage.Stage",
+     "javafx.scene.Scene",
+     "javafx.scene.Node"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho đoạn mã nguồn sau: public class A {\npublic A() {\nsuper();\nthis(10);\n}\npublic A(int i) {\nSystem.out.println(i);\n}\n}\nCác nhận định nào sau đây là đúng?",
+    "options": [
+     "Lỗi biên dịch vì super() và this() không thể xuất hiện cùng nhau trong một hàm khởi tạo.",
+     "Nếu bỏ this(10) thì chương trình biên dịch bình thường",
+     "Không có lỗi, chương trình biên dịch bình thường.",
+     "Nếu bỏ super() thì chương trình biên dịch bình thường",
+     "Lỗi biên dịch vì thiếu phương thức main."
+    ],
+    "multi": true,
+    "answer": "0,1,3",
+    "explanation": ""
+   },
+   {
+    "prompt": "Phương thức nào của lớp HashMap được dùng để lấy giá trị tương ứng với key?",
+    "options": [
+     "get()",
+     "find()",
+     "search()",
+     "valueOf()"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "double x = 1.0/0.0;\nint y = (int)(x + 1000);\nSystem.out.println(y);\nKết quả in ra là gì?",
+    "options": [
+     "2147483647",
+     "2147484647",
+     "-2147482649",
+     "Lỗi thực thi",
+     "Lỗi biên dịch"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "public static void main(String[] args) {\nObject o = 10;\nNumber n = (Number) o; // (1)\nDouble d = (Double) n; // (2)\nSystem.out.println(d);\n}\nĐoạn code sau in ra gì?",
+    "options": [
+     "In ra 10.0",
+     "Lỗi biên dịch ở (1)",
+     "Lỗi biên dịch ở (2)",
+     "Biên dịch được, runtime ném ngoại lệ",
+     "In ra 10"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Phương thức nào của lớp Queue được dùng để thêm phần tử vào hàng đợi (không ném exception)?",
+    "options": [
+     "insert()",
+     "push()",
+     "add()",
+     "offer()"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "System.out.print(true ^ false & true); kết quả in ra là gì?",
+    "options": [
+     "false",
+     "true",
+     "Không xác định",
+     "Lỗi biên dịch"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Trong javafx, cài đặt phương thức start gồm 3 bước: (1) Tạo một Stage, thêm Scene vào Stage, và hiển thị nội dung của Stage, (2) Tạo một Scene graph với các Node, (3) Tạo một Scene với kích thước mong muốn và thêm vào root node của scene graph hãy cho biết trình tự đúng?",
+    "options": [
+     "1 2 3",
+     "1 3 2",
+     "2 1 3",
+     "2 3 1",
+     "3 1 2",
+     "3 2 1"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Phương thức nào của lớp HashSet được dùng để kiểm tra một phần tử có tồn tại hay không?",
+    "options": [
+     "has()",
+     "contains()",
+     "exists()",
+     "find()"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Xét về tính năng và hạn chế của Generics trong Java Collection Framework. Chọn tất cả các phát biểu ĐÚNG:",
+    "options": [
+     "Phương thức Collections.sort(list) chỉ hoạt động với List, không hoạt động trực tiếp với Set (như HashSet).",
+     "Đoạn mã List<Object> list = new ArrayList<String>(); là hợp lệ vì String kế thừa từ Object.",
+     "TreeSet tự động sắp xếp các phần tử khi thêm vào. Do đó, đối tượng thêm vào TreeSet bắt buộc phải cài đặt giao diện Comparable hoặc TreeSet phải được cung cấp một Comparator.",
+     "Bạn không thể khởi tạo một ArrayList với kiểu nguyên thủy, ví dụ new ArrayList<int>() là sai cú pháp.",
+     "Lớp Vector là một implementation cũ (legacy), có thể thay thế bằng ArrayList trong hầu hết các trường hợp hiện đại."
+    ],
+    "multi": true,
+    "answer": "0,2,3,4",
+    "explanation": ""
+   },
+   {
+    "prompt": "Hàm nào được gọi để bắt đầu một ứng dụng JavaFX từ phương thức main truyền thống?",
+    "options": [
+     "Application.start(args)",
+     "System.exit(0)",
+     "Application.launch(args)",
+     "Stage.show ()"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Mối quan hệ giữa lớp University và lớp Professor là? (Chọn phương án đúng nhất) Giả sử giáo sư vẫn tồn tại độc lập khi trường giải thể.",
+    "options": [
+     "hợp thành (Composition)",
+     "kết tập (Aggregation)",
+     "thừa kế (inheritance)",
+     "phụ thuộc (dependency)"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Mối quan hệ aggegration (kết tập) được biểu diễn trên biểu đồ lớp là:",
+    "options": [
+     "mũi tên rời rạc",
+     "mũi tên liên tục với hình thoi rỗng ở đầu",
+     "mũi tên liên tục",
+     "mũi tên rời rạc với tam giác rỗng ở đầu"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Integer a = null;\nInteger b = 10;\nSystem.out.println(a == b);\nSystem.out.println(a < b);\nkết quả in ra?",
+    "options": [
+     "true true",
+     "lỗi thực thi",
+     "false sau đó bị lỗi thực thi",
+     "false false",
+     "false true",
+     "true false",
+     "lỗi biên dịch"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Lớp nào được dùng để tạo cửa sổ chính trong Swing?",
+    "options": [
+     "JFrame",
+     "JDialog",
+     "Frame",
+     "JWindow"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Phương thức nào của lớp HashMap được dùng để thêm hoặc cập nhật một cặp key– value?",
+    "options": [
+     "push()",
+     "add()",
+     "put()",
+     "insert()"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Thứ tự thực thi các phương thức vòng đời (lifecycle) của một ứng dụng JavaFX diễn ra như thế nào?",
+    "options": [
+     "main() -> init() -> start()",
+     "start() -> init() -> stop()",
+     "init() -> start() -> stop()",
+     "init() -> main() -> stop()"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho đoạn code sau: public static void main(String[] args) {\nInteger[] ia = new Integer[3];\nNumber[] na = ia; // (1)\nna[0] = 1.5; // (2)\nSystem.out.println(ia[0]);\n}\nPhát biểu nào sau đây đúng:",
+    "options": [
+     "In ra 1.5",
+     "In ra 1",
+     "Runtime ném ngoại lệ",
+     "Lỗi biên dịch ở (1)"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "class Base<T> {\nvoid set(T v) {\nSystem.out.println(\"Base \" + v);\n}\n}\nclass Derived extends Base<Number> {\nvoid set(Integer v) {\nSystem.out.println(\"Derived \" + v);\n}\n}\npublic class Test {\npublic static void main(String[] args) {\nDerived d = new Derived();\nBase<Number> b1 = d;\nBase<?> b2 = d;\nBase<? super Integer> b3 = d;\nd.set(1); // L1\nb1.set(1); // L2\nb2.set(1); // L3\nb3.set(1); // L4\n}\n}\nĐoạn chương trình trên:",
+    "options": [
+     "Không biên dịch được ở L2 và L3; nếu bỏ 2 dòng này chương trình in: Derived 1 rồi Base 1",
+     "Không biên dịch được ở L1 vì lời gọi d.set(1) mơ hồ giữa hai phương thức set",
+     "Biên dịch bình thường và in: Derived 1 rồi Derived 1 rồi Base 1 rồi Base 1",
+     "Không biên dịch được ở L3; nếu bỏ L3 chương trình in: Derived 1 rồi Base 1 rồi Base 1"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Phương thức nào của lớp ArrayList được dùng để thêm phần tử vào cuối danh sách?",
+    "options": [
+     "insert()",
+     "push()",
+     "put()",
+     "add()"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho đoạn mã sau: int x = 130;\nbyte b = (byte)x;\nSystem.out.print(b);\nKết quả?",
+    "options": [
+     "Lỗi thực thi",
+     "-128",
+     "130",
+     "Lỗi biên dịch",
+     "-126"
+    ],
+    "multi": false,
+    "answer": 4,
+    "explanation": ""
+   },
+   {
+    "prompt": "Lớp nào sau đây là lớp trừu tượng (abstract class)?",
+    "options": [
+     "javafx.scene.Scene",
+     "javafx.scene.control.Button",
+     "javafx.scene.Node"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Phương thức nào của lớp HashMap được dùng để kiểm tra key có tồn tại hay không?",
+    "options": [
+     "existKey()",
+     "contains()",
+     "hasKey()",
+     "containsKey()"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Lớp cơ sở trực tiếp của các vùng bố trí HBox, VBox và BorderPane trong JavaFX là gì?",
+    "options": [
+     "Control",
+     "Pane",
+     "ImageView",
+     "Region"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Hãy cho biết kết quả của các câu lệnh sau System.out.println('A'); // (1)\nSystem.out.println('A' + 1); // (2)\nSystem.out.println('A' + '1'); // (3)\nSystem.out.println('A' + \"1\"); //(4)",
+    "options": [
+     "(2) báo lỗi cú pháp",
+     "(4) in ra A1",
+     "(1) báo lỗi cú pháp",
+     "(3) in ra A1",
+     "(2) sẽ in ra 66",
+     "(3) báo lỗi cú pháp",
+     "(4) in ra 114",
+     "(4) báo lỗi cú pháp",
+     "(1) sẽ in ra A",
+     "(1) sẽ in ra 65",
+     "(2) sẽ in ra A1",
+     "(3) in ra 114"
+    ],
+    "multi": true,
+    "answer": "1,4,8,11",
+    "explanation": ""
+   },
+   {
+    "prompt": "abstract final class A{} Hãy chọn phát biểu đúng",
+    "options": [
+     "Mã nguồn trên hoàn toàn hợp lệ",
+     "Mã nguồn trên lỗi vì không có phương thức final",
+     "mã nguồn trên lỗi vì để abstract trước final, viết đúng là final abstract",
+     "mã nguồn trên lỗi vì không có phương thức abstract",
+     "mã nguồn trên lỗi vì viết đúng phải là abstract const",
+     "Lỗi biên dịch vì abstract và final không thể đi cùng nhau."
+    ],
+    "multi": false,
+    "answer": 5,
+    "explanation": ""
+   }
+  ]
+ }
 });
 const storeKey='on-tap-library-2';
 let library={custom:{},sessions:{},history:[]};
