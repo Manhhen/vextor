@@ -122,7 +122,7 @@ body.testing{background:white;min-height:100vh;color:#191923;--purple:#3458cf;--
 #viewer{width:96vw;max-width:96vw;padding:10px;max-height:94dvh}
 #viewer form{position:sticky;top:0;left:0;text-align:right}
 #large{display:block;min-width:100%;height:auto;margin:auto}
-.quiz-item .prompt,.quiz-item .option span{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+.quiz-item .prompt,.quiz-item .option span{white-space:pre-wrap;overflow-wrap:anywhere}.quiz-item .prompt,.quiz-item .option span{white-space:pre-wrap;overflow-wrap:anywhere}</style>
 </head>
 <body>
 <header><div class="top">
@@ -202,11 +202,11 @@ function fresh(exam) {
 }
 const subjects = new Map([
  ['Nhập môn trí tuệ nhân tạo','IT3160'],
- ['Lập trình hướng đối tượng','OOP'],
- ['Kỹ thuật lập trình','</>'],
- ['Vật lý đại cương 2','⚛'],
- ['Kỹ năng mềm','KNM'],
- ['Quản trị học đại cương','QTH']
+ ['Lập trình hướng đối tượng' ,'IT3100'],
+ ['Kỹ thuật lập trình' ,'IT3040'],
+ ['Vật lý đại cương 2' ,'PH1120'],
+ ['Kỹ năng mềm' ,'ED3220'],
+ ['Quản trị học đại cương' ,'EM1010']
 ]);
 function subjectTone(name) {
  return Array.from(subjects.keys()).indexOf(name)+1;
@@ -9013,6 +9013,5608 @@ Object.assign(catalog,{
   ]
  }
 });
+Object.assign(catalog,{
+ "kt4": {
+  "title": "Cuối kỳ 2022.1",
+  "subject": "Kỹ thuật lập trình",
+  "code": "IT3040",
+  "minutes": 60,
+  "source": "Trắc nghiệm biên tập từ đề gốc · Đáp án tham khảo",
+  "questions": [
+   {
+    "prompt": "Cấu trúc dữ liệu có thứ tự truy cập phần tử theo kiểu: vào sau ra trước",
+    "options": [
+     "Queue",
+     "Stack",
+     "Vector",
+     "Array"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Hỏi giá trị của x và y sau khi đoạn lệnh sau được thực hiện là gì?\nint x = 5, y = 7;\nint *p = &x;\nint &r = x;\n*p += 2;\ny += r;",
+    "options": [
+     "x = 5, y = 7",
+     "x = 7, y = 14",
+     "x = 5, y = 12",
+     "x = 7, y = 12"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "p và r cùng chỉ đến x. Sau khi tăng x lên 7, y trở thành 7 + 7."
+   },
+   {
+    "prompt": "Phát biểu nào sau về kỹ thuật Assertion là SAI?",
+    "options": [
+     "Assertion là một macro hay một chương trình con dùng trong quá trình phát triển ứng dụng, cho phép chương trình tự kiểm tra khi chạy.",
+     "Assertion có thể dùng để kiểm tra giả thiết được đưa ra trong code và loại bỏ những điều kiện không mong đợi.",
+     "Assertion là một kỹ thuật sử dụng trong lập trình phòng ngừa.",
+     "Assertion là kỹ thuật để phát hiện các lỗi liên quan tới bộ nhớ trong chương trình"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho một danh sách móc nối với các phần tử trong danh sách có kiểu S1 được \nđịnh nghĩa như sau:\nstruct S1{int info; struct S1 *next;} *head;\nBiết con trỏ head lưu địa chỉ của phần tử đầu tiên trong danh sách. Nhóm câu \nlệnh nào sau đây thêm một phần tử mới p vào đầu danh sách:",
+    "options": [
+     "head->next = p; p = head;",
+     "p->next = head; head = p;",
+     "p->next = head; head = p-> next;",
+     "Không có phương án nào đúng"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Nối p với đầu cũ trước khi đổi head để không mất phần còn lại."
+   },
+   {
+    "prompt": "Một biến được gọi là biến toàn cục nếu:",
+    "options": [
+     "Nó được khai báo trong tất cả các hàm, ngoại trừ hàm main().",
+     "Nó được khai báo bên trong hàm main().",
+     "Nó được khai báo ngoài tất cả các hàm, kể cả hàm main()",
+     "Nó được khai báo bên ngoài hàm main()."
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Đoạn mã C++ sau in ra gì?\nconst char *s = \"Ngon Ngu Lap Trinh C++\";\ns += 8;\ncout << s;",
+    "options": [
+     "Lap Trinh C++",
+     "Ngon Ngu",
+     "Ngon Ngu Lap Trinh C++8",
+     "Ngon Ngu Lap Trinh C++"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Dịch qua tám ký tự đầu của chuỗi, kể cả hai khoảng trắng."
+   },
+   {
+    "prompt": "Chọn phát biểu ĐÚNG về hàm có tham số ngầm định trong C++",
+    "options": [
+     "Khi hàm có tham số ngầm định có prototype, thì giá trị ngầm định trong định nghĩa hàm có ý nghĩa cao hơn giá trị định nghĩa trong prototype.",
+     "Khi nạp chồng toán tử cộng hai ngôi, không được dùng đối số mặc định cho toán hạng.",
+     "Tham số ngầm định của hàm có thể nằm ở vị trí bất kỳ trong hàm có danh sách tham số nhiều hơn các tham số ngầm định.",
+     "Tất cả các phát biểu trên đều sai."
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Xét các toán tử hai ngôi thông thường. Toán tử gọi hàm operator() là một ngoại lệ."
+   },
+   {
+    "prompt": "Cho biết kết quả in ra màn hình khi thực thi chương trình sau:\n#include <iostream>\nusing namespace std;\nint calc(int a, int b, int c = 1) {\n return (a * b * c);\n}\nfloat calc(float a, float b, float c = 1.0) {\n return (a / b / c);\n}\nint main(){\n int x = 5, y = 1;\n float n = 5.0, m = 2.0;\n cout << calc(x, y, 2) <<\"\\t\";\n cout << calc(n, m);\n return 0;\n}",
+    "options": [
+     "10.0 5",
+     "10 5.0",
+     "5.0 2.5",
+     "10 2.5"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Lời gọi đầu dùng phiên bản int, lời gọi sau dùng phiên bản float với c = 1."
+   },
+   {
+    "prompt": "Mô tả nào sau đây đúng với khuôn mẫu hàm (function template) trong C++:",
+    "options": [
+     "Cho phép người lập trình xây dựng các hàm tổng quát",
+     "Cho phép người lập trình tạo chương trình theo mô-đun",
+     "Cho phép lập trình viên viết các đoạn mã cụ thể cho một vấn đề",
+     "Một tính năng không bổ sung bất kỳ sức mạnh nào cho ngôn ngữ"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Khi nói đến các khái niệm: (a) các dòng nhập chuẩn nói chung và nó thường là từ bàn phím; (b) các dòng xuất chuẩn nói chung và nó thường là xuất ra màn hình; (c) dòng xuất lỗi chuẩn nói chung và nó cũng thường xuất trực tiếp ra màn hình. Chúng ta đang đề cập lần lượt đến:",
+    "options": [
+     "stdout, stdin, stderr",
+     "stdin, stdout, stdexp",
+     "stdkey, stdcon, stderr",
+     "stdin, stdout, stderr"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Phát biểu nào dưới đây là chính xác về phong cách lập trình:",
+    "options": [
+     "Phong cách lập trình tốt giúp chương trình rõ ràng, đơn giản, dễ đọc , dễ hiểu",
+     "Phong cách lập trình chỉ áp dụng cho ngôn ngữ lập trình C++ và Java",
+     "Phong cách lập trình giúp tăng tốc độ thực thi của chương trình",
+     "Phong cách lập trình chỉ bao gồm quy tắc liên quan đến các chú thích của mã nguồn"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Giả sử ma trận hai chiều a được khai báo như sau: int a[1000][1000]; Xét hai số nguyên i, j (0 ≤ i, j < 1000). Các chỉ số hàng và cột được đánh số từ 0. Hãy chỉ ra câu lệnh đúng để in ra giá trị phần tử hàng i cột j của ma trận. Nếu có nhiều đáp án đúng, hãy chọn tất cả các đáp án đúng. Chọn ít nhất một đáp án sai sẽ không được điểm.",
+    "options": [
+     "cout << a[i][j] << endl;",
+     "cout << *(a + i + 1) + j + 1 << endl;",
+     "cout << *(a + j) + i << endl;",
+     "cout << *(*(a + i) + j) << endl;",
+     "cout << *(a + i) + j << endl;"
+    ],
+    "multi": true,
+    "answer": "0,3",
+    "explanation": "a[i][j] tương đương *(*(a+i)+j)."
+   },
+   {
+    "prompt": "Phương pháp \"Lính canh\" được sử dụng để làm gì?",
+    "options": [
+     "Là 1 kỹ thuật gỡ rối",
+     "Là một kỹ thuật tăng hiệu năng chương trình",
+     "Là 1 kỹ thuật kiểm thử",
+     "Là một kỹ thuật tối ưu bộ nhớ"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Hãy chỉ ra khẳng định sai về hàm nội tuyến trong C++.",
+    "options": [
+     "Khai báo inline bắt buộc trình dịch phải thay thế lời gọi bằng thân hàm.",
+     "Hàm nội tuyến có thể được sử dụng trong các hệ thống nhúng.",
+     "Việc lặp lại thân hàm ở nhiều vị trí có thể tăng kích thước mã.",
+     "Trình dịch có thể bỏ qua gợi ý nội tuyến."
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Trình biên dịch quyết định có triển khai nội tuyến hay không."
+   },
+   {
+    "prompt": "Với đoạn mã sau, nếu n=13 thì các phần tử được đưa vào (push) ngăn xếp S \ntheo thứ tự nào?\nwhile (n!= 0){\n R = n % 2;\n S.push(R);\n n /= 2;\n }",
+    "options": [
+     "1 , 3 , 6",
+     "1 , 1 , 0 , 1",
+     "6 , 3 , 1",
+     "1 , 0 , 1 , 1"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Các phần dư theo thứ tự là 1, 0, 1, 1."
+   },
+   {
+    "prompt": "Hàm sau in ra chuỗi nào khi gọi func(strlen(s)-1)?\nchar s[]=\"CNTT&TT\";\nvoid func(int n){\n  if(n>=0){\n    printf(\"%c\",s[n]);\n    func(n-1);\n    printf(\"%c\",s[n]);\n  }\n}",
+    "options": [
+     "TT&TTNCCNTT&TT",
+     "CNTT&TTTT&TTNC",
+     "TT&TTNC",
+     "CNTT&TT"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Lượt gọi in ngược chuỗi, lượt trở về in xuôi chuỗi."
+   },
+   {
+    "prompt": "Kết quả của chương trình sau là gì:\n#include <stdio.h>\nint main()\n{ \nint i,j;\nfor (i=1;i<4;i++)\nj=i;\nprintf(\"\\n%3d\",j);\nreturn 0; \n }",
+    "options": [
+     "4",
+     "3",
+     "1 2 3 4",
+     "Kết quả khác"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Chỉ j = i thuộc thân vòng lặp. Giá trị cuối của j là 3."
+   },
+   {
+    "prompt": "Cho khai báo : int M[][] ={{1,2,3},{4,5},}; Hãy lựa chọn đáp án Đúng :",
+    "options": [
+     "M là mảng 2 chiều có kích thước 2 x 3",
+     "M là mảng 2 chiều có kích thước 3 x 3",
+     "M là mảng Không xác định",
+     "Có lỗi syntax"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Cần biết số cột để tính địa chỉ của phần tử."
+   },
+   {
+    "prompt": "Ma trận arr sau khi thực hiện đoạn mã sau là gì?\nint arr[3][3]={{7,8,9},{10,13,15},{2,7,8}};\nfor(int i=0;i<3;i++)\n  for(int j=0;j<3;j++)\n    *(*(arr+i)+j)=*(*(arr+j)+i)+10;",
+    "options": [
+     "{{17,20,12},{18,23,17},{19,25,18}}",
+     "{{17,20,12},{30,23,17},{22,27,18}}",
+     "{{17,18,19},{20,23,25},{12,17,18}}",
+     "Kết quả khác"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Các phần tử dưới đường chéo sử dụng giá trị đã được cập nhật ở phía trên."
+   },
+   {
+    "prompt": "Giá trị ff(0) là bao nhiêu?\nint A[]={6,3,4,9,6,5,8,12,2,7};\nint ff(int d){\n  if(d==8) return 0;\n  if(*(A+d)%2==0) return *(A+d)+ff(d+1);\n  return ff(d+1);\n}",
+    "options": [
+     "64",
+     "48",
+     "24",
+     "36"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Cộng các số chẵn ở chỉ số từ 0 đến 7 được 6 + 4 + 6 + 8 + 12 = 36."
+   }
+  ]
+ },
+ "kt3": {
+  "title": "Cuối kỳ 2021.2",
+  "subject": "Kỹ thuật lập trình",
+  "code": "IT3040",
+  "minutes": 60,
+  "source": "Trắc nghiệm biên tập từ đề gốc · Đáp án tham khảo",
+  "questions": [
+   {
+    "prompt": "Một biến được gọi là biến toàn cục nếu:",
+    "options": [
+     "Nó được khai báo trong tất cả các hàm, ngoại trừ hàm main().",
+     "Nó được khai báo bên trong hàm main().",
+     "Nó được khai báo ngoài tất cả các hàm, kể cả hàm main()",
+     "Nó được khai báo bên ngoài hàm main()."
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Trong những phát biểu sau đây về sử dụng các khoảng trắng trong phong cách lập trình, phát biểu nào ĐÚNG?",
+    "options": [
+     "Sử dụng tab thay cho space để căn lề (indentation)",
+     "Sử dụng khoảng trắng để mã nguồn dễ đọc",
+     "Không nên sử dụng tính năng tự động căn lề của trình soạn thảo",
+     "Không cần phải căn lề do việc căn lề không làm thay đổi việc biên dịch chương trình"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Kết quả đầu ra của chương trình sau là gì?\n#include<assert.h>\n#include<stdio.h>\nint main(){\nint n = 12;\nchar str[50] = \"\";\nassert(n>=10);\nprintf(\"output: %d\\n\",n);\nassert(str != NULL);\nprintf(\"output: %s\\n\", str);\n}",
+    "options": [
+     "Hai dòng output: 12 và assertion error",
+     "output: 12",
+     "Hai dòng output: 12 và output:",
+     "error"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Mảng rỗng về nội dung vẫn có địa chỉ hợp lệ."
+   },
+   {
+    "prompt": "Kết quả của chương trình sau là gì:\n#include <stdio.h>\nint main()\n{ \nint i,j;\nfor (i=1;i<4;i++)\nj=i;\nprintf(\"\\n%3d\",j);\nreturn 0; \n }",
+    "options": [
+     "4",
+     "3",
+     "1 2 3 4",
+     "Kết quả khác"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Chỉ j = i thuộc thân vòng lặp. Giá trị cuối của j là 3."
+   },
+   {
+    "prompt": "Cho một danh sách móc nối với các phần tử trong danh sách có kiểu S1 được \nđịnh nghĩa như sau:\nstruct S1{int info; struct S1 *next;} *head;\nBiết con trỏ head lưu địa chỉ của phần tử đầu tiên trong danh sách. Nhóm câu \nlệnh nào sau đây thêm một phần tử mới p vào đầu danh sách:",
+    "options": [
+     "head->next = p; p = head;",
+     "p->next = head; head = p;",
+     "p->next = head; head = p-> next;",
+     "Không có phương án nào đúng"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Nối p với đầu cũ trước khi đổi head để không mất phần còn lại."
+   },
+   {
+    "prompt": "Chọn phát biểu ĐÚNG về hàm trong các phát biểu sau :",
+    "options": [
+     "Trong C/C++ tên hàm phải là duy nhất",
+     "Hàm trong C/C++ chỉ có duy nhất 1 cách truyền tham số là truyền tham trị",
+     "Lời gọi hàm trong C++ có thể có số đối số ít hơn so với số tham số trong định nghĩa hàm",
+     "Trong C/C++ lời gọi hàm phải có số đối số đúng bằng và hợp tương ứng về kiểu so với tham số trong định nghĩa hàm."
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Có thể bỏ các đối số cuối nếu chúng có giá trị mặc định."
+   },
+   {
+    "prompt": "Cấu trúc dữ liệu có thứ tự truy cập phần tử theo kiểu: vào sau ra trước",
+    "options": [
+     "Queue",
+     "Stack",
+     "Vector",
+     "Array"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn phát biểu đúng về đa năng hoá hàm (overloading) trong C++:",
+    "options": [
+     "Các hàm dài có chứa nhiều lệnh xử lý",
+     "Một hàm chứa một hoặc nhiều hàm khác bên trong nó",
+     "Hai hoặc nhiều hàm có cùng tên nhưng khác số lượng tham số hoặc một số tham số tương ứng có kiểu dữ liệu khác nhau",
+     "Hai hoặc nhiều hàm khác tên nhưng danh sách tham số giống nhau"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Hãy chỉ ra cặp từ khoá để bắt ngoại lệ trong C++",
+    "options": [
+     "try … throw …",
+     "try … catch …",
+     "throw … catch …",
+     "try … break …"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Phát biểu nào sau đây là đúng về phong cách lập trình tốt?",
+    "options": [
+     "Hy sinh sự rõ ràng để chương trình hiệu quả hơn",
+     "Không nên sử dụng các thủ tục đệ quy cho các cấu trúc dữ liệu đệ quy",
+     "Sử dụng nhiều biến tạm, trung gian",
+     "Để máy tính thực hiện các việc nặng nhọc (vd: tính toán)"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Trong cú pháp của lambda, toán tử nào sau đây được sử dụng để bắt tất cả các biến bên ngoài truy cập bằng tham chiếu?",
+    "options": [
+     "-",
+     "*",
+     "&",
+     "&&"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn phát biểu sai: Khi định nghĩa 1 hàm với ký hiệu & ở trước tên hàm thì:",
+    "options": [
+     "Nếu là hàm định nghĩa phép toán, thì thứ tự thực hiện của phép toán đó là từ trái qua phải",
+     "Hàm trả về 1 tham chiếu",
+     "Hàm có thể đứng ở vế trái phép gán",
+     "Hàm có thể trả về tham chiếu đến một đối tượng tồn tại sau khi hàm kết thúc."
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho biết kết quả khi biên dịch và thực thi chương trình sau:\n#include <iostream>\nusing namespace std;\nint func(int a = 10, int b) {\n int c;\n c = a + b;\n return c;\n}\nint main() {\n cout << func(10);\n return 0;\n}",
+    "options": [
+     "0",
+     "20",
+     "Lỗi biên dịch chương trình",
+     "10"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Một tham số có giá trị mặc định không thể đứng trước tham số thường chưa có mặc định ở đây."
+   },
+   {
+    "prompt": "Cho biết kết quả in ra màn hình khi thực thi chương trình sau:\n#include <iostream>\nusing namespace std;\nint calc(int a, int b, int c = 1) {\n return (a * b * c);\n}\nfloat calc(float a, float b, float c = 1.0) {\n return (a / b / c);\n}\nint main(){\n int x = 5, y = 1;\n float n = 5.0, m = 2.0;\n cout << calc(x, y, 2) <<\"\\t\";\n cout << calc(n, m);\n return 0;\n}",
+    "options": [
+     "10.0 5",
+     "10 5.0",
+     "5.0 2.5",
+     "10 2.5"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Lời gọi đầu dùng phiên bản int, lời gọi sau dùng phiên bản float với c = 1."
+   },
+   {
+    "prompt": "Các kỹ thuật viết code hiệu quả là:",
+    "options": [
+     "Các kỹ thuật xây dựng thuật toán tối ưu",
+     "Các kỹ thuật khử đệ quy",
+     "Các kỹ thuật làm tăng tốc độ (hiệu quả) thực hiện chương trình",
+     "Các kỹ thuật trình bày chương trình sao cho đơn giản, rõ ràng, dễ hiểu"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Đoạn mã C++ sau in ra gì?\nconst char *s = \"Ngon Ngu Lap Trinh C++\";\ns += 8;\ncout << s;",
+    "options": [
+     "Lap Trinh C++",
+     "Ngon Ngu",
+     "Ngon Ngu Lap Trinh C++8",
+     "Ngon Ngu Lap Trinh C++"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Dịch qua tám ký tự đầu của chuỗi, kể cả hai khoảng trắng."
+   },
+   {
+    "prompt": "Trong cách đặt tên hàm sau đây, cách nào là cách nên dùng? Biết rằng hàm này có nhiệm vụ căn cứ vào khóa trong bảng băm để xóa đi một phần tử.",
+    "options": [
+     "void deletedKeys",
+     "void xoaKhoa",
+     "void xoaKey",
+     "void removeByKey"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Liệu macro nào có thể được sử dụng để phát hiện và báo ra các vi phạm trong mã nguồn của chương trình?",
+    "options": [
+     "edom",
+     "assert",
+     "extern",
+     "lbdl_min 1e-37",
+     "exception"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "#include <iostream>\nusing namespace std;\nvoid func(int x, bool state = false) {\n if (state== true ) {\n cout << \"State: true, x = \" <<x/2;\n }\n else {\n cout << \"State: false, x = \" <<x;\n }\n}\nint main() {\n func(120);\n return 0;\n}",
+    "options": [
+     "State: true, x = 60",
+     "State: false, x = 60",
+     "State: false, x = 120",
+     "State: true, x = 120"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Hỏi giá trị của x và y sau khi đoạn lệnh sau được thực hiện là gì?\nint x = 5, y = 7;\nint *p = &x;\nint &r = x;\n*p += 2;\ny += r;",
+    "options": [
+     "x = 5, y = 7",
+     "x = 7, y = 14",
+     "x = 5, y = 12",
+     "x = 7, y = 12"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "p và r cùng chỉ đến x. Sau khi tăng x lên 7, y trở thành 7 + 7."
+   },
+   {
+    "prompt": "Những điều nào sau đây là ĐÚNG với tinh chỉnh mã nguồn:",
+    "options": [
+     "Chỉ thực hiện tinh chỉnh mã nguồn sau khi đã kiểm tra và gỡ rối chương trình.",
+     "Tinh chỉnh mã nguồn liên quan đến việc thay đổi thiết kế ở phạm vi rộng.",
+     "Tinh chỉnh mã nguồn là thay đổi toàn bộ mã nguồn đã chạy thông báo theo hướng hiệu quả hơn nữa.",
+     "Không thực hiện tinh chỉnh mã nguồn sau khi đã bàn giao chương trình."
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn phát biểu ĐÚNG về hàm có tham số ngầm định trong C++",
+    "options": [
+     "Khi hàm có tham số ngầm định có prototype, thì giá trị ngầm định trong định nghĩa hàm có ý nghĩa cao hơn giá trị định nghĩa trong prototype.",
+     "Khi nạp chồng toán tử cộng hai ngôi, không được dùng đối số mặc định cho toán hạng.",
+     "Tham số ngầm định của hàm có thể nằm ở vị trí bất kỳ trong hàm có danh sách tham số nhiều hơn các tham số ngầm định.",
+     "Tất cả các phát biểu trên đều sai."
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Xét các toán tử hai ngôi thông thường. Toán tử gọi hàm operator() là một ngoại lệ."
+   },
+   {
+    "prompt": "Khi có 2 vòng lặp lồng nhau thì nên:",
+    "options": [
+     "Chuyển vòng lặp ngắn ra ngoài.",
+     "Chuyển vòng lặp dài ra ngoài, nhưng cần lưu ý tránh làm mất ưu thế của bộ nhớ cache.",
+     "Chuyển vòng lặp dài ra ngoài.",
+     "Chuyển vòng lặp ngắn ra ngoài, nhưng cần lưu ý tránh làm mất ưu thế của bộ nhớ cache."
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Các hàm quản lý bộ nhớ động trong C thuộc thư viện nào?",
+    "options": [
+     "dynamic",
+     "mem",
+     "stdio",
+     "stdlib"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn thứ tự ưu tiên đúng của các toán tử logic trong C/C++ (Từ cao -> thấp ):",
+    "options": [
+     "NOT, OR, AND",
+     "NOT, AND, OR",
+     "AND, NOT, OR",
+     "OR, NOT, AND"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Phủ định trước, sau đó đến AND rồi OR."
+   },
+   {
+    "prompt": "Mô tả nào sau đây đúng với khuôn mẫu hàm (function template) trong C++:",
+    "options": [
+     "Cho phép người lập trình xây dựng các hàm tổng quát",
+     "Cho phép người lập trình tạo chương trình theo mô-đun",
+     "Cho phép lập trình viên viết các đoạn mã cụ thể cho một vấn đề",
+     "Một tính năng không bổ sung bất kỳ sức mạnh nào cho ngôn ngữ"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Phương pháp nào không được dùng để khử đệ quy",
+    "options": [
+     "Khử đệ quy bằng vòng lặp",
+     "Khử đệ quy đuôi",
+     "Khử đệ quy bằng Stack",
+     "Khử đệ quy bằng Queue"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Khi đổi một số nguyên từ hệ thập phân sang hệ nhị phân thì người ta dùng \nphép chia liên tiếp cho 2 và lấy các số dư (là các chữ số nhị phân) theo chiều \nngược lại. Cơ chế sắp xếp này chính là cơ chế hoạt động của cấu trúc dữ liệu \nnào?",
+    "options": [
+     "Cây nhị phân",
+     "Mảng",
+     "Hàng đợi",
+     "Ngăn xếp"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Tại sao trong C++ ta không thể sử dụng \"xử lý ngoại lệ\" để hoàn toàn thay thế\ncho việc dùng assert?",
+    "options": [
+     "Vì C++ không dễ dàng gọi được các hàm try/catch/throw",
+     "Không có đáp án nào đúng",
+     "Vì C++ không hỗ trợ xử lý ngoại lệ",
+     "Vì hai cách này có mục đích khác nhau"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Statement coverage là phương pháp đo độ bao phủ kiểm thử. Statement coverage đạt 100% có nghĩa là:",
+    "options": [
+     "Toàn bộ chức năng đã được kiểm thử",
+     "Tất cả các dòng lệnh và tất cả các nhánh trong chương trình đã được kiểm tra ít nhất một lần",
+     "Tất cả các dòng lệnh trong mã nguồn đã được kiểm tra ít nhất một lần",
+     "Tất cả các nhánh trong chương trình đã được kiểm tra ít nhất một lần"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Bao phủ lệnh không bảo đảm đã đi qua mọi nhánh."
+   },
+   {
+    "prompt": "Chọn đáp án sai: Khi truy cập tới phần tử ở hàng i cột j của mảng 2 chiều M, ta có thể viết:",
+    "options": [
+     "i[M][j]",
+     "*(*(M+i)+j)",
+     "M[i][j]",
+     "j[M][i]"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "i[M] tương đương M[i]. Đổi i và j làm đổi hàng và cột."
+   },
+   {
+    "prompt": "Khuyến nghị ĐÚNG về quy tắc đặt tên phong cách lập trình tốt là:",
+    "options": [
+     "Dùng chuỗi ký tự ngẫu nhiên để đặt tên",
+     "Đặt tên có ý nghĩa để từ tên gọi có thể hiểu được vai trò của nó",
+     "Chỉ dùng các ký tự đơn để đặt tên giúp viết mã nguồn nhanh chóng",
+     "Đặt tên biến càng dài càng tốt"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho biết kết quả in ra màn hình của CT sau :\n#include <stdio.h> \nint main() { \n    int i = 10, j = 0; \n    if (i || (j = i + 10)) \n        printf(\"%d\", j); \n    return 0; \n}",
+    "options": [
+     "1",
+     "20",
+     "0",
+     "10"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Vế trái của || đã đúng nên phép gán cho j không được thực hiện."
+   },
+   {
+    "prompt": "Khi truy cập lần lượt các phần tử của mảng hai chiều kích thước 30x30, cách nào thường đem lại hiệu quả tốt hơn về tốc độ?",
+    "options": [
+     "Truy cập phần tử cuối cùng rồi giảm dần chỉ số hàng, khi đến giới hạn thì gán chỉ số cột về 29 rồi giảm chỉ số cột.",
+     "Truy cập phần tử cuối cùng rồi giảm dần chỉ số cột, khi đến giới hạn thì gán chỉ số cột về 29 rồi giảm chỉ số hàng.",
+     "Truy cập phần tử đầu tiên rồi tăng dần chỉ số hàng, khi đến giới hạn thì gán chỉ số hàng về 0 rồi tăng chỉ số cột.",
+     "Truy cập phần tử đầu tiên rồi tăng dần chỉ số cột, khi đến giới hạn thì gán chỉ số cột về 0 rồi tăng chỉ số hàng."
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Trong C và C++, các phần tử liền kề trên cùng hàng nằm liên tiếp trong bộ nhớ."
+   },
+   {
+    "prompt": "Cho khai báo nguyên mẫu hàm và các khai báo biến: float myfunct(int& a, float b); int x = 10; float y = 4.5; lệnh gọi hàm nào sau đây sẽ đúng về mặt cú pháp?",
+    "options": [
+     "y = myfunct(24, 4.5);",
+     "y = 0.5 * myfunct(x, 4.5);",
+     "myfunct(4.5, y);",
+     "y = myfunct(x + 5, y);"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Đối số truyền cho tham chiếu int& phải là một biến int có thể thay đổi."
+   },
+   {
+    "prompt": "Kết quả chương trình sau là gì\n#include <stdio.h>\nvoid swapPtr(int * px, int * py){\nint *z;\nz = px;\npx = py;\npy = z;\n}\nint main(){\n int a=15, b=21;\n swapPtr(&a,&b);\n printf(\"%d %d\",a,b);\n return 0;\n};",
+    "options": [
+     "15 21",
+     "Không có kết quả do chương trình bị lỗi",
+     "21 15",
+     "Kết quả khác"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Hai con trỏ được truyền theo giá trị. Việc đổi hai bản sao không đổi hai số nguyên."
+   },
+   {
+    "prompt": "Cho đoạn chương trình sau:\nvoid f1(int *p, int n, int k)\n{\n if(k < n) { \n // vị trí cần điền các lệnh \n }\n}\nint main() {\nint n = 4, i, m[4] ={3,6,7,4};\nf1(m,n-1,0);\n}\nBiết rằng hàm f1 có nhiệm vụ đảo chiều mảng đầu vào (ví dụ 3,6,7,4 sẽ thành \n4,7,6,3). Đoạn mã cần điền vào vị trí trống sẽ là:",
+    "options": [
+     "int temp = *(p+k-1);\n *(p+k-1) = *(p+n-1-k);\n *(p+n-1-k) = temp;\n f1(p,n-1,k+1);",
+     "int temp = *(p+k+1);\n *(p+k+1) = *(p+n-k);\n *(p+n-k) = temp;\n f1(p,n-1,k+1);",
+     "int temp = *(p+k+1);\n *(p+k+1) = *(p+n-1-k);\n *(p+n-1-k) = temp;\n f1(p,n-1,k+1);",
+     "int temp = *(p+k);\n *(p+k) = *(p+n);\n *(p+n) = temp;\n f1(p,n-1,k+1);"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Giả sử mảng arr được cấp phát động như sau: arr = new int[100]; Hãy chỉ ra đâu là câu lệnh giải phóng bộ nhớ mảng arr đúng.",
+    "options": [
+     "remove(a);",
+     "free(a);",
+     "delete a;",
+     "delete [] arr;",
+     "delete arr[] ;"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Mảng tạo bằng new[] được giải phóng bằng delete[]."
+   },
+   {
+    "prompt": "Chọn phát biểu Đúng về truyền tham chiếu khi xây dựng hàm:",
+    "options": [
+     "Các thay đổi đối với giá trị tham số trong hàm cũng ảnh hưởng đến các đối số ban đầu",
+     "Bản sao giá trị của các đối số được chuyển cho hàm để thao tác với chúng",
+     "Vị trí của biến trong bộ nhớ được chuyển cho hàm làm cho xử lý bị chậm và gây tốn kém lưu trữ",
+     "Tất cả các phương án còn lại đều đúng"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Đâu là tệp mô tả các đối tượng luồng vào ra chuẩn cin, cout, cerr và clog của C++?",
+    "options": [
+     "stdlib",
+     "iostream",
+     "stdio",
+     "fstream"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Trong những phát biểu sau về phong cách chú thích (comment), phát biểu nào \nlà SAI?",
+    "options": [
+     "Chú thích theo đoạn (paragraph), không chú thích theo dòng (line)",
+     "Chú thích của hàm cần mô tả hàm thực hiện thế nào",
+     "Không cần chú thích khi mã nguồn rõ ràng",
+     "Chú thích phải tương ứng với mã nguồn"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Các khai báo hàm nào dưới đây là hợp lệ:",
+    "options": [
+     "void MyFunc(int a = 7, float b = 2.0, int c = 5, int d)",
+     "void MyFunc(int a, float b = 2.0, int c, int d = 4)",
+     "void MyFunc(int a = 7, float b, int c = 5, int d = 4)",
+     "void MyFunc(int a, float b = 2.0, int c = 5, int d = 4)"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Với đoạn mã sau, nếu n=13 thì các phần tử được đưa vào (push) ngăn xếp S \ntheo thứ tự nào?\nwhile (n!= 0){\n R = n % 2;\n S.push(R);\n n /= 2;\n }",
+    "options": [
+     "1 , 3 , 6",
+     "1 , 1 , 0 , 1",
+     "6 , 3 , 1",
+     "1 , 0 , 1 , 1"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Các phần dư theo thứ tự là 1, 0, 1, 1."
+   },
+   {
+    "prompt": "Để viết đoạn mã thực hiện việc đọc và in ký tự đến cuối tệp, đoạn mã nào sau \nđây là đúng và có phong cách viết mã tốt?\nĐoạn mã #1:\nwhile (c = getchar() != EOF)\n putchar(c);\nĐoạn mã #2:\nwhile ((c = getchar()) != EOF)\n putchar(c);\nĐoạn mã #3:\nwhile (c = (getchar() != EOF))\n putchar(c);\nĐoạn mã #4:\nwhile (c ==(getchar() != EOF))\n putchar(c);",
+    "options": [
+     "Đoạn mã #1",
+     "Đoạn mã #2",
+     "Đoạn mã #3",
+     "Đoạn mã #4"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Cần gán giá trị getchar() cho c trước khi so sánh với EOF."
+   },
+   {
+    "prompt": "Cho biết kết quả khi biên dịch và thực thi chương trình sau:\n#include <iostream>\nusing namespace std;\nvoid calc(int a, int b, int & c){\n a = b * c;\n b = a * c;\n c = a * b;\n}\nint main(){\n int x = 2, y =3;\n calc(x, y, y);\n cout << x << \" \" << y;\n return 0;\n}",
+    "options": [
+     "2 27",
+     "2 18",
+     "2 243",
+     "2 3"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "a = 9, b = 27 và c = 243. Chỉ c tham chiếu đến y."
+   },
+   {
+    "prompt": "Kỹ thuật lính canh có thể áp dụng cho:",
+    "options": [
+     "Xâu ký tự",
+     "Cả ba phương án còn lại đều đúng",
+     "Mảng",
+     "Danh sách"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho khai báo : int M[][] ={{1,2,3},{4,5},}; Hãy lựa chọn đáp án Đúng :",
+    "options": [
+     "M là mảng 2 chiều có kích thước 2 x 3",
+     "M là mảng 2 chiều có kích thước 3 x 3",
+     "M là mảng Không xác định",
+     "Có lỗi syntax"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Cần biết số cột để tính địa chỉ của phần tử."
+   },
+   {
+    "prompt": "Chọn kết quả ĐÚNG trên màn hình sau khi thực hiện chương trình sau ;\n#include <stdio.h>\nvoid foo(int *a, int b, int &c) {\n a+=1;\n b+=6;\n c+=7;\n}\n int main() {\n int a=5,b=6,c=7;\n foo(&b,c,a);\n printf(\"%d %d %d\",a,b,c);\n}",
+    "options": [
+     "12 6 7",
+     "Chương trình có lỗi",
+     "10 6 14",
+     "5 6 14"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Chỉ c là tham chiếu đến biến a của hàm gọi. Đã thay phép tăng con trỏ vượt biên trong bản gốc bằng phép tăng một bước hợp lệ."
+   },
+   {
+    "prompt": "Giả sử bạn cần cấp phát động cho một mảng arr có kích thước mxn với m hàng \nvà n cột. Hãy chọn đoạn chương trình thực hiện đúng việc cấp phát trong các \nđoạn chương trình sau đây.\nSelect one:",
+    "options": [
+     "int **arr;\narr = new int**[n];\nfor (int i = 0; i< n; i++)\narr[i] = new int*[m];",
+     "int *arr;\narr = new int[n];\nfor (int i = 0; i< m; i++)\narr[i] = new int[m];",
+     "int **arr;\narr = new int*[m];\nfor (int i = 0; i< m; i++)\narr[i] = new int [n];",
+     "int **arr;\narr = new int*[n];\nfor (int i = 0; i< m; i++)\narr[i] = new int[m];",
+     "int *arr;\narr = new int[m];\nfor (int i = 0; i< n; i++)\narr[i] = new int[n];"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Ghép Pascal, Java, Prolog, Lisp với mô thức lập trình tiêu biểu tương ứng.",
+    "options": [
+     "Logic, hướng đối tượng, mệnh lệnh, hàm",
+     "Mệnh lệnh, hướng đối tượng, logic, hàm",
+     "Mệnh lệnh, logic, hướng đối tượng, hàm",
+     "Hàm, hướng đối tượng, logic, mệnh lệnh"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Hai lần in x sau cho kết quả gì?\nint x=0;\nvoid myfunct(){int x=5;}\nint main(){\n  myfunct(); cout<<x<<\" \"; x++;\n  myfunct(); cout<<x;\n}",
+    "options": [
+     "0 1",
+     "5 5",
+     "5 6",
+     "0 5"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "x cục bộ trong myfunct không làm thay đổi x toàn cục."
+   },
+   {
+    "prompt": "Khái quát hóa hàm (function template) cho phép điều gì?",
+    "options": [
+     "Định nghĩa các hàm chỉ khác tên mà có cùng kiểu",
+     "Dùng một định nghĩa tổng quát cho các hàm cùng thao tác trên các kiểu khác nhau",
+     "Chỉ định nghĩa nhiều hàm trùng tên với danh sách tham số khác nhau",
+     "Chỉ thay đổi kiểu trả về trong khi giữ nguyên mọi kiểu tham số"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Khi đọc kết quả của process(), điều gì xảy ra trong C++?\ndouble &process(){\n  double y=30.6; double &x=y;\n  y+=6; return x;\n}\nint main(){double x=process(); cout<<x;}",
+    "options": [
+     "36.6",
+     "30.6",
+     "0.0",
+     "Không có kết quả xác định"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Hàm trả về tham chiếu tới biến cục bộ đã hết thời gian sống. Việc đọc qua tham chiếu này có hành vi không xác định."
+   },
+   {
+    "prompt": "Các loại lỗi thường gặp trong quá trình lập trình là gì?",
+    "options": [
+     "Lỗi cú pháp",
+     "Lỗi khi chạy chương trình",
+     "Lỗi logic",
+     "Lỗi do dùng tên biến dài"
+    ],
+    "multi": true,
+    "answer": "0,1,2",
+    "explanation": ""
+   },
+   {
+    "prompt": "Trong mô hình bộ nhớ thông thường, biến tự động cục bộ của hàm thường được cấp phát ở đâu?",
+    "options": [
+     "Stack",
+     "Heap",
+     "Vùng mã lệnh",
+     "Vùng dữ liệu tĩnh"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Đoạn lệnh sau cho kết quả gì?\nvoid ktra(int *a, int *b, int c){\n  *((*a+1 == 1) ? b : a) = *a ? *b : c;\n}\nint a=1, b=2, c=0;\nktra(&c, &a, b);\nprintf(\"%d %d %d\", a, b, c);",
+    "options": [
+     "1 2 0",
+     "1 1 0",
+     "2 2 0",
+     "0 0 0"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "*a trong hàm bằng 0 nên đích là biến a của hàm gọi và giá trị gán là 2."
+   }
+  ]
+ },
+ "kt2": {
+  "title": "Cuối kỳ 2021.1",
+  "subject": "Kỹ thuật lập trình",
+  "code": "IT3040",
+  "minutes": 60,
+  "source": "Trắc nghiệm biên tập từ đề gốc · Đáp án tham khảo",
+  "questions": [
+   {
+    "prompt": "Mô tả nào sau đây đúng với khuôn mẫu hàm (function template) trong C++:",
+    "options": [
+     "Cho phép người lập trình xây dựng các hàm tổng quát",
+     "Cho phép người lập trình tạo chương trình theo mô-đun",
+     "Cho phép lập trình viên viết các đoạn mã cụ thể cho một vấn đề",
+     "Một tính năng không bổ sung bất kỳ sức mạnh nào cho ngôn ngữ"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho một danh sách móc nối với các phần tử trong danh sách có kiểu S1 được \nđịnh nghĩa như sau:\nstruct S1{int info; struct S1 *next;} *head;\nBiết con trỏ head lưu địa chỉ của phần tử đầu tiên trong danh sách. Nhóm câu \nlệnh nào sau đây thêm một phần tử mới p vào đầu danh sách:",
+    "options": [
+     "head->next = p; p = head;",
+     "p->next = head; head = p;",
+     "p->next = head; head = p-> next;",
+     "Không có phương án nào đúng"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Nối p với đầu cũ trước khi đổi head để không mất phần còn lại."
+   },
+   {
+    "prompt": "Khi đổi một số nguyên từ hệ thập phân sang hệ nhị phân thì người ta dùng \nphép chia liên tiếp cho 2 và lấy các số dư (là các chữ số nhị phân) theo chiều \nngược lại. Cơ chế sắp xếp này chính là cơ chế hoạt động của cấu trúc dữ liệu \nnào?",
+    "options": [
+     "Cây nhị phân",
+     "Mảng",
+     "Hàng đợi",
+     "Ngăn xếp"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn phát biểu sai: Khi định nghĩa 1 hàm với ký hiệu & ở trước tên hàm thì:",
+    "options": [
+     "Nếu là hàm định nghĩa phép toán, thì thứ tự thực hiện của phép toán đó là từ trái qua phải",
+     "Hàm trả về 1 tham chiếu",
+     "Hàm có thể đứng ở vế trái phép gán",
+     "Hàm có thể trả về tham chiếu đến một đối tượng tồn tại sau khi hàm kết thúc."
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Các hàm quản lý bộ nhớ động trong C thuộc thư viện nào?",
+    "options": [
+     "dynamic",
+     "mem",
+     "stdio",
+     "stdlib"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn đáp án SAI : trong C++, vế trái của phép gán có thể là :",
+    "options": [
+     "Một mảng",
+     "Một biểu thức",
+     "Một biến",
+     "Một Hàm"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Một biến được gọi là một biến cục bộ nếu:",
+    "options": [
+     "Nó được khai báo bên trong các hàm ngoại trừ hàm main().",
+     "Nó được khai báo bên trong hàm main().",
+     "Nó được khai báo bên ngoài các hàm kể cả hàm main().",
+     "Nó được khai báo bên trong các hàm kể cả hàm main()."
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho khai báo int M[][] = {1,2,3};",
+    "options": [
+     "M là mảng hai chiều có kích thước 1x3 và giá trị các phần tử tương ứng là 1,2,3",
+     "Có lỗi syntax vì trình dịch không xác định được kích thước mảng",
+     "M là mảng hai chiều có kích thước 3x1 và giá trị các phần tử tương ứng là 1,2,3",
+     "M là mảng một chiều có kích thước = 3 và giá trị các phần tử tương ứng là 1,2 và 3"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Không thể bỏ trống kích thước thứ hai của mảng hai chiều này."
+   },
+   {
+    "prompt": "Khuyến nghị ĐÚNG về quy tắc đặt tên phong cách lập trình tốt là:",
+    "options": [
+     "Dùng chuỗi ký tự ngẫu nhiên để đặt tên",
+     "Đặt tên có ý nghĩa để từ tên gọi có thể hiểu được vai trò của nó",
+     "Chỉ dùng các ký tự đơn để đặt tên giúp viết mã nguồn nhanh chóng",
+     "Đặt tên biến càng dài càng tốt"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Hỏi giá trị của x và y sau khi đoạn lệnh sau được thực hiện là gì?\nint x = 5, y = 7;\nint *p = &x;\nint &r = x;\n*p += 2;\ny += r;",
+    "options": [
+     "x = 5, y = 7",
+     "x = 7, y = 14",
+     "x = 5, y = 12",
+     "x = 7, y = 12"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "p và r cùng chỉ đến x. Sau khi tăng x lên 7, y trở thành 7 + 7."
+   },
+   {
+    "prompt": "Cho khai báo : int M[][] ={{1,2,3},{4,5},}; Hãy lựa chọn đáp án Đúng :",
+    "options": [
+     "M là mảng 2 chiều có kích thước 2 x 3",
+     "M là mảng 2 chiều có kích thước 3 x 3",
+     "M là mảng Không xác định",
+     "Có lỗi syntax"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Cần biết số cột để tính địa chỉ của phần tử."
+   },
+   {
+    "prompt": "Xét đoạn chương trình sau:\nvoid superWriteVertical(int number){\n if (number < 0) {\n cout << \"-\";\n superWriteVertical(-number);\n } else if (number < 10)\n cout << number;\n else {\n superWriteVertical(number / 10);\n cout << number % 10;\n }\n}\nHỏi giá trị nào của biến number được tính toán trực tiếp như trường hợp cơ sở \n(neo đệ quy)?",
+    "options": [
+     "number < 0",
+     "number < 10",
+     "number >10",
+     "number >= 0 && number < 10"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn phát biểu sai: Khi đa năng hoá toán tử cộng hai ngôi (overloading operator)",
+    "options": [
+     "Có thể dùng tham số có giá trị ngầm định",
+     "Không được định nghĩa các toán tử mới: ví dụ @, $",
+     "Không được định nghĩa toán tử điều kiện ( ?: )",
+     "Phải có ít nhất 1 tham số (toán hạng) thuộc kiểu dữ liệu do người dùng định nghĩa"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Trong các loại sau đây, loại nào không phải là đệ quy trực tiếp",
+    "options": [
+     "Đệ quy nhị phân",
+     "Đệ quy tuyến tính",
+     "Đệ quy phi tuyến",
+     "Đệ quy tương hỗ"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Trường hợp nào nên dùng vector thay vì dùng deque?",
+    "options": [
+     "Không có đáp án nào đúng",
+     "Cần chèn vào phần tử ở giữa của danh sách",
+     "Cần chèn ở đầu theo kiểu FIFO",
+     "Cần chèn ở cả hai phía của danh sách"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Deque hỗ trợ thêm ở cả hai đầu. Chèn giữa không phải ưu thế của vector."
+   },
+   {
+    "prompt": "Chọn kết quả ĐÚNG trên màn hình sau khi thực hiện chương trình sau ;\n#include <stdio.h>\nvoid foo(int *a, int b, int &c) {\n a+=1;\n b+=6;\n c+=7;\n}\n int main() {\n int a=5,b=6,c=7;\n foo(&b,c,a);\n printf(\"%d %d %d\",a,b,c);\n}",
+    "options": [
+     "12 6 7",
+     "Chương trình có lỗi",
+     "10 6 14",
+     "5 6 14"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Chỉ c là tham chiếu đến biến a của hàm gọi. Đã thay phép tăng con trỏ vượt biên trong bản gốc bằng phép tăng một bước hợp lệ."
+   },
+   {
+    "prompt": "Cho đoạn mã định nghĩa cấu trúc Box như sau. (*)\ntypedef struct { int capacity;} Box;\nĐâu là lựa chọn chính xác để định nghĩa toán tử + cho hai đối tượng Box?",
+    "options": [
+     "Box operator + (Box b1,Box b2) {\n Box tmp;\n tmp. capacity = b1. capacity + b2. capacity;\n return tmp;\n }",
+     "Box operator + (Box b1,Box b2) {\n return b1. capacity + b2. capacity; \n }",
+     "Toán tử + không được đa năng hoá.",
+     "void operator + (Box b1,Box b2) {\n Box tmp;\n tmp. capacity = b1. capacity + b2. capacity;\n }"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn đáp án sai: Khi truy cập tới phần tử ở hàng i cột j của mảng 2 chiều M, ta có thể viết:",
+    "options": [
+     "i[M][j]",
+     "*(*(M+i)+j)",
+     "M[i][j]",
+     "j[M][i]"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "i[M] tương đương M[i]. Đổi i và j làm đổi hàng và cột."
+   },
+   {
+    "prompt": "Những điều nào sau đây là ĐÚNG với tinh chỉnh mã nguồn:",
+    "options": [
+     "Chỉ thực hiện tinh chỉnh mã nguồn sau khi đã kiểm tra và gỡ rối chương trình.",
+     "Tinh chỉnh mã nguồn liên quan đến việc thay đổi thiết kế ở phạm vi rộng.",
+     "Tinh chỉnh mã nguồn là thay đổi toàn bộ mã nguồn đã chạy thông báo theo hướng hiệu quả hơn nữa.",
+     "Không thực hiện tinh chỉnh mã nguồn sau khi đã bàn giao chương trình."
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn phát biểu ĐÚNG về hàm trong các phát biểu sau :",
+    "options": [
+     "Trong C/C++ tên hàm phải là duy nhất",
+     "Hàm trong C/C++ chỉ có duy nhất 1 cách truyền tham số là truyền tham trị",
+     "Lời gọi hàm trong C++ có thể có số đối số ít hơn so với số tham số trong định nghĩa hàm",
+     "Trong C/C++ lời gọi hàm phải có số đối số đúng bằng và hợp tương ứng về kiểu so với tham số trong định nghĩa hàm."
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Có thể bỏ các đối số cuối nếu chúng có giá trị mặc định."
+   },
+   {
+    "prompt": "Kỹ thuật lính canh có thể áp dụng cho:",
+    "options": [
+     "Xâu ký tự",
+     "Cả ba phương án còn lại đều đúng",
+     "Mảng",
+     "Danh sách"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho mảng 2 chiều matrix kiểu float gồm 10000 hàng và 3 cột cùng đoạn code \nsau:\nsum = 0.0;\nfor (int c = 0; c<3; c++)\nfor (int r = 0; r < 10000; r++) \nsum += matrix[r][c];\nHãy chọn giải pháp tinh chỉnh ĐÚNG và TỐI ƯU NHẤT trong các giải pháp sau",
+    "options": [
+     "float *p = & matrix[0][0]; \nsum = 0.0;\nfor (int i=0; i<30000; i++) sum += *(p+i);",
+     "sum = 0.0;\nfor (int r = 0; r < 10000; r++) \nfor (int c = 0; c<3; c++)\nsum += matrix[r][c];",
+     "Giữ nguyên giải pháp ban đầu vì đã áp dụng kỹ thuật \"Đưa các vòng lặp lớn \nvào trong\"",
+     "sum = 0.0;\nfor (int i=0; i<30000; i++) sum += *(matrix+i);"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Vòng lặp trong duyệt theo cột của từng hàng nên truy cập các phần tử liên tiếp."
+   },
+   {
+    "prompt": "Giá trị các phần tử của mảng A sau khi thực hiện đoạn lệnh dưới đây là:\nint A[] = {2, 5, 6, 1};\nint *p = A; \n*p++; *p+=2;\np += 2; *p+=2;",
+    "options": [
+     "5, 5, 8, 1",
+     "3, 7, 6, 3",
+     "2, 5, 6, 3",
+     "2, 7, 6, 3"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Trong cú pháp của lambda, toán tử nào sau đây được sử dụng để bắt tất cả các biến bên ngoài truy cập bằng tham chiếu?",
+    "options": [
+     "-",
+     "*",
+     "&",
+     "&&"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Khi truy cập lần lượt các phần tử của mảng hai chiều kích thước 30x30, cách nào thường đem lại hiệu quả tốt hơn về tốc độ?",
+    "options": [
+     "Truy cập phần tử cuối cùng rồi giảm dần chỉ số hàng, khi đến giới hạn thì gán chỉ số cột về 29 rồi giảm chỉ số cột.",
+     "Truy cập phần tử cuối cùng rồi giảm dần chỉ số cột, khi đến giới hạn thì gán chỉ số cột về 29 rồi giảm chỉ số hàng.",
+     "Truy cập phần tử đầu tiên rồi tăng dần chỉ số hàng, khi đến giới hạn thì gán chỉ số hàng về 0 rồi tăng chỉ số cột.",
+     "Truy cập phần tử đầu tiên rồi tăng dần chỉ số cột, khi đến giới hạn thì gán chỉ số cột về 0 rồi tăng chỉ số hàng."
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Trong C và C++, các phần tử liền kề trên cùng hàng nằm liên tiếp trong bộ nhớ."
+   },
+   {
+    "prompt": "Phát biểu nào sau về kỹ thuật Assertion là SAI?",
+    "options": [
+     "Assertion là một macro hay một chương trình con dùng trong quá trình phát triển ứng dụng, cho phép chương trình tự kiểm tra khi chạy.",
+     "Assertion có thể dùng để kiểm tra giả thiết được đưa ra trong code và loại bỏ những điều kiện không mong đợi.",
+     "Assertion là một kỹ thuật sử dụng trong lập trình phòng ngừa.",
+     "Assertion là kỹ thuật để phát hiện các lỗi liên quan tới bộ nhớ trong chương trình"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Kết quả chương trình sau là gì\n#include <stdio.h>\nvoid swapPtr(int * px, int * py){\nint *z;\nz = px;\npx = py;\npy = z;\n}\nint main(){\n int a=15, b=21;\n swapPtr(&a,&b);\n printf(\"%d %d\",a,b);\n return 0;\n};",
+    "options": [
+     "15 21",
+     "Không có kết quả do chương trình bị lỗi",
+     "21 15",
+     "Kết quả khác"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Hai con trỏ được truyền theo giá trị. Việc đổi hai bản sao không đổi hai số nguyên."
+   },
+   {
+    "prompt": "Cấu trúc dữ liệu có thứ tự truy cập phần tử theo kiểu: vào sau ra trước",
+    "options": [
+     "Queue",
+     "Stack",
+     "Vector",
+     "Array"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn kết quả đúng trên màn hình \n#include <stdio.h>\ninline int vd(int x, int y){\nstatic int a = 10;\nreturn (x > a || y) ? x - a + y++ : x + y;\n}\nint main(){\nint m = 5, n = 8;\nprintf(\"%d\",vd(m,n));\n}",
+    "options": [
+     "Chương trình có lỗi",
+     "13",
+     "9",
+     "3"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "y khác 0 nên chọn nhánh đầu. Hậu tố ++ dùng giá trị cũ 8, kết quả là 5 - 10 + 8 = 3."
+   },
+   {
+    "prompt": "Cho biết kết quả hiển thị ra màn hình sau khi thực hiện chương trình sau:\n#include<iostream>\nusing namespace std;\nvoid myprint(int a){cout<<a<<\" \";}\nvoid myprint(int a, int b = 5){cout<<a<<\" \"<<b;}\nint main(){\nmyprint(5);\nreturn 0;\n}",
+    "options": [
+     "5 5",
+     "5 5 5",
+     "5",
+     "Chương trình bị lỗi"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Cả hai hàm đều khớp chính xác với một đối số int, nên lời gọi mơ hồ."
+   },
+   {
+    "prompt": "Kết quả của chương trình sau là gì:\n#include <stdio.h>\nint main()\n{ \nint i,j;\nfor (i=1;i<4;i++)\nj=i;\nprintf(\"\\n%3d\",j);\nreturn 0; \n }",
+    "options": [
+     "4",
+     "3",
+     "1 2 3 4",
+     "Kết quả khác"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Chỉ j = i thuộc thân vòng lặp. Giá trị cuối của j là 3."
+   },
+   {
+    "prompt": "Phát biểu nào dưới đây là chính xác về phong cách lập trình:",
+    "options": [
+     "Phong cách lập trình tốt giúp chương trình rõ ràng, đơn giản, dễ đọc , dễ hiểu",
+     "Phong cách lập trình chỉ áp dụng cho ngôn ngữ lập trình C++ và Java",
+     "Phong cách lập trình giúp tăng tốc độ thực thi của chương trình",
+     "Phong cách lập trình chỉ bao gồm quy tắc liên quan đến các chú thích của mã nguồn"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Các mô tả nào sau đây đúng với hàm và cơ chế truyền tham số trong C++:",
+    "options": [
+     "Có thể sử dụng cơ chế truyền tham trị hoặc tham chiếu",
+     "Chỉ có thể sử dụng cơ chế truyền tham trị (kể cả dùng địa chỉ)",
+     "Tên hàm không phải là duy nhất",
+     "Tên hàm phải là duy nhất"
+    ],
+    "multi": true,
+    "answer": "0,2",
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho biết kết quả in ra màn hình của CT sau :\n#include <stdio.h> \nint main() { \n    int i = 10, j = 0; \n    if (i || (j = i + 10)) \n        printf(\"%d\", j); \n    return 0; \n}",
+    "options": [
+     "1",
+     "20",
+     "0",
+     "10"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Vế trái của || đã đúng nên phép gán cho j không được thực hiện."
+   },
+   {
+    "prompt": "Đoạn mã C++ sau in ra gì?\nconst char *s = \"Ngon Ngu Lap Trinh C++\";\ns += 8;\ncout << s;",
+    "options": [
+     "Lap Trinh C++",
+     "Ngon Ngu",
+     "Ngon Ngu Lap Trinh C++8",
+     "Ngon Ngu Lap Trinh C++"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Dịch qua tám ký tự đầu của chuỗi, kể cả hai khoảng trắng."
+   },
+   {
+    "prompt": "Chọn thứ tự ưu tiên đúng của các toán tử logic trong C/C++ (Từ cao -> thấp ):",
+    "options": [
+     "NOT, OR, AND",
+     "NOT, AND, OR",
+     "AND, NOT, OR",
+     "OR, NOT, AND"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Phủ định trước, sau đó đến AND rồi OR."
+   },
+   {
+    "prompt": "Statement coverage là phương pháp đo độ bao phủ kiểm thử. Statement coverage đạt 100% có nghĩa là:",
+    "options": [
+     "Toàn bộ chức năng đã được kiểm thử",
+     "Tất cả các dòng lệnh và tất cả các nhánh trong chương trình đã được kiểm tra ít nhất một lần",
+     "Tất cả các dòng lệnh trong mã nguồn đã được kiểm tra ít nhất một lần",
+     "Tất cả các nhánh trong chương trình đã được kiểm tra ít nhất một lần"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Bao phủ lệnh không bảo đảm đã đi qua mọi nhánh."
+   },
+   {
+    "prompt": "Hãy chỉ ra cặp từ khoá để bắt ngoại lệ trong C++",
+    "options": [
+     "try … throw …",
+     "try … catch …",
+     "throw … catch …",
+     "try … break …"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Đoạn lệnh sau cho kết quả gì?\nvoid ktra(int *a, int *b, int c){\n  *((*a+1 == 1) ? b : a) = *a ? *b : c;\n}\nint a=1, b=2, c=0;\nktra(&c, &a, b);\nprintf(\"%d %d %d\", a, b, c);",
+    "options": [
+     "1 2 0",
+     "1 1 0",
+     "2 2 0",
+     "0 0 0"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "*a trong hàm bằng 0 nên đích là biến a của hàm gọi và giá trị gán là 2."
+   },
+   {
+    "prompt": "Cho hai khai báo sau. Khi so sánh địa chỉ của phần tử đầu tiên, biểu thức nào đúng?\nchar s1[6]={'H','a','n','o','i'}, s2[6]=\"Hanoi\";",
+    "options": [
+     "s1 == s2",
+     "s1 != s2",
+     "Hai mảng có nội dung khác nhau",
+     "Lỗi khai báo"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Hai vùng nhớ khác nhau dù hai chuỗi có cùng nội dung."
+   }
+  ]
+ },
+ "kt1": {
+  "title": "Cuối kỳ 2020.2",
+  "subject": "Kỹ thuật lập trình",
+  "code": "IT3040",
+  "minutes": 60,
+  "source": "Trắc nghiệm biên tập từ đề gốc · Đáp án tham khảo",
+  "questions": [
+   {
+    "prompt": "Đoạn mã sau in ra giá trị nào?\nint a=40,b=4;\nwhile(a!=b){\n  if(a>b) a-=b; else b-=a;\n}\ncout << a;",
+    "options": [
+     "0",
+     "4",
+     "10",
+     "40"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Mỗi phép trừ giữ nguyên ước chung lớn nhất. Khi hai số bằng nhau, chúng đều bằng 4."
+   },
+   {
+    "prompt": "Một chương trình kiểm tra dấu ngoặc dùng ngăn xếp. Gặp dấu mở thì đẩy vào, gặp dấu đóng thì kiểm tra và lấy ra dấu mở tương ứng. Chương trình trả về đúng khi hết chuỗi mà không kiểm tra ngăn xếp còn rỗng hay không. Trường hợp nào bị kết luận sai?",
+    "options": [
+     "()",
+     "()[]",
+     "(()",
+     "())"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Dấu mở đầu tiên không có dấu đóng tương ứng."
+   },
+   {
+    "prompt": "Chọn đáp án sai: Khi truy cập tới phần tử ở hàng i cột j của mảng 2 chiều M, ta có thể viết:",
+    "options": [
+     "i[M][j]",
+     "*(*(M+i)+j)",
+     "M[i][j]",
+     "j[M][i]"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "i[M] tương đương M[i]. Đổi i và j làm đổi hàng và cột."
+   },
+   {
+    "prompt": "Chọn đáp án SAI : trong C++, vế trái của phép gán có thể là :",
+    "options": [
+     "Một mảng",
+     "Một biểu thức",
+     "Một biến",
+     "Một Hàm"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Biểu thức lambda trong C++ dùng để làm gì?",
+    "options": [
+     "Khai báo kiểu dữ liệu",
+     "Tạo một đối tượng hàm vô danh",
+     "Tạo một hằng số tiền xử lý",
+     "Giải phóng bộ nhớ"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Tên biến nào mô tả rõ số nguyên thứ nhất theo phong cách đặt tên tiếng Anh camelCase?",
+    "options": [
+     "int firstNumber;",
+     "int x;",
+     "int soThuNhat;",
+     "int First_Number;"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Thứ tự lấy phần tử ra của stack và queue lần lượt là gì?",
+    "options": [
+     "FIFO và FIFO",
+     "FIFO và LIFO",
+     "LIFO và LIFO",
+     "LIFO và FIFO"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Độ phức tạp thời gian trong trường hợp xấu nhất khi chèn hoặc xóa một phần tử ở giữa vector có n phần tử là gì?",
+    "options": [
+     "O(1)",
+     "O(log n)",
+     "O(n)",
+     "O(n²)"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Có thể phải dịch chuyển cả dãy phần tử phía sau."
+   },
+   {
+    "prompt": "Khi cấp phát mảng hai chiều động bằng cách cấp phát riêng từng hàng qua int **, điều gì đúng?",
+    "options": [
+     "Mọi hàng bắt buộc nằm liên tiếp",
+     "Các hàng không nhất thiết liền nhau trong bộ nhớ",
+     "Chỉ có thể tạo ma trận vuông",
+     "Chỉ cần giải phóng mảng con trỏ"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Đoạn mã sau in ra gì?\nint x=5,y=10,*p,*q;\np=q=&x;\n*p=*q=y;\ncout << x << \" \" << y;",
+    "options": [
+     "10 10",
+     "5 10",
+     "10 5",
+     "5 5"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Với các giá trị biến thực lúc chạy, phép tính nào thường tốn nhiều thời gian nhất?",
+    "options": [
+     "Cộng",
+     "Trừ",
+     "Nhân",
+     "Tính hàm lượng giác"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Đoạn mã sau in ra gì?\nvoid ktra(int *a,int *b,int c){\n  *((*a+1==1)?b:a)=*a?*b:c;\n}\nint a=1,b=2,c=0;\nktra(&b,&c,a);\nprintf(\"%d %d %d\",a,b,c);",
+    "options": [
+     "1 2 0",
+     "1 0 0",
+     "2 2 0",
+     "0 0 0"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Trong hàm, *a bằng 2 nên giá trị *b là 0 được ghi vào biến b của hàm gọi."
+   },
+   {
+    "prompt": "Tệp tiêu đề nào trong C định nghĩa macro assert?",
+    "options": [
+     "assert.h",
+     "stdlib.h",
+     "stdio.h",
+     "math.h"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Kiểu trả về nào cho phép lời gọi f() ở vế trái phép gán f() = 10 trong C++?",
+    "options": [
+     "int",
+     "const int&",
+     "int& trỏ tới một biến còn tồn tại",
+     "void"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cách bắt biến nào của lambda cho phép truy cập X theo tham chiếu và Y theo giá trị?",
+    "options": [
+     "[X, &Y]",
+     "[&X, Y]",
+     "[&X, &Y]",
+     "[X, Y]"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   }
+  ]
+ },
+ "kt6": {
+  "title": "Giữa kỳ thầy Vượng",
+  "subject": "Kỹ thuật lập trình",
+  "code": "IT3040",
+  "minutes": 60,
+  "source": "Trắc nghiệm biên tập từ đề gốc · Đáp án tham khảo",
+  "questions": [
+   {
+    "prompt": "Khi dùng tên một hàm tự do không nạp chồng trong biểu thức gán cho con trỏ hàm phù hợp, điều gì xảy ra?",
+    "options": [
+     "Hàm được gọi ngay",
+     "Tên hàm được chuyển thành con trỏ tới hàm",
+     "Chỉ C mới cho phép",
+     "Trình biên dịch luôn báo lỗi"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Đoạn mã C++ sau in gì?\nint x=1,y=2;\nauto func=[&,y](int a){x+=y++ + a;};\nfunc(10); cout<<x<<\",\"<<y;",
+    "options": [
+     "12,2",
+     "Lỗi biên dịch",
+     "13,3",
+     "Không xác định",
+     "13,2"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "y được bắt theo giá trị và lambda không có mutable nên không được tăng bản sao của y."
+   },
+   {
+    "prompt": "Kết quả đoạn mã sau là gì?\nvoid for_each(int *arr,int n,void (*func)(int&)){\n  for(int i=0;i<n;i++)func(*(arr+i));\n}\nint main(){\n  int arr[]={1,2,3,4,5}; int *p=arr;\n  for_each(arr,5,[](int &a){a+=10;});\n  for(int i=0;i<5;i++)cout<<*p++<<\" \";\n}",
+    "options": [
+     "2 3 4 5 6",
+     "Lỗi biên dịch",
+     "11 12 13 14 15",
+     "12 13 14 15 16",
+     "1 2 3 4 5"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Tham số int& cho phép cập nhật từng phần tử gốc."
+   },
+   {
+    "prompt": "Tính p1 và p2 sau hai phép cộng. Giả sử chuyển số thực sang int bằng cách bỏ phần thập phân.\nstruct PS { int Tu, Mau; };\nPS operator+=(PS &p1,PS p2){\n  p1.Tu=p1.Tu*p2.Mau+p2.Tu*p1.Mau;\n  p1.Mau*=p2.Mau; return p1;\n}\ntemplate<typename T> PS operator+=(PS &p1,T p2){\n  p1.Tu+=p2*p1.Mau; return p1;\n}\nPS p1={3,4},p2={2,3}; float x=2.6;\np1+=p2; p2+=x;",
+    "options": [
+     "17/12 và 9/3",
+     "Lỗi biên dịch",
+     "17/12 và 9.8/3",
+     "17/12 và 8/3",
+     "17/12 và 10/3"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Tử số p1 là 3×3 + 2×4 = 17. Tử số p2 kiểu int nhận phần nguyên của 2 + 2.6×3."
+   },
+   {
+    "prompt": "Chương trình C sau in ra ký tự nào?\nint x=8;\nprintf(\"%c\",(x>=5)?(x>=7)?(x>=9)?'A':'B':'C':'D');",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "Chương trình có lỗi"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Các khai báo hàm nào dưới đây là hợp lệ:",
+    "options": [
+     "void MyFunc(int a = 7, float b = 2.0, int c = 5, int d)",
+     "void MyFunc(int a, float b = 2.0, int c, int d = 4)",
+     "void MyFunc(int a = 7, float b, int c = 5, int d = 4)",
+     "void MyFunc(int a, float b = 2.0, int c = 5, int d = 4)"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Với các biểu thức thông thường không nạp chồng toán tử phẩy, vòng lặp for(bt1,bt2;bt3,bt4;bt5) bt6; tương đương với lệnh nào?",
+    "options": [
+     "Sai cú pháp",
+     "for(bt1,bt2;bt3;bt4,bt5) bt6;",
+     "for(bt1,bt2,bt3;bt4;bt5,bt3) bt6;",
+     "for(bt1,bt2,bt3;bt4;bt5) bt6;"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "bt3 chạy trước mỗi lần đánh giá bt4. Chỉ bt4 quyết định tiếp tục hay dừng."
+   },
+   {
+    "prompt": "Theo C++17, đoạn mã sau có kết quả nào?\nint a=9,b=13;\nint *p=&a,*q=&b;\n++a = ~a + ~~b;\np--;\n*p -= a + ~2;\ncout<<a<<\",\"<<b;",
+    "options": [
+     "1,14",
+     "Không có kết quả xác định",
+     "2,13",
+     "1,13",
+     "2,14"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "p trỏ tới một biến đơn. Dịch p về trước biến đó vượt giới hạn cho phép. Không được giả định a và b nằm liền nhau theo một thứ tự cố định."
+   },
+   {
+    "prompt": "Các phần tử của A sau đoạn mã sau là gì?\nint A[]={2,4,6,8,10};\nint *p=A+1; *p++; *p+=3; p+=2; *p+=1;",
+    "options": [
+     "2,7,8,9,11",
+     "Chương trình có lỗi",
+     "5,6,7,8,11",
+     "2,4,7,10,14",
+     "2,4,9,8,11"
+    ],
+    "multi": false,
+    "answer": 4,
+    "explanation": "*p++ dịch p sang phần tử tiếp theo. Hai phép cộng tác động lên A[2] và A[4]."
+   },
+   {
+    "prompt": "Đoạn mã C++ sau in gì?\nint x=5,y=10;\nauto func=[x,&y](int &a){x+=y++ + ++a;};\nfunc(x); cout<<x<<\",\"<<y;",
+    "options": [
+     "6,12",
+     "Lỗi biên dịch",
+     "5,11",
+     "Không xác định",
+     "6,11"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Bản sao x trong lambda không được phép thay đổi."
+   },
+   {
+    "prompt": "Dòng kết quả cuối cùng khi chạy chương trình C++ sau là gì?\ntemplate<typename T> T maxval(T x,T y){\n  static int count=0;\n  cout<<++count<<\",\";\n  return x>y?x:y;\n}\nint main(){\n  cout<<maxval(3,7)<<endl;\n  cout<<maxval(6.34,18.523)<<endl;\n  cout<<maxval(16.34,28.523)<<endl;\n  cout<<maxval('a','6')<<endl;\n  cout<<maxval(5.2,4.5)<<endl;\n}",
+    "options": [
+     "5.2",
+     "Lỗi biên dịch",
+     "5,5.2",
+     "Không xác định",
+     "3,5.2"
+    ],
+    "multi": false,
+    "answer": 4,
+    "explanation": "Mỗi kiểu T có một biến đếm static riêng. Các lời gọi với double ở dòng kết quả 2, 3 và 5 có bộ đếm lần lượt là 1, 2 và 3."
+   },
+   {
+    "prompt": "Theo C++17, đoạn mã sau có kết quả nào?\nint a=10,b=15;\nint *p=&a,*q=&b;\n*p-- += b ^ ~++a;\n*p += 2;\ncout<<a<<\",\"<<b;",
+    "options": [
+     "6,15",
+     "Không có kết quả xác định",
+     "8,15",
+     "8,17",
+     "6,17"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "p trỏ tới một biến đơn. Dịch p về trước biến đó vượt giới hạn cho phép. Không được giả định a và b nằm liền nhau theo một thứ tự cố định."
+   },
+   {
+    "prompt": "Trên hệ little-endian dùng float IEEE 754 đơn chính xác 32 bit, đoạn mã sau in gì?\nfloat x=2.5f;\nunsigned char *p=(unsigned char *)&x;\nprintf(\"%d\",*(p+2));",
+    "options": [
+     "0",
+     "64",
+     "32",
+     "Không xác định"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Đã ghi rõ phép ép kiểu và kiến trúc. 2.5f là 0x40200000, thứ tự byte trong bộ nhớ là 00 00 20 40. Byte thứ ba bằng 32."
+   },
+   {
+    "prompt": "Theo chuẩn C, kết quả của đoạn mã sau là gì?\nint f(int a,int b){return b+a;}\nint main(){\n  int i=10,*p=&i;\n  i=f(i,--*p);\n  printf(\"%d\",i);\n}",
+    "options": [
+     "0",
+     "18",
+     "19",
+     "Hành vi không xác định",
+     "20"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Các đối số cùng truy cập i và có ít nhất một thao tác thay đổi i mà không được sắp thứ tự theo chuẩn C. Một kết quả quan sát trên máy không phải đáp án duy nhất."
+   },
+   {
+    "prompt": "Cho int M[2][3]. Lệnh nào không luôn gán đúng phần tử ở hàng i, cột j với chỉ số hợp lệ?",
+    "options": [
+     "(*(i+M))[j]=10;",
+     "i[M][j]=15;",
+     "j[M][i]=20;",
+     "*(j+*(M+i))=17;"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "j[M][i] tương đương M[j][i], có thể vượt phạm vi hàng."
+   },
+   {
+    "prompt": "Kết quả của đoạn mã C++17 sau là gì?\nauto sum=[](auto v1,auto v2){\n  static int C=0; cout<<++C<<\": \"<<v1+v2<<\" - \";\n};\nsum(10,20); sum(15,25); sum(1.2,2.3); sum(2,3); sum(4.0,5.5); sum(3,5);",
+    "options": [
+     "0: 30 - 1: 40 - 2: 3.5 - 3: 5 - 4: 9.5 - 5: 8 -",
+     "Lỗi biên dịch",
+     "1: 30 - 2: 40 - 1: 3.5 - 3: 5 - 2: 9.5 - 4: 8 -",
+     "1: 30 - 2: 40 - 3: 3.5 - 4: 5 - 5: 9.5 - 6: 8 -"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Hai phiên bản cho cặp int và cặp double có biến C riêng. Đã chuẩn hóa dấu kết thúc khai báo lambda."
+   },
+   {
+    "prompt": "Cho hàm int f(int a,int b){return b+a;} Đoạn lệnh sau in gì?\nint i[5]={10,12,14,16,18},*p=i;\nint j=f(*(i+4),*p++); printf(\"%d\",j);",
+    "options": [
+     "Lỗi biên dịch",
+     "24",
+     "26",
+     "28"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Theo C++17, đoạn mã sau có kết quả nào?\nint a=15,b=10;\nint *p=&a,*q=&b;\n*p-- += b ^ ~--a;\n*p += 2;\ncout<<a<<\",\"<<b;",
+    "options": [
+     "10,10",
+     "Không có kết quả xác định",
+     "10,12",
+     "8,10",
+     "8,12"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "p trỏ tới một biến đơn. Dịch p về trước biến đó vượt giới hạn cho phép. Không được giả định a và b nằm liền nhau theo một thứ tự cố định."
+   },
+   {
+    "prompt": "Đoạn mã sau in gì?\n#define INCREMENT(x) ++x\nconst char *ptr=\"DHBK-HN\"; int x=10;\nprintf(\"%s \", INCREMENT(ptr+1));\nprintf(\"%d\", INCREMENT(1+x));",
+    "options": [
+     "BK-HN 12",
+     "HBK-HN 11",
+     "Lỗi biên dịch",
+     "K-HN 13",
+     "DHBK-HN 10"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Macro thay thế trực tiếp. INCREMENT(ptr+1) thành ++ptr+1, còn INCREMENT(1+x) thành ++1+x không hợp lệ."
+   },
+   {
+    "prompt": "Theo chuẩn C, kết quả của đoạn mã sau là gì?\nint f(int a,int b){return b-a;}\nint main(){\n  int i=10,*p=&i;\n  i=f(--i,*p);\n  printf(\"%d\",i);\n}",
+    "options": [
+     "0",
+     "18",
+     "19",
+     "Hành vi không xác định",
+     "20"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Các đối số cùng truy cập i và có ít nhất một thao tác thay đổi i mà không được sắp thứ tự theo chuẩn C. Một kết quả quan sát trên máy không phải đáp án duy nhất."
+   },
+   {
+    "prompt": "Đoạn mã sau in gì?\n#define MAX(x,y) ((x)>(y)?(x):(y))\nint a=0,b=1;\nint c=MAX(++a,++b);\ncout<<c;",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "0",
+     "Lỗi biên dịch"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Macro khai triển đối số b hai lần. b được tăng một lần lúc so sánh và thêm một lần trong nhánh được chọn."
+   },
+   {
+    "prompt": "Kết quả của đoạn mã C++ sau là gì?\nint z=1,x=0,k,y=2;\nauto func=[&,y](int a){y+=z++ + ++a;};\nfunc(10); cout<<z<<\",\"<<y;",
+    "options": [
+     "2,2",
+     "Lỗi biên dịch",
+     "2,14",
+     "1,2"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "y được bắt theo giá trị trong lambda không có mutable."
+   },
+   {
+    "prompt": "Giá trị các phần tử của A sau đoạn mã sau là gì?\nint A[]={2,5,6,1};\nint *p=A+1; *p--; *p+=2; p+=2; *p+=2;",
+    "options": [
+     "2,7,6,3",
+     "4,5,8,1",
+     "4,7,6,3",
+     "4,5,6,3"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   }
+  ]
+ },
+ "kt7": {
+  "title": "Thi thử 2022.1",
+  "subject": "Kỹ thuật lập trình",
+  "code": "IT3040",
+  "minutes": 60,
+  "source": "Trắc nghiệm biên tập từ đề gốc · Đáp án tham khảo",
+  "questions": [
+   {
+    "prompt": "Theo phân loại các mô thức cơ bản của học phần, những mục nào không phải tên mô thức lập trình?",
+    "options": [
+     "Hướng giải thuật",
+     "Hướng logic",
+     "Hướng đối tượng",
+     "Hướng đệ quy",
+     "Hướng mệnh lệnh",
+     "Hướng cấu trúc dữ liệu",
+     "Hướng chức năng"
+    ],
+    "multi": true,
+    "answer": "0,3,5",
+    "explanation": ""
+   },
+   {
+    "prompt": "Các hàm quản lý bộ nhớ động trong C thuộc thư viện nào?",
+    "options": [
+     "dynamic",
+     "mem",
+     "stdio",
+     "stdlib"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn đáp án sai: Khi truy cập tới phần tử ở hàng i cột j của mảng 2 chiều M, ta có thể viết:",
+    "options": [
+     "i[M][j]",
+     "*(*(M+i)+j)",
+     "M[i][j]",
+     "j[M][i]"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "i[M] tương đương M[i]. Đổi i và j làm đổi hàng và cột."
+   },
+   {
+    "prompt": "Đâu không phải là ngôn ngữ lập trình bậc cao?",
+    "options": [
+     "Python",
+     "Pascal",
+     "PHP",
+     "Assembly"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Các loại lỗi thường gặp trong quá trình lập trình là gì?",
+    "options": [
+     "Lỗi cú pháp",
+     "Lỗi khi chạy chương trình",
+     "Lỗi logic",
+     "Lỗi do dùng tên biến dài"
+    ],
+    "multi": true,
+    "answer": "0,1,2",
+    "explanation": ""
+   },
+   {
+    "prompt": "Hãy chỉ ra cặp từ khoá để bắt ngoại lệ trong C++",
+    "options": [
+     "try … throw …",
+     "try … catch …",
+     "throw … catch …",
+     "try … break …"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cặp ngôn ngữ nào thường được biên dịch trực tiếp thành mã máy trước khi chạy?",
+    "options": [
+     "C++ và Pascal",
+     "Python và MATLAB",
+     "Pascal và Python",
+     "C++ và MATLAB"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Ghép Java, Prolog, Lisp, Pascal với mô thức lập trình tiêu biểu theo đúng thứ tự.",
+    "options": [
+     "Logic, hướng đối tượng, hàm, mệnh lệnh",
+     "Hướng đối tượng, logic, hàm, mệnh lệnh",
+     "Hàm, mệnh lệnh, logic, hướng đối tượng",
+     "Mệnh lệnh, hàm, hướng đối tượng, logic"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Trong cách đặt tên hàm sau đây, cách nào là cách nên dùng? Biết rằng hàm này có nhiệm vụ căn cứ vào khóa trong bảng băm để xóa đi một phần tử.",
+    "options": [
+     "void deletedKeys",
+     "void xoaKhoa",
+     "void xoaKey",
+     "void removeByKey"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Khi đổi một số nguyên từ hệ thập phân sang hệ nhị phân thì người ta dùng \nphép chia liên tiếp cho 2 và lấy các số dư (là các chữ số nhị phân) theo chiều \nngược lại. Cơ chế sắp xếp này chính là cơ chế hoạt động của cấu trúc dữ liệu \nnào?",
+    "options": [
+     "Cây nhị phân",
+     "Mảng",
+     "Hàng đợi",
+     "Ngăn xếp"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Đâu không phải là một trình biên dịch của ngôn ngữ C++?",
+    "options": [
+     "Cython",
+     "MS Visual C++",
+     "GNU GCC",
+     "Clang",
+     "Watcom C/C++"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   }
+  ]
+ },
+ "kt18": {
+  "title": "Tổng ôn 2024.2",
+  "subject": "Kỹ thuật lập trình",
+  "code": "IT3040",
+  "minutes": 60,
+  "source": "Trắc nghiệm biên tập từ đề gốc · Đáp án tham khảo",
+  "questions": [
+   {
+    "prompt": "Đoạn mã sau in gì?\n#define MAX(x,y) ((x)>(y)?(x):(y))\nint a=0,b=1;\nint c=MAX(a++,b++);\ncout<<c;",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "0",
+     "Lỗi biên dịch"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Macro khai triển đối số b hai lần. b được tăng một lần lúc so sánh và thêm một lần trong nhánh được chọn."
+   },
+   {
+    "prompt": "Đoạn mã sau in gì?\n#define INCREMENT(x) ++x\nconst char *ptr=\"DHBK-HN\"; int x=10;\nprintf(\"%s \", 1+INCREMENT(ptr+1));\nprintf(\"%d\", 1+INCREMENT(x+1));",
+    "options": [
+     "BK-HN 12",
+     "HBK-HN 11",
+     "Lỗi biên dịch",
+     "K-HN 13",
+     "DHBK-HN 10"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Macro thay thế trực tiếp. INCREMENT(ptr+1) thành ++ptr+1, còn INCREMENT(1+x) thành ++1+x không hợp lệ."
+   },
+   {
+    "prompt": "Cho hàm int f(int a,int b){return b+a;} Đoạn mã sau in gì?\nint i[5]={10,12,14,16,18},*p=i,*q=p;\n*q=f(i[0],*p++); printf(\"%d %d\",*p,*q);",
+    "options": [
+     "12 10",
+     "10 12",
+     "20 12",
+     "12 20"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "p trỏ sang i[1] sau khi đọc i[0]. q vẫn trỏ tới i[0], nơi nhận tổng bằng 20."
+   },
+   {
+    "prompt": "Khi cấp phát lại mảng ba chiều float ***M từ kích thước mo × ro × co sang mn × rn × cn, phần tử mới ở [k][i][j] cần được lấy từ M cũ khi nào để giữ dữ liệu còn vừa trong mảng mới? Giả sử các chỉ số mới hợp lệ và không âm.",
+    "options": [
+     "k<mn && i<rn && j<cn",
+     "k<mo && i<ro && j<co",
+     "k<=mo && i<=ro && j<=co",
+     "k<mo || i<ro || j<co"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Chỉ sao chép phần giao của hai miền chỉ số trước khi giải phóng từng hàng và lớp của mảng cũ."
+   },
+   {
+    "prompt": "Dòng kết quả thứ ba khi chạy chương trình C++ sau là gì?\ntemplate<typename T> T maxval(T x,T y){\n  static int count=0;\n  cout<<++count<<\",\";\n  return x>y?x:y;\n}\nint main(){\n  cout<<maxval(3,7)<<endl;\n  cout<<maxval(6.34,18.523)<<endl;\n  cout<<maxval(16.34,28.523)<<endl;\n  cout<<maxval('a','6')<<endl;\n  cout<<maxval(5.2,4.5)<<endl;\n}",
+    "options": [
+     "28.523",
+     "Lỗi biên dịch",
+     "2,28.523",
+     "3,28.523",
+     "Không xác định"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Mỗi kiểu T có một biến đếm static riêng. Các lời gọi với double ở dòng kết quả 2, 3 và 5 có bộ đếm lần lượt là 1, 2 và 3."
+   },
+   {
+    "prompt": "Với các biểu thức thông thường, for(bt1,bt2;bt3,bt4;bt5,bt6) bt7; được thực hiện theo thứ tự nào?",
+    "options": [
+     "Sai cú pháp",
+     "Chạy bt1,bt2 một lần. Mỗi lượt tính bt3 rồi bt4. Nếu bt4 đúng thì chạy bt7, bt5, bt6 và quay lại bt3.",
+     "Thoát ngay khi bt3 sai, không xét bt4",
+     "Chạy bt1,bt2 ở đầu mọi lượt"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Toán tử phẩy trả về kết quả của biểu thức bên phải."
+   },
+   {
+    "prompt": "Kết quả đoạn mã sau là gì?\nvoid for_each(int *arr,int n,void (*func)(int&)){\n  for(int i=0;i<n;i++)func(*(arr+i));\n}\nint main(){\n  int arr[]={1,2,3,4,5}; int *p=arr;\n  for_each(arr,5,[](int &a){a+=10;});\n  for(int i=0;i<5;i++)cout<<*p++<<\" \";\n}",
+    "options": [
+     "2 3 4 5 6",
+     "Lỗi biên dịch",
+     "11 12 13 14 15",
+     "12 13 14 15 16",
+     "1 2 3 4 5"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Tham số int& cho phép cập nhật từng phần tử gốc."
+   },
+   {
+    "prompt": "Cho int M[2][3]. Lệnh nào không luôn gán đúng phần tử ở hàng i, cột j với chỉ số hợp lệ?",
+    "options": [
+     "(*(i+M))[j]=10;",
+     "i[M][j]=15;",
+     "j[M][i]=20;",
+     "*(j+*(M+i))=17;"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "j[M][i] tương đương M[j][i], có thể vượt phạm vi hàng."
+   },
+   {
+    "prompt": "Đoạn mã sau lỗi ở đâu?\n[4] char s[6]=\"xyz\";\n[5] char *const ptr2=s;\n[6] s[1]='Y';\n[7] *(ptr2+1)+=1;\n[8] ptr2+=1;\n[9] cout<<ptr2;",
+    "options": [
+     "In Zz",
+     "Dòng 6",
+     "Dòng 7",
+     "Dòng 5",
+     "Dòng 8"
+    ],
+    "multi": false,
+    "answer": 4,
+    "explanation": ""
+   },
+   {
+    "prompt": "Trên hệ little-endian dùng float IEEE 754 đơn chính xác 32 bit, đoạn mã sau in gì?\nfloat x=2.5f;\nunsigned char *p=(unsigned char *)&x;\nprintf(\"%d\",*(p+2));",
+    "options": [
+     "0",
+     "64",
+     "32",
+     "Không xác định"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Đã ghi rõ phép ép kiểu và kiến trúc. 2.5f là 0x40200000, thứ tự byte trong bộ nhớ là 00 00 20 40. Byte thứ ba bằng 32."
+   },
+   {
+    "prompt": "Cho int M[2][3]={1,2,3,4,5}; Kết luận nào đúng?",
+    "options": [
+     "Sai cú pháp vì thiếu giá trị",
+     "Hai hàng lần lượt là {1,2,3} và {4,5,0}",
+     "Mảng 3 hàng 2 cột",
+     "Giá trị cuối không xác định"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Phần tử chưa được liệt kê được khởi tạo bằng 0."
+   },
+   {
+    "prompt": "Với các biểu thức thông thường không nạp chồng toán tử phẩy, vòng lặp for(bt1,bt2;bt3,bt4;bt5) bt6; tương đương với lệnh nào?",
+    "options": [
+     "Sai cú pháp",
+     "for(bt1,bt2;bt3;bt4,bt5) bt6;",
+     "for(bt1,bt2,bt3;bt4;bt5,bt3) bt6;",
+     "for(bt1,bt2,bt3;bt4;bt5) bt6;"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "bt3 chạy trước mỗi lần đánh giá bt4. Chỉ bt4 quyết định tiếp tục hay dừng."
+   },
+   {
+    "prompt": "Đoạn mã C++ sau in gì?\nint x=1,y=2;\nauto func=[&,y](int a){x+=y++ + a;};\nfunc(10); cout<<x<<\",\"<<y;",
+    "options": [
+     "12,2",
+     "Lỗi biên dịch",
+     "13,3",
+     "Không xác định",
+     "13,2"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "y được bắt theo giá trị và lambda không có mutable nên không được tăng bản sao của y."
+   },
+   {
+    "prompt": "Với char *s1, s2[10], *s3; trong C, nhóm lệnh nào hợp lệ?",
+    "options": [
+     "s1=\"DHBK Hanoi\"; s2=s1;",
+     "s1=\"DHBK Hanoi\"; s3=s2;",
+     "s3=s2; s2=s1;",
+     "s2=\"Ha Noi\"; s3=s1;"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Không thể gán trực tiếp vào tên mảng s2."
+   },
+   {
+    "prompt": "Cho hàm int f(int a,int b){return b+a;} Đoạn lệnh sau in gì?\nint i[5]={3,5,7,9,11},*p=i+1;\nint j=f(*i,*p++); printf(\"%d\",j);",
+    "options": [
+     "Lỗi biên dịch",
+     "10",
+     "8",
+     "12"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Theo C++17, đoạn mã sau có kết quả nào?\nint a=10,b=15;\nint *p=&a,*q=&b;\n++a = ~a + b;\np--;\n*p -= a ^ 2;\ncout<<a<<\",\"<<b;",
+    "options": [
+     "3,15",
+     "Không có kết quả xác định",
+     "2,14",
+     "2,15",
+     "3,14"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "p trỏ tới một biến đơn. Dịch p về trước biến đó vượt giới hạn cho phép. Không được giả định a và b nằm liền nhau theo một thứ tự cố định."
+   },
+   {
+    "prompt": "Theo C++17, đoạn mã sau có kết quả nào?\nint a=15,b=10;\nint *p=&a,*q=&b;\n*p++ += b ^ ~a--;\np-=2;\n*p += 2;\ncout<<a<<\",\"<<b;",
+    "options": [
+     "10,10",
+     "Không có kết quả xác định",
+     "10,12",
+     "8,10",
+     "8,12"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "p trỏ tới một biến đơn. Dịch p về trước biến đó vượt giới hạn cho phép. Không được giả định a và b nằm liền nhau theo một thứ tự cố định."
+   },
+   {
+    "prompt": "Các phần tử của A sau đoạn mã sau là gì?\nint A[]={2,4,6,8,10};\nint *p=A+1; *p++; *p+=3; p+=2; *p+=1;",
+    "options": [
+     "2,7,8,9,11",
+     "Chương trình có lỗi",
+     "5,6,7,8,11",
+     "2,4,7,10,14",
+     "2,4,9,8,11"
+    ],
+    "multi": false,
+    "answer": 4,
+    "explanation": "*p++ dịch p sang phần tử tiếp theo. Hai phép cộng tác động lên A[2] và A[4]."
+   },
+   {
+    "prompt": "Giá trị các phần tử của mảng A sau khi thực hiện đoạn lệnh dưới đây là:\nint A[] = {2, 5, 6, 1};\nint *p = A; \n*p++; *p+=2;\np += 2; *p+=2;",
+    "options": [
+     "5, 5, 8, 1",
+     "3, 7, 6, 3",
+     "2, 5, 6, 3",
+     "2, 7, 6, 3"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chương trình C sau in ra ký tự nào?\nint x=3;\nprintf(\"%c\",(x>=5)?(x>=7)?(x>=9)?'A':'B':'C':'D');",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "Chương trình có lỗi"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn thứ tự ưu tiên đúng trong C/C++ từ cao xuống thấp.",
+    "options": [
+     "Dấu phẩy, %, !=, *",
+     "||, !, !=, ++ hậu tố",
+     "[], -, !=, ?:",
+     "Toán tử ! rồi != rồi || rồi /"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Theo chuẩn C, kết quả của đoạn mã sau là gì?\nint f(int a,int b){return b+a;}\nint main(){\n  int i=10,*p=&i;\n  i=f(i,--*p);\n  printf(\"%d\",i);\n}",
+    "options": [
+     "0",
+     "18",
+     "19",
+     "Hành vi không xác định",
+     "20"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Các đối số cùng truy cập i và có ít nhất một thao tác thay đổi i mà không được sắp thứ tự theo chuẩn C. Một kết quả quan sát trên máy không phải đáp án duy nhất."
+   },
+   {
+    "prompt": "Tính p1 và p2 sau hai phép cộng. Giả sử chuyển số thực sang int bằng cách bỏ phần thập phân.\nstruct PS { int Tu, Mau; };\nPS operator+=(PS &p1,PS p2){\n  p1.Tu=p1.Tu*p2.Mau+p2.Tu*p1.Mau;\n  p1.Mau*=p2.Mau; return p1;\n}\ntemplate<typename T> PS operator+=(PS &p1,T p2){\n  p1.Tu+=p2*p1.Mau; return p1;\n}\nPS p1={3,4},p2={2,3}; float x=2.6;\np1+=p2; p2+=x;",
+    "options": [
+     "17/12 và 9/3",
+     "Lỗi biên dịch",
+     "17/12 và 9.8/3",
+     "17/12 và 8/3",
+     "17/12 và 10/3"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Tử số p1 là 3×3 + 2×4 = 17. Tử số p2 kiểu int nhận phần nguyên của 2 + 2.6×3."
+   },
+   {
+    "prompt": "Đoạn mã C sau in gì?\nfloat i=10,*j; void *k; k=&i; j=k;\nprintf(\"%f\",(double)*(float *)k);",
+    "options": [
+     "10.000000",
+     "0",
+     "Một địa chỉ",
+     "Lỗi"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   }
+  ]
+ },
+ "kt17": {
+  "title": "Tổng ôn 2024.1",
+  "subject": "Kỹ thuật lập trình",
+  "code": "IT3040",
+  "minutes": 60,
+  "source": "Trắc nghiệm biên tập từ đề gốc · Đáp án tham khảo",
+  "questions": [
+   {
+    "prompt": "Chọn thứ tự ưu tiên đúng của các toán tử logic trong C/C++ từ cao đến thấp.",
+    "options": [
+     "?: , ! , ||",
+     "|| , ! , ?:",
+     "! , || , ?:",
+     "Toán tử ! rồi ?: rồi ||"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho hàm int f(int a,int b){return b+a;} Đoạn lệnh sau in gì?\nint i[5]={10,12,14,16,18},*p=i;\nint j=f(*(i+4),*p++); printf(\"%d\",j);",
+    "options": [
+     "Lỗi biên dịch",
+     "24",
+     "26",
+     "28"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chương trình C sau in ra ký tự nào?\nint x=9;\nprintf(\"%c\",(x>=5)?(x>=7)?(x>=9)?'A':'B':'C':'D');",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "Chương trình có lỗi"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Dòng kết quả thứ hai khi chạy chương trình C++ sau là gì?\ntemplate<typename T> T maxval(T x,T y){\n  static int count=0;\n  cout<<++count<<\",\";\n  return x>y?x:y;\n}\nint main(){\n  cout<<maxval(3,7)<<endl;\n  cout<<maxval(6.34,18.523)<<endl;\n  cout<<maxval(16.34,28.523)<<endl;\n  cout<<maxval('a','6')<<endl;\n  cout<<maxval(5.2,4.5)<<endl;\n}",
+    "options": [
+     "18.523",
+     "Lỗi biên dịch",
+     "2,18.523",
+     "1,18.523"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Mỗi kiểu T có một biến đếm static riêng. Các lời gọi với double ở dòng kết quả 2, 3 và 5 có bộ đếm lần lượt là 1, 2 và 3."
+   },
+   {
+    "prompt": "Theo C++17, đoạn mã sau có kết quả nào?\nint a=10,b=15;\nint *p=&a,*q=&b;\n*p-- += b ^ ~++a;\n*p += 2;\ncout<<a<<\",\"<<b;",
+    "options": [
+     "6,15",
+     "Không có kết quả xác định",
+     "8,15",
+     "8,17",
+     "6,17"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "p trỏ tới một biến đơn. Dịch p về trước biến đó vượt giới hạn cho phép. Không được giả định a và b nằm liền nhau theo một thứ tự cố định."
+   },
+   {
+    "prompt": "Khi cấp phát lại mảng ba chiều float ***M từ kích thước mo × ro × co sang mn × rn × cn, phần tử mới ở [k][i][j] cần được lấy từ M cũ khi nào để giữ dữ liệu còn vừa trong mảng mới? Giả sử các chỉ số mới hợp lệ và không âm.",
+    "options": [
+     "k<mn && i<rn && j<cn",
+     "k<mo && i<ro && j<co",
+     "k<=mo && i<=ro && j<=co",
+     "k<mo || i<ro || j<co"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Chỉ sao chép phần giao của hai miền chỉ số trước khi giải phóng từng hàng và lớp của mảng cũ."
+   },
+   {
+    "prompt": "Theo chuẩn C, kết quả của đoạn mã sau là gì?\nint f(int a,int b){return b+a;}\nint main(){\n  int i=10,*p=&i;\n  i=f(i,--*p);\n  printf(\"%d\",i);\n}",
+    "options": [
+     "0",
+     "18",
+     "19",
+     "Hành vi không xác định",
+     "20"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Các đối số cùng truy cập i và có ít nhất một thao tác thay đổi i mà không được sắp thứ tự theo chuẩn C. Một kết quả quan sát trên máy không phải đáp án duy nhất."
+   },
+   {
+    "prompt": "Cho int M[2][3]={1,2,3,4,5}; Kết luận nào đúng?",
+    "options": [
+     "Sai cú pháp vì thiếu giá trị",
+     "Hai hàng lần lượt là {1,2,3} và {4,5,0}",
+     "Mảng 3 hàng 2 cột",
+     "Giá trị cuối không xác định"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Phần tử chưa được liệt kê được khởi tạo bằng 0."
+   },
+   {
+    "prompt": "So sánh template hàm và lambda tổng quát [](auto x){return x*x;}. Điều nào đúng khi gọi với đối số int và double?",
+    "options": [
+     "Chỉ template hàm nhận được hai kiểu",
+     "Chỉ lambda nhận được hai kiểu",
+     "Cả hai có thể tạo phiên bản riêng ứng với từng kiểu",
+     "Mỗi cách luôn chỉ có một phiên bản"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Đoạn mã sau in gì?\n#define MAX(x,y) ((x)>(y)?(x):(y))\nint a=0,b=1;\nint c=MAX(a++,b++);\ncout<<c;",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "0",
+     "Lỗi biên dịch"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Macro khai triển đối số b hai lần. b được tăng một lần lúc so sánh và thêm một lần trong nhánh được chọn."
+   },
+   {
+    "prompt": "Dòng đầu tiên gây lỗi trong đoạn mã C++ sau là dòng nào?\n[4] float x=10;\n[5] const float y=10.5;\n[6] float *const ptr=&x;\n[7] *ptr=19;\n[8] *ptr+=1;\n[9] ptr+=1;",
+    "options": [
+     "In 20",
+     "Dòng 8",
+     "Dòng 6",
+     "Dòng 9"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Con trỏ hằng không thể đổi địa chỉ sau khi khởi tạo."
+   },
+   {
+    "prompt": "Kết quả đoạn mã C++ sau là gì?\nvoid for_each(int *arr,int n,void (*func)(int&)){\n  for(int i=0;i<n;i++)func(*(arr+i));\n}\nint main(){\n  int arr[]={1,2,3,4,5};\n  for_each(arr,5,[](int a){a+=100;});\n  for(int i:arr)cout<<i<<\" \";\n}",
+    "options": [
+     "2 3 4 5 6",
+     "Lỗi biên dịch",
+     "101 102 103 104 105",
+     "12 13 14 15 16",
+     "1 2 3 4 5"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Lambda nhận int không thể chuyển thành con trỏ hàm nhận int&."
+   },
+   {
+    "prompt": "Đoạn mã sau in gì?\nint i=3,*j,k; j=&i;\nprintf(\"%d\",i**j*i+*j);",
+    "options": [
+     "30",
+     "9",
+     "27",
+     "3"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Hai dấu * đứng cạnh nhau là phép nhân và phép lấy giá trị qua con trỏ. Kết quả là 3×3×3+3."
+   },
+   {
+    "prompt": "Theo C++17, đoạn mã sau có kết quả nào?\nint a=6,b=12;\nint *p=&a,*q=&b;\n++a = ~a + ~~b;\np--;\n*p-- = a + ~2;\ncout<<a<<\",\"<<b;",
+    "options": [
+     "1,4",
+     "Không có kết quả xác định",
+     "6,1",
+     "6,4",
+     "4,1"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "p trỏ tới một biến đơn. Dịch p về trước biến đó vượt giới hạn cho phép. Không được giả định a và b nằm liền nhau theo một thứ tự cố định."
+   },
+   {
+    "prompt": "Trên hệ little-endian dùng float IEEE 754 đơn chính xác 32 bit, đoạn mã sau in gì?\nfloat x=2.5f;\nunsigned char *p=(unsigned char *)&x;\nprintf(\"%d\",*(p+2));",
+    "options": [
+     "0",
+     "64",
+     "32",
+     "Không xác định"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Đã ghi rõ phép ép kiểu và kiến trúc. 2.5f là 0x40200000, thứ tự byte trong bộ nhớ là 00 00 20 40. Byte thứ ba bằng 32."
+   },
+   {
+    "prompt": "Dòng đầu tiên gây lỗi biên dịch C++ là dòng nào?\n[4] float x=10;\n[5] const float y=10.5;\n[6] float *const ptr;\n[7] ptr=&x;\n[8] *ptr+=y;",
+    "options": [
+     "In 20.5",
+     "Dòng 6",
+     "Dòng 7",
+     "Dòng 8"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Cần khởi tạo con trỏ hằng ngay khi khai báo."
+   },
+   {
+    "prompt": "Chọn đáp án sai: Khi truy cập tới phần tử ở hàng i cột j của mảng 2 chiều M, ta có thể viết:",
+    "options": [
+     "i[M][j]",
+     "*(*(M+i)+j)",
+     "M[i][j]",
+     "j[M][i]"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "i[M] tương đương M[i]. Đổi i và j làm đổi hàng và cột."
+   },
+   {
+    "prompt": "Đoạn mã C sau in gì?\nfloat i=10,*j; void *k; k=&i; j=k;\nprintf(\"%f\",(double)*(float *)k);",
+    "options": [
+     "10.000000",
+     "0",
+     "Một địa chỉ",
+     "Lỗi"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Các phần tử của A sau đoạn mã sau là gì?\nint A[]={2,4,6,8,10};\nint *p=A+1; *p++; *p+=3; p+=2; *p+=1;",
+    "options": [
+     "2,7,8,9,11",
+     "Chương trình có lỗi",
+     "5,6,7,8,11",
+     "2,4,7,10,14",
+     "2,4,9,8,11"
+    ],
+    "multi": false,
+    "answer": 4,
+    "explanation": "*p++ dịch p sang phần tử tiếp theo. Hai phép cộng tác động lên A[2] và A[4]."
+   },
+   {
+    "prompt": "Cho khai báo int M[][] = {1,2,3};",
+    "options": [
+     "M là mảng hai chiều có kích thước 1x3 và giá trị các phần tử tương ứng là 1,2,3",
+     "Có lỗi syntax vì trình dịch không xác định được kích thước mảng",
+     "M là mảng hai chiều có kích thước 3x1 và giá trị các phần tử tương ứng là 1,2,3",
+     "M là mảng một chiều có kích thước = 3 và giá trị các phần tử tương ứng là 1,2 và 3"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Không thể bỏ trống kích thước thứ hai của mảng hai chiều này."
+   },
+   {
+    "prompt": "Giả sử bạn cần cấp phát động cho một mảng arr có kích thước mxn với m hàng \nvà n cột. Hãy chọn đoạn chương trình thực hiện đúng việc cấp phát trong các \nđoạn chương trình sau đây.\nSelect one:",
+    "options": [
+     "int **arr;\narr = new int**[n];\nfor (int i = 0; i< n; i++)\narr[i] = new int*[m];",
+     "int *arr;\narr = new int[n];\nfor (int i = 0; i< m; i++)\narr[i] = new int[m];",
+     "int **arr;\narr = new int*[m];\nfor (int i = 0; i< m; i++)\narr[i] = new int [n];",
+     "int **arr;\narr = new int*[n];\nfor (int i = 0; i< m; i++)\narr[i] = new int[m];",
+     "int *arr;\narr = new int[m];\nfor (int i = 0; i< n; i++)\narr[i] = new int[n];"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Dòng kết quả cuối cùng khi chạy chương trình C++ sau là gì?\ntemplate<typename T> T maxval(T x,T y){\n  static int count=0;\n  cout<<++count<<\",\";\n  return x>y?x:y;\n}\nint main(){\n  cout<<maxval(3,7)<<endl;\n  cout<<maxval(6.34,18.523)<<endl;\n  cout<<maxval(16.34,28.523)<<endl;\n  cout<<maxval('a','6')<<endl;\n  cout<<maxval(5.2,4.5)<<endl;\n}",
+    "options": [
+     "5.2",
+     "Lỗi biên dịch",
+     "5,5.2",
+     "Không xác định",
+     "3,5.2"
+    ],
+    "multi": false,
+    "answer": 4,
+    "explanation": "Mỗi kiểu T có một biến đếm static riêng. Các lời gọi với double ở dòng kết quả 2, 3 và 5 có bộ đếm lần lượt là 1, 2 và 3."
+   },
+   {
+    "prompt": "Với các biểu thức thông thường, for(bt1,bt2;bt3,bt4;bt5,bt6) bt7; được thực hiện theo thứ tự nào?",
+    "options": [
+     "Sai cú pháp",
+     "Chạy bt1,bt2 một lần. Mỗi lượt tính bt3 rồi bt4. Nếu bt4 đúng thì chạy bt7, bt5, bt6 và quay lại bt3.",
+     "Thoát ngay khi bt3 sai, không xét bt4",
+     "Chạy bt1,bt2 ở đầu mọi lượt"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Toán tử phẩy trả về kết quả của biểu thức bên phải."
+   },
+   {
+    "prompt": "Chọn thứ tự ưu tiên đúng trong C/C++ từ cao xuống thấp.",
+    "options": [
+     "Dấu phẩy, %, !=, *",
+     "||, !, !=, ++ hậu tố",
+     "[], -, !=, ?:",
+     "Toán tử ! rồi != rồi || rồi /"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Giá trị các phần tử của A sau đoạn mã sau là gì?\nint A[]={2,5,6,1};\nint *p=A+1; *p--; *p+=2; p+=2; *p+=2;",
+    "options": [
+     "2,7,6,3",
+     "4,5,8,1",
+     "4,7,6,3",
+     "4,5,6,3"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Đoạn mã C++ sau in gì?\nint x=1,y=2;\nauto func=[&,y](int a){x+=y++ + a;};\nfunc(10); cout<<x<<\",\"<<y;",
+    "options": [
+     "12,2",
+     "Lỗi biên dịch",
+     "13,3",
+     "Không xác định",
+     "13,2"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "y được bắt theo giá trị và lambda không có mutable nên không được tăng bản sao của y."
+   },
+   {
+    "prompt": "Đoạn mã sau in gì?\n#define INCREMENT(x) ++x\nconst char *ptr=\"DHBK-HN\"; int x=10;\nprintf(\"%s \", INCREMENT(ptr+1));\nprintf(\"%d\", INCREMENT(x+1));",
+    "options": [
+     "BK-HN 12",
+     "HBK-HN 11",
+     "Lỗi biên dịch",
+     "K-HN 13",
+     "DHBK-HN 10"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Macro thay thế trực tiếp. INCREMENT(ptr+1) thành ++ptr+1, còn INCREMENT(1+x) thành ++1+x không hợp lệ."
+   },
+   {
+    "prompt": "Kết quả đoạn mã C++ sau là gì?\nint z=1,x=0,k,y=2;\nauto func=[&,y](int a) mutable {z+=y-- + ++a;};\nfunc(10); cout<<z<<\",\"<<y;",
+    "options": [
+     "13,2",
+     "Lỗi biên dịch",
+     "14,3",
+     "Không xác định",
+     "14,2"
+    ],
+    "multi": false,
+    "answer": 4,
+    "explanation": "z tăng thêm 2 + 11. Chỉ bản sao của y bị thay đổi."
+   },
+   {
+    "prompt": "Theo chuẩn C, kết quả của đoạn mã sau là gì?\nint f(int a,int b){return b+a;}\nint main(){\n  int i=10,*p=&i;\n  i=f(i--,(*p)--);\n  printf(\"%d\",i);\n}",
+    "options": [
+     "0",
+     "18",
+     "19",
+     "Hành vi không xác định",
+     "20"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Các đối số cùng truy cập i và có ít nhất một thao tác thay đổi i mà không được sắp thứ tự theo chuẩn C. Một kết quả quan sát trên máy không phải đáp án duy nhất."
+   },
+   {
+    "prompt": "Cho hàm int f(int a,int b){return b+a;} Đoạn mã sau in gì?\nint i[5]={10,12,14,16,18},*p=i,*q=p;\n*q=f(i[0],*p++); printf(\"%d %d\",*p,*q);",
+    "options": [
+     "12 10",
+     "10 12",
+     "20 12",
+     "12 20"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "p trỏ sang i[1] sau khi đọc i[0]. q vẫn trỏ tới i[0], nơi nhận tổng bằng 20."
+   },
+   {
+    "prompt": "Theo C++17, đoạn mã sau có kết quả nào?\nint a=15,b=10;\nint *p=&a,*q=&b;\n*p++ += b ^ ~a--;\np-=2;\n*p += 2;\ncout<<a<<\",\"<<b;",
+    "options": [
+     "10,10",
+     "Không có kết quả xác định",
+     "10,12",
+     "8,10",
+     "8,12"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "p trỏ tới một biến đơn. Dịch p về trước biến đó vượt giới hạn cho phép. Không được giả định a và b nằm liền nhau theo một thứ tự cố định."
+   },
+   {
+    "prompt": "Cho int M[2][3]. Lệnh nào không luôn gán đúng phần tử ở hàng i, cột j với chỉ số hợp lệ?",
+    "options": [
+     "(*(i+M))[j]=10;",
+     "i[M][j]=15;",
+     "j[M][i]=20;",
+     "*(j+*(M+i))=17;"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "j[M][i] tương đương M[j][i], có thể vượt phạm vi hàng."
+   },
+   {
+    "prompt": "Đoạn mã sau in gì?\n#define INCREMENT(x) ++x\nconst char *ptr=\"DHBK-HN\"; int x=10;\nprintf(\"%s \", INCREMENT(ptr+1));\nprintf(\"%d\", INCREMENT(1+x));",
+    "options": [
+     "BK-HN 12",
+     "HBK-HN 11",
+     "Lỗi biên dịch",
+     "K-HN 13",
+     "DHBK-HN 10"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Macro thay thế trực tiếp. INCREMENT(ptr+1) thành ++ptr+1, còn INCREMENT(1+x) thành ++1+x không hợp lệ."
+   },
+   {
+    "prompt": "Đoạn mã sau in gì?\n#define INCREMENT(x) ++x\nconst char *ptr=\"DHBK-HN\"; int x=10;\nprintf(\"%s \", 1+INCREMENT(ptr+1));\nprintf(\"%d\", 1+INCREMENT(x+1));",
+    "options": [
+     "BK-HN 12",
+     "HBK-HN 11",
+     "Lỗi biên dịch",
+     "K-HN 13",
+     "DHBK-HN 10"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Macro thay thế trực tiếp. INCREMENT(ptr+1) thành ++ptr+1, còn INCREMENT(1+x) thành ++1+x không hợp lệ."
+   },
+   {
+    "prompt": "Thành phần điều kiện của vòng for trong C/C++ có đặc điểm nào?",
+    "options": [
+     "Phải luôn có đủ ba phần",
+     "Bỏ điều kiện thì vòng lặp không chạy",
+     "Có thể bỏ trống điều kiện. Khi đó cần cách thoát khác nếu muốn vòng lặp kết thúc.",
+     "Không thể dùng biểu thức phẩy"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Giá trị các phần tử của A sau đoạn mã sau là gì?\nint A[]={2,4,6,8,10};\nint *p=&A[3]; *p--; *p+=2; p+=2; *p+=2;",
+    "options": [
+     "2,4,6,8,10",
+     "2,4,8,8,12",
+     "2,4,5,8,12",
+     "2,5,8,8,12"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chương trình sau in gì?\nint A[]={4,5,6,3,9};\nint *p=A; *p++; *p+=2; p+=2; *p+=2;\nfor(int i:A)cout<<i<<\",\";",
+    "options": [
+     "5,5,8,3,9",
+     "Lỗi biên dịch",
+     "5,5,6,5,9",
+     "4,7,6,5,9"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Tính p1 và p2 sau hai phép cộng. Giả sử chuyển số thực sang int bằng cách bỏ phần thập phân.\nstruct PS { int Tu, Mau; };\nPS operator+=(PS &p1,PS p2){\n  p1.Tu=p1.Tu*p2.Mau+p2.Tu*p1.Mau;\n  p1.Mau*=p2.Mau; return p1;\n}\ntemplate<typename T> PS operator+=(PS &p1,T p2){\n  p1.Tu+=p2*p1.Mau; return p1;\n}\nPS p1={3,4},p2={2,3}; float x=2.6;\np1+=p2; p2+=x;",
+    "options": [
+     "17/12 và 9/3",
+     "Lỗi biên dịch",
+     "17/12 và 9.8/3",
+     "17/12 và 8/3",
+     "17/12 và 10/3"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Tử số p1 là 3×3 + 2×4 = 17. Tử số p2 kiểu int nhận phần nguyên của 2 + 2.6×3."
+   },
+   {
+    "prompt": "Theo C++17, đoạn mã sau có kết quả nào?\nint a=10,b=15;\nint *p=&a,*q=&b;\n++a = ~a + b;\np--;\n*p -= a ^ 2;\ncout<<a<<\",\"<<b;",
+    "options": [
+     "3,15",
+     "Không có kết quả xác định",
+     "2,14",
+     "2,15",
+     "3,14"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "p trỏ tới một biến đơn. Dịch p về trước biến đó vượt giới hạn cho phép. Không được giả định a và b nằm liền nhau theo một thứ tự cố định."
+   },
+   {
+    "prompt": "Với char *s1, s2[10], *s3; trong C, nhóm lệnh nào hợp lệ?",
+    "options": [
+     "s1=\"DHBK Hanoi\"; s2=s1;",
+     "s1=\"DHBK Hanoi\"; s3=s2;",
+     "s3=s2; s2=s1;",
+     "s2=\"Ha Noi\"; s3=s1;"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Không thể gán trực tiếp vào tên mảng s2."
+   },
+   {
+    "prompt": "Theo chuẩn C, đoạn mã sau có kết quả nào?\nfloat i=10,*j; void *k; k=&i; j=k;\nprintf(\"%.2f\",*k);",
+    "options": [
+     "10.00",
+     "0.00",
+     "Một địa chỉ",
+     "Lỗi do dùng biểu thức void làm đối số"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Cần đổi k về float* trước khi lấy giá trị."
+   },
+   {
+    "prompt": "Theo chuẩn C, kết quả của đoạn mã sau là gì?\nint f(int a,int b){return b-a;}\nint main(){\n  int i=10,*p=&i;\n  i=f(--i,*p);\n  printf(\"%d\",i);\n}",
+    "options": [
+     "0",
+     "18",
+     "19",
+     "Hành vi không xác định",
+     "20"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Các đối số cùng truy cập i và có ít nhất một thao tác thay đổi i mà không được sắp thứ tự theo chuẩn C. Một kết quả quan sát trên máy không phải đáp án duy nhất."
+   }
+  ]
+ },
+ "kt16": {
+  "title": "Tổng ôn 2023.2",
+  "subject": "Kỹ thuật lập trình",
+  "code": "IT3040",
+  "minutes": 60,
+  "source": "Trắc nghiệm biên tập từ đề gốc · Đáp án tham khảo",
+  "questions": [
+   {
+    "prompt": "So sánh template hàm và lambda tổng quát [](auto x){return x*x;}. Điều nào đúng khi gọi với đối số int và double?",
+    "options": [
+     "Chỉ template hàm nhận được hai kiểu",
+     "Chỉ lambda nhận được hai kiểu",
+     "Cả hai có thể tạo phiên bản riêng ứng với từng kiểu",
+     "Mỗi cách luôn chỉ có một phiên bản"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chương trình sau in gì?\nint A[]={4,5,6,3,9};\nint *p=A; *p++; *p+=2; p+=2; *p+=2;\nfor(int i:A)cout<<i<<\",\";",
+    "options": [
+     "5,5,8,3,9",
+     "Lỗi biên dịch",
+     "5,5,6,5,9",
+     "4,7,6,5,9"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Đoạn mã C++ sau in gì?\nint x=1,y=2;\nauto func=[&,y](int a){x+=y++ + a;};\nfunc(10); cout<<x<<\",\"<<y;",
+    "options": [
+     "12,2",
+     "Lỗi biên dịch",
+     "13,3",
+     "Không xác định",
+     "13,2"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "y được bắt theo giá trị và lambda không có mutable nên không được tăng bản sao của y."
+   },
+   {
+    "prompt": "Đoạn mã sau in gì?\n#define INCREMENT(x) ++x\nconst char *ptr=\"DHBK-HN\"; int x=10;\nprintf(\"%s \", 1+INCREMENT(ptr+1));\nprintf(\"%d\", 1+INCREMENT(x+1));",
+    "options": [
+     "BK-HN 12",
+     "HBK-HN 11",
+     "Lỗi biên dịch",
+     "K-HN 13",
+     "DHBK-HN 10"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Macro thay thế trực tiếp. INCREMENT(ptr+1) thành ++ptr+1, còn INCREMENT(1+x) thành ++1+x không hợp lệ."
+   },
+   {
+    "prompt": "Dòng kết quả thứ ba khi chạy chương trình C++ sau là gì?\ntemplate<typename T> T maxval(T x,T y){\n  static int count=0;\n  cout<<++count<<\",\";\n  return x>y?x:y;\n}\nint main(){\n  cout<<maxval(3,7)<<endl;\n  cout<<maxval(6.34,18.523)<<endl;\n  cout<<maxval(16.34,28.523)<<endl;\n  cout<<maxval('a','6')<<endl;\n  cout<<maxval(5.2,4.5)<<endl;\n}",
+    "options": [
+     "28.523",
+     "Lỗi biên dịch",
+     "2,28.523",
+     "3,28.523",
+     "Không xác định"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Mỗi kiểu T có một biến đếm static riêng. Các lời gọi với double ở dòng kết quả 2, 3 và 5 có bộ đếm lần lượt là 1, 2 và 3."
+   },
+   {
+    "prompt": "Kết quả đoạn mã C++ sau là gì?\nvoid for_each(int *arr,int n,void (*func)(int&)){\n  for(int i=0;i<n;i++)func(*(arr+i));\n}\nint main(){\n  int arr[]={1,2,3,4,5};\n  for_each(arr,5,[](int a){a+=100;});\n  for(int i:arr)cout<<i<<\" \";\n}",
+    "options": [
+     "2 3 4 5 6",
+     "Lỗi biên dịch",
+     "101 102 103 104 105",
+     "12 13 14 15 16",
+     "1 2 3 4 5"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Lambda nhận int không thể chuyển thành con trỏ hàm nhận int&."
+   },
+   {
+    "prompt": "Cho hàm int f(int a,int b){return b+a;} Đoạn lệnh sau in gì?\nint i[5]={1,5,15,19,20},*p=i+2;\nint j=f(*i,*p--); printf(\"%d\",j);",
+    "options": [
+     "Lỗi biên dịch",
+     "14",
+     "27",
+     "16"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Đoạn mã sau in gì?\n#define MAX(x,y) ((x)>(y)?(x):(y))\nint a=0,b=1;\nint c=MAX(a++,b++);\ncout<<c;",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "0",
+     "Lỗi biên dịch"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Macro khai triển đối số b hai lần. b được tăng một lần lúc so sánh và thêm một lần trong nhánh được chọn."
+   },
+   {
+    "prompt": "Đoạn mã sau lỗi ở đâu?\n[4] char s[6]=\"xyz\";\n[5] char *const ptr2=s;\n[6] s[1]='Y';\n[7] *(ptr2+1)+=1;\n[8] ptr2+=1;\n[9] cout<<ptr2;",
+    "options": [
+     "In Zz",
+     "Dòng 6",
+     "Dòng 7",
+     "Dòng 5",
+     "Dòng 8"
+    ],
+    "multi": false,
+    "answer": 4,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn thứ tự ưu tiên đúng trong C/C++ từ cao xuống thấp.",
+    "options": [
+     "Dấu phẩy, %, !=, *",
+     "||, !, !=, ++ hậu tố",
+     "[], -, !=, ?:",
+     "Toán tử ! rồi != rồi || rồi /"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Kết quả của đoạn mã C++17 sau là gì?\nauto sum=[](auto v1,auto v2){\n  static int C=0; cout<<++C<<\": \"<<v1+v2<<\" - \";\n};\nsum(10,20); sum(15,25); sum(1.2,2.3); sum(2,3); sum(4.0,5.5); sum(3,5);",
+    "options": [
+     "0: 30 - 1: 40 - 2: 3.5 - 3: 5 - 4: 9.5 - 5: 8 -",
+     "Lỗi biên dịch",
+     "1: 30 - 2: 40 - 1: 3.5 - 3: 5 - 2: 9.5 - 4: 8 -",
+     "1: 30 - 2: 40 - 3: 3.5 - 4: 5 - 5: 9.5 - 6: 8 -"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Hai phiên bản cho cặp int và cặp double có biến C riêng. Đã chuẩn hóa dấu kết thúc khai báo lambda."
+   },
+   {
+    "prompt": "Theo chuẩn C, kết quả của đoạn mã sau là gì?\nint f(int a,int b){return b+a;}\nint main(){\n  int i=10,*p=&i;\n  i=f(i,--*p);\n  printf(\"%d\",i);\n}",
+    "options": [
+     "0",
+     "18",
+     "19",
+     "Hành vi không xác định",
+     "20"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Các đối số cùng truy cập i và có ít nhất một thao tác thay đổi i mà không được sắp thứ tự theo chuẩn C. Một kết quả quan sát trên máy không phải đáp án duy nhất."
+   },
+   {
+    "prompt": "Theo chuẩn C, kết quả của đoạn mã sau là gì?\nint f(int a,int b){return b-a;}\nint main(){\n  int i=10,*p=&i;\n  i=f(--i,*p);\n  printf(\"%d\",i);\n}",
+    "options": [
+     "0",
+     "18",
+     "19",
+     "Hành vi không xác định",
+     "20"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Các đối số cùng truy cập i và có ít nhất một thao tác thay đổi i mà không được sắp thứ tự theo chuẩn C. Một kết quả quan sát trên máy không phải đáp án duy nhất."
+   },
+   {
+    "prompt": "Dòng đầu tiên gây lỗi trong đoạn mã C++ sau là dòng nào?\n[4] float x=10;\n[5] const float y=10.5;\n[6] float *const ptr=&x;\n[7] *ptr=19;\n[8] *ptr+=1;\n[9] ptr+=1;",
+    "options": [
+     "In 20",
+     "Dòng 8",
+     "Dòng 6",
+     "Dòng 9"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Con trỏ hằng không thể đổi địa chỉ sau khi khởi tạo."
+   },
+   {
+    "prompt": "Theo C++17, đoạn mã sau có kết quả nào?\nint a=15,b=10;\nint *p=&a,*q=&b;\n*p++ += b ^ ~a--;\np-=2;\n*p += 2;\ncout<<a<<\",\"<<b;",
+    "options": [
+     "10,10",
+     "Không có kết quả xác định",
+     "10,12",
+     "8,10",
+     "8,12"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "p trỏ tới một biến đơn. Dịch p về trước biến đó vượt giới hạn cho phép. Không được giả định a và b nằm liền nhau theo một thứ tự cố định."
+   },
+   {
+    "prompt": "Giá trị các phần tử của A sau đoạn mã sau là gì?\nint A[]={2,4,6,8,10};\nint *p=&A[3]; *p--; *p+=2; p+=2; *p+=2;",
+    "options": [
+     "2,4,6,8,10",
+     "2,4,8,8,12",
+     "2,4,5,8,12",
+     "2,5,8,8,12"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn đáp án sai: Khi truy cập tới phần tử ở hàng i cột j của mảng 2 chiều M, ta có thể viết:",
+    "options": [
+     "i[M][j]",
+     "*(*(M+i)+j)",
+     "M[i][j]",
+     "j[M][i]"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "i[M] tương đương M[i]. Đổi i và j làm đổi hàng và cột."
+   },
+   {
+    "prompt": "Đoạn mã sau in gì?\nint i=3,*j,k; j=&i;\nprintf(\"%d\",i**j*i+*j);",
+    "options": [
+     "30",
+     "9",
+     "27",
+     "3"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Hai dấu * đứng cạnh nhau là phép nhân và phép lấy giá trị qua con trỏ. Kết quả là 3×3×3+3."
+   },
+   {
+    "prompt": "Cho hàm int f(int a,int b){return b+a;} Đoạn lệnh sau in gì?\nint i[5]={10,12,14,16,18},*p=i+3;\nint j=f(*i,*p--); printf(\"%d\",j);",
+    "options": [
+     "Lỗi biên dịch",
+     "22",
+     "30",
+     "26"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Trong C, lệnh nào cấp phát bộ nhớ chứa 100 ký tự char?",
+    "options": [
+     "char *s=(char*)malloc*(100);",
+     "char *s=(char)malloc(100);",
+     "char *s=(char*)malloc(100);",
+     "char s=*malloc(100);"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Giả sử bạn cần cấp phát động cho một mảng arr có kích thước mxn với m hàng \nvà n cột. Hãy chọn đoạn chương trình thực hiện đúng việc cấp phát trong các \nđoạn chương trình sau đây.\nSelect one:",
+    "options": [
+     "int **arr;\narr = new int**[n];\nfor (int i = 0; i< n; i++)\narr[i] = new int*[m];",
+     "int *arr;\narr = new int[n];\nfor (int i = 0; i< m; i++)\narr[i] = new int[m];",
+     "int **arr;\narr = new int*[m];\nfor (int i = 0; i< m; i++)\narr[i] = new int [n];",
+     "int **arr;\narr = new int*[n];\nfor (int i = 0; i< m; i++)\narr[i] = new int[m];",
+     "int *arr;\narr = new int[m];\nfor (int i = 0; i< n; i++)\narr[i] = new int[n];"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Với char *s1, s2[10], *s3; trong C, nhóm lệnh nào hợp lệ?",
+    "options": [
+     "s1=\"DHBK Hanoi\"; s2=s1;",
+     "s1=\"DHBK Hanoi\"; s3=s2;",
+     "s3=s2; s2=s1;",
+     "s2=\"Ha Noi\"; s3=s1;"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Không thể gán trực tiếp vào tên mảng s2."
+   },
+   {
+    "prompt": "Theo C++17, đoạn mã sau có kết quả nào?\nint a=10,b=15;\nint *p=&a,*q=&b;\n*p-- += b ^ ~++a;\n*p += 2;\ncout<<a<<\",\"<<b;",
+    "options": [
+     "6,15",
+     "Không có kết quả xác định",
+     "8,15",
+     "8,17",
+     "6,17"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "p trỏ tới một biến đơn. Dịch p về trước biến đó vượt giới hạn cho phép. Không được giả định a và b nằm liền nhau theo một thứ tự cố định."
+   },
+   {
+    "prompt": "Theo chuẩn C, kết quả của đoạn mã sau là gì?\nint f(int a,int b){return b+a;}\nint main(){\n  int i=10,*p=&i;\n  i=f(i--,(*p)--);\n  printf(\"%d\",i);\n}",
+    "options": [
+     "0",
+     "18",
+     "19",
+     "Hành vi không xác định",
+     "20"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Các đối số cùng truy cập i và có ít nhất một thao tác thay đổi i mà không được sắp thứ tự theo chuẩn C. Một kết quả quan sát trên máy không phải đáp án duy nhất."
+   },
+   {
+    "prompt": "Tính p1 và p2 sau hai phép cộng. Giả sử chuyển số thực sang int bằng cách bỏ phần thập phân.\nstruct PS { int Tu, Mau; };\nPS operator+=(PS &p1,PS p2){\n  p1.Tu=p1.Tu*p2.Mau+p2.Tu*p1.Mau;\n  p1.Mau*=p2.Mau; return p1;\n}\ntemplate<typename T> PS operator+=(PS &p1,T p2){\n  p1.Tu+=p2*p1.Mau; return p1;\n}\nPS p1={3,4},p2={2,3}; float x=2.6;\np1+=p2; p2+=x;",
+    "options": [
+     "17/12 và 9/3",
+     "Lỗi biên dịch",
+     "17/12 và 9.8/3",
+     "17/12 và 8/3",
+     "17/12 và 10/3"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Tử số p1 là 3×3 + 2×4 = 17. Tử số p2 kiểu int nhận phần nguyên của 2 + 2.6×3."
+   },
+   {
+    "prompt": "Trên hệ little-endian dùng float IEEE 754 đơn chính xác 32 bit, đoạn mã sau in gì?\nfloat x=2.5f;\nunsigned char *p=(unsigned char *)&x;\nprintf(\"%d\",*(p+2));",
+    "options": [
+     "0",
+     "64",
+     "32",
+     "Không xác định"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Đã ghi rõ phép ép kiểu và kiến trúc. 2.5f là 0x40200000, thứ tự byte trong bộ nhớ là 00 00 20 40. Byte thứ ba bằng 32."
+   },
+   {
+    "prompt": "Kết quả đoạn mã C++ sau là gì?\nint z=1,x=0,k,y=2;\nauto func=[&,y](int a) mutable {z+=y-- + ++a;};\nfunc(10); cout<<z<<\",\"<<y;",
+    "options": [
+     "13,2",
+     "Lỗi biên dịch",
+     "14,3",
+     "Không xác định",
+     "14,2"
+    ],
+    "multi": false,
+    "answer": 4,
+    "explanation": "z tăng thêm 2 + 11. Chỉ bản sao của y bị thay đổi."
+   },
+   {
+    "prompt": "Đoạn mã sau in gì?\n#define MAX(x,y) ((x)>(y)?(x):(y))\nint a=0,b=1;\nint c=MAX(++a,++b);\ncout<<c;",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "0",
+     "Lỗi biên dịch"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Macro khai triển đối số b hai lần. b được tăng một lần lúc so sánh và thêm một lần trong nhánh được chọn."
+   },
+   {
+    "prompt": "Theo C++17, đoạn mã sau có kết quả nào?\nint a=6,b=12;\nint *p=&a,*q=&b;\n++a = ~a + ~~b;\np--;\n*p-- = a + ~2;\ncout<<a<<\",\"<<b;",
+    "options": [
+     "1,4",
+     "Không có kết quả xác định",
+     "6,1",
+     "6,4",
+     "4,1"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "p trỏ tới một biến đơn. Dịch p về trước biến đó vượt giới hạn cho phép. Không được giả định a và b nằm liền nhau theo một thứ tự cố định."
+   },
+   {
+    "prompt": "Cho hàm int f(int a,int b){return b+a;} Đoạn mã sau in gì?\nint i[5]={10,12,14,16,18},*p=i,*q=p;\n*q=f(i[0],*p++); printf(\"%d %d\",*p,*q);",
+    "options": [
+     "12 10",
+     "10 12",
+     "20 12",
+     "12 20"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "p trỏ sang i[1] sau khi đọc i[0]. q vẫn trỏ tới i[0], nơi nhận tổng bằng 20."
+   },
+   {
+    "prompt": "Đoạn mã sau lỗi ở đâu?\n[4] char s[6]=\"xyz\";\n[5] const char *ptr=s;\n[6] s[1]='Y';\n[7] *(ptr+1)+=1;\n[8] ptr+=1;\n[9] cout<<ptr;",
+    "options": [
+     "In Zz",
+     "Dòng 8",
+     "Dòng 5",
+     "Dòng 6",
+     "Dòng 7"
+    ],
+    "multi": false,
+    "answer": 4,
+    "explanation": "Không thể sửa ký tự qua con trỏ tới const char."
+   },
+   {
+    "prompt": "Theo C++17, đoạn mã sau có kết quả nào?\nint a=10,b=15;\nint *p=&a,*q=&b;\n++a = ~a + b;\np--;\n*p -= a ^ 2;\ncout<<a<<\",\"<<b;",
+    "options": [
+     "3,15",
+     "Không có kết quả xác định",
+     "2,14",
+     "2,15",
+     "3,14"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "p trỏ tới một biến đơn. Dịch p về trước biến đó vượt giới hạn cho phép. Không được giả định a và b nằm liền nhau theo một thứ tự cố định."
+   },
+   {
+    "prompt": "Nguyên mẫu hàm nào không hợp lệ trong C++?",
+    "options": [
+     "int (*func)(int,int);",
+     "int &func(int,int);",
+     "int &func(int a,int &);",
+     "int *func(int,int);",
+     "int *func(int *,int *)*;"
+    ],
+    "multi": false,
+    "answer": 4,
+    "explanation": "Dấu * sau danh sách tham số không hợp lệ. Khai báo đầu là một con trỏ hàm hợp lệ."
+   },
+   {
+    "prompt": "Với các biểu thức thông thường, for(bt1,bt2;bt3,bt4;bt5,bt6) bt7; được thực hiện theo thứ tự nào?",
+    "options": [
+     "Sai cú pháp",
+     "Chạy bt1,bt2 một lần. Mỗi lượt tính bt3 rồi bt4. Nếu bt4 đúng thì chạy bt7, bt5, bt6 và quay lại bt3.",
+     "Thoát ngay khi bt3 sai, không xét bt4",
+     "Chạy bt1,bt2 ở đầu mọi lượt"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Toán tử phẩy trả về kết quả của biểu thức bên phải."
+   },
+   {
+    "prompt": "Cho int M[2][3]={1,2,3,4,5}; Kết luận nào đúng?",
+    "options": [
+     "Sai cú pháp vì thiếu giá trị",
+     "Hai hàng lần lượt là {1,2,3} và {4,5,0}",
+     "Mảng 3 hàng 2 cột",
+     "Giá trị cuối không xác định"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Phần tử chưa được liệt kê được khởi tạo bằng 0."
+   },
+   {
+    "prompt": "Cho hàm int f(int a,int b){return b+a;} Đoạn lệnh sau in gì?\nint i[5]={10,12,14,16,18},*p=i;\nint j=f(*(i+4),*p++); printf(\"%d\",j);",
+    "options": [
+     "Lỗi biên dịch",
+     "24",
+     "26",
+     "28"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Theo C++17, đoạn mã sau có kết quả nào?\nint a=9,b=13;\nint *p=&a,*q=&b;\n++a = ~a + ~~b;\np--;\n*p -= a + ~2;\ncout<<a<<\",\"<<b;",
+    "options": [
+     "1,14",
+     "Không có kết quả xác định",
+     "2,13",
+     "1,13",
+     "2,14"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "p trỏ tới một biến đơn. Dịch p về trước biến đó vượt giới hạn cho phép. Không được giả định a và b nằm liền nhau theo một thứ tự cố định."
+   },
+   {
+    "prompt": "Đoạn mã sau in gì?\n#define INCREMENT(x) ++x\nconst char *ptr=\"DHBK-HN\"; int x=10;\nprintf(\"%s \", INCREMENT(ptr+1));\nprintf(\"%d\", INCREMENT(x+1));",
+    "options": [
+     "BK-HN 12",
+     "HBK-HN 11",
+     "Lỗi biên dịch",
+     "K-HN 13",
+     "DHBK-HN 10"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Macro thay thế trực tiếp. INCREMENT(ptr+1) thành ++ptr+1, còn INCREMENT(1+x) thành ++1+x không hợp lệ."
+   },
+   {
+    "prompt": "Dùng bảng mã ASCII. Đoạn mã sau in gì?\nchar s[]=\"256\"; printf(\"%d\",*s);",
+    "options": [
+     "50",
+     "Một giá trị bất kỳ",
+     "2",
+     "0",
+     "256"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Với các biểu thức thông thường không nạp chồng toán tử phẩy, vòng lặp for(bt1,bt2;bt3,bt4;bt5) bt6; tương đương với lệnh nào?",
+    "options": [
+     "Sai cú pháp",
+     "for(bt1,bt2;bt3;bt4,bt5) bt6;",
+     "for(bt1,bt2,bt3;bt4;bt5,bt3) bt6;",
+     "for(bt1,bt2,bt3;bt4;bt5) bt6;"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "bt3 chạy trước mỗi lần đánh giá bt4. Chỉ bt4 quyết định tiếp tục hay dừng."
+   },
+   {
+    "prompt": "Chương trình C sau in ra ký tự nào?\nint x=8;\nprintf(\"%c\",(x>=5)?(x>=7)?(x>=9)?'A':'B':'C':'D');",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "Chương trình có lỗi"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho const char *s1=\"Hanoi\"; char s2[]={'H','a','n','o','i'}; So sánh strlen(s1) với sizeof(s2) như thế nào?",
+    "options": [
+     "Nhỏ hơn",
+     "Bằng nhau",
+     "Lớn hơn",
+     "Không xác định"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Cả hai đều bằng 5. s2 không có ký tự kết thúc nên không được dùng strlen(s2)."
+   },
+   {
+    "prompt": "Đoạn mã C sau in gì?\nfloat i=10,*j; void *k; k=&i; j=k;\nprintf(\"%f\",(double)*(float *)k);",
+    "options": [
+     "10.000000",
+     "0",
+     "Một địa chỉ",
+     "Lỗi"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   }
+  ]
+ },
+ "kt15": {
+  "title": "Tổng ôn 2023.1",
+  "subject": "Kỹ thuật lập trình",
+  "code": "IT3040",
+  "minutes": 60,
+  "source": "Trắc nghiệm biên tập từ đề gốc · Đáp án tham khảo",
+  "questions": [
+   {
+    "prompt": "Cho hàm int f(int a,int b){return b+a;} Sau khi chuẩn hóa kiểu con trỏ, đoạn mã sau in gì?\nint i[5]={10,12,14,16,18},*p=i;\nint j=f(*i,*p++); printf(\"%d\",*p);",
+    "options": [
+     "Lỗi biên dịch",
+     "10",
+     "20",
+     "12"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho hàm int f(int a,int b){return b+a;} Đoạn mã sau in gì?\nint i[5]={10,12,14,16,18},*p=i,*q=p;\n*q=f(i[0],*p++); printf(\"%d %d\",*p,*q);",
+    "options": [
+     "12 10",
+     "10 12",
+     "20 12",
+     "12 20"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "p trỏ sang i[1] sau khi đọc i[0]. q vẫn trỏ tới i[0], nơi nhận tổng bằng 20."
+   },
+   {
+    "prompt": "Giá trị các phần tử của mảng A sau khi thực hiện đoạn lệnh dưới đây là:\nint A[] = {2, 5, 6, 1};\nint *p = A; \n*p++; *p+=2;\np += 2; *p+=2;",
+    "options": [
+     "5, 5, 8, 1",
+     "3, 7, 6, 3",
+     "2, 5, 6, 3",
+     "2, 7, 6, 3"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Trong lập trình, “syntax” đề cập đến điều gì?",
+    "options": [
+     "Cách đặt tên các biến, hàm và lớp",
+     "Cách phát triển và kiểm tra phần mềm",
+     "Các quy tắc và ngữ pháp sử dụng ngôn ngữ lập trình",
+     "Tất cả đều sai"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Theo chuẩn C, kết quả của đoạn mã sau là gì?\nint f(int a,int b){return b-a;}\nint main(){\n  int i=10,*p=&i;\n  i=f(--i,*p);\n  printf(\"%d\",i);\n}",
+    "options": [
+     "0",
+     "18",
+     "19",
+     "Hành vi không xác định",
+     "20"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Các đối số cùng truy cập i và có ít nhất một thao tác thay đổi i mà không được sắp thứ tự theo chuẩn C. Một kết quả quan sát trên máy không phải đáp án duy nhất."
+   },
+   {
+    "prompt": "Chọn đáp án sai: Khi truy cập tới phần tử ở hàng i cột j của mảng 2 chiều M, ta có thể viết:",
+    "options": [
+     "i[M][j]",
+     "*(*(M+i)+j)",
+     "M[i][j]",
+     "j[M][i]"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "i[M] tương đương M[i]. Đổi i và j làm đổi hàng và cột."
+   },
+   {
+    "prompt": "Chọn thứ tự ưu tiên đúng của các toán tử logic trong C/C++ từ cao đến thấp.",
+    "options": [
+     "?: , ! , ||",
+     "|| , ! , ?:",
+     "! , || , ?:",
+     "Toán tử ! rồi ?: rồi ||"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Theo chuẩn C, kết quả của đoạn mã sau là gì?\nint f(int a,int b){return b+a;}\nint main(){\n  int i=10,*p=&i;\n  i=f(i--,(*p)--);\n  printf(\"%d\",i);\n}",
+    "options": [
+     "0",
+     "18",
+     "19",
+     "Hành vi không xác định",
+     "20"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Các đối số cùng truy cập i và có ít nhất một thao tác thay đổi i mà không được sắp thứ tự theo chuẩn C. Một kết quả quan sát trên máy không phải đáp án duy nhất."
+   },
+   {
+    "prompt": "Integrated Development Environment (IDE) là gì trong lập trình?",
+    "options": [
+     "Quy trình kiểm tra chất lượng trước khi phát hành",
+     "Phần mềm tích hợp công cụ viết mã, xây dựng và gỡ lỗi chương trình",
+     "Tập hợp tài liệu hướng dẫn lập trình",
+     "Tất cả đều sai"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Theo chuẩn C, kết quả của đoạn mã sau là gì?\nint f(int a,int b){return b+a;}\nint main(){\n  int i=10,*p=&i;\n  i=f(i,--*p);\n  printf(\"%d\",i);\n}",
+    "options": [
+     "0",
+     "18",
+     "19",
+     "Hành vi không xác định",
+     "20"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Các đối số cùng truy cập i và có ít nhất một thao tác thay đổi i mà không được sắp thứ tự theo chuẩn C. Một kết quả quan sát trên máy không phải đáp án duy nhất."
+   },
+   {
+    "prompt": "Cho int M[2][3]={1,2,3,4,5}; Kết luận nào đúng?",
+    "options": [
+     "Sai cú pháp vì thiếu giá trị",
+     "Hai hàng lần lượt là {1,2,3} và {4,5,0}",
+     "Mảng 3 hàng 2 cột",
+     "Giá trị cuối không xác định"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Phần tử chưa được liệt kê được khởi tạo bằng 0."
+   },
+   {
+    "prompt": "Giá trị các phần tử của A sau đoạn mã sau là gì?\nint A[]={2,5,6,1};\nint *p=A+1; *p--; *p+=2; p+=2; *p+=2;",
+    "options": [
+     "2,7,6,3",
+     "4,5,8,1",
+     "4,7,6,3",
+     "4,5,6,3"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chương trình C sau in ra ký tự nào?\nint x=9;\nprintf(\"%c\",(x>=5)?(x>=7)?(x>=9)?'A':'B':'C':'D');",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "Chương trình có lỗi"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Với các biểu thức thông thường, for(bt1,bt2;bt3,bt4;bt5,bt6) bt7; được thực hiện theo thứ tự nào?",
+    "options": [
+     "Sai cú pháp",
+     "Chạy bt1,bt2 một lần. Mỗi lượt tính bt3 rồi bt4. Nếu bt4 đúng thì chạy bt7, bt5, bt6 và quay lại bt3.",
+     "Thoát ngay khi bt3 sai, không xét bt4",
+     "Chạy bt1,bt2 ở đầu mọi lượt"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Toán tử phẩy trả về kết quả của biểu thức bên phải."
+   },
+   {
+    "prompt": "Khi cấp phát lại mảng ba chiều float ***M từ kích thước mo × ro × co sang mn × rn × cn, phần tử mới ở [k][i][j] cần được lấy từ M cũ khi nào để giữ dữ liệu còn vừa trong mảng mới? Giả sử các chỉ số mới hợp lệ và không âm.",
+    "options": [
+     "k<mn && i<rn && j<cn",
+     "k<mo && i<ro && j<co",
+     "k<=mo && i<=ro && j<=co",
+     "k<mo || i<ro || j<co"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Chỉ sao chép phần giao của hai miền chỉ số trước khi giải phóng từng hàng và lớp của mảng cũ."
+   },
+   {
+    "prompt": "Đoạn mã C sau có kết quả nào?\nfloat i=10,*j; void *k; k=&i; j=k;\nprintf(\"%.2f\",j);",
+    "options": [
+     "Hành vi không xác định",
+     "0",
+     "In ra một địa chỉ",
+     "10"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "%f cần giá trị double nhưng j là con trỏ. Có thể truyền *j để in số thực."
+   },
+   {
+    "prompt": "Cho const char *s1=\"Hanoi\"; char s2[]={'H','a','n','o','i'}; So sánh strlen(s1) với sizeof(s2) như thế nào?",
+    "options": [
+     "Nhỏ hơn",
+     "Bằng nhau",
+     "Lớn hơn",
+     "Không xác định"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Cả hai đều bằng 5. s2 không có ký tự kết thúc nên không được dùng strlen(s2)."
+   },
+   {
+    "prompt": "Chương trình sau in gì?\nint A[]={4,5,6,3,9};\nint *p=A; *p++; *p+=2; p+=2; *p+=2;\nfor(int i:A)cout<<i<<\",\";",
+    "options": [
+     "5,5,8,3,9",
+     "Lỗi biên dịch",
+     "5,5,6,5,9",
+     "4,7,6,5,9"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Trên hệ little-endian dùng float IEEE 754 đơn chính xác 32 bit, đoạn mã sau in gì?\nfloat x=2.5f;\nunsigned char *p=(unsigned char *)&x;\nprintf(\"%d\",*(p+2));",
+    "options": [
+     "0",
+     "64",
+     "32",
+     "Không xác định"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Đã ghi rõ phép ép kiểu và kiến trúc. 2.5f là 0x40200000, thứ tự byte trong bộ nhớ là 00 00 20 40. Byte thứ ba bằng 32."
+   },
+   {
+    "prompt": "Kết quả của đoạn mã C++17 sau là gì?\nauto sum=[](auto v1,auto v2){\n  static int C=0; cout<<++C<<\": \"<<v1+v2<<\" - \";\n};\nsum(10,20); sum(15,25); sum(1.2,2.3); sum(2,3); sum(4.0,5.5); sum(3,5);",
+    "options": [
+     "0: 30 - 1: 40 - 2: 3.5 - 3: 5 - 4: 9.5 - 5: 8 -",
+     "Lỗi biên dịch",
+     "1: 30 - 2: 40 - 1: 3.5 - 3: 5 - 2: 9.5 - 4: 8 -",
+     "1: 30 - 2: 40 - 3: 3.5 - 4: 5 - 5: 9.5 - 6: 8 -"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Hai phiên bản cho cặp int và cặp double có biến C riêng. Đã chuẩn hóa dấu kết thúc khai báo lambda."
+   },
+   {
+    "prompt": "Chương trình C++ sau in gì?\nint x=1,y=2;\nauto func=[&,y](int a) mutable { x+=y++ + a; };\nfunc(10); cout<<x<<\",\"<<y;",
+    "options": [
+     "12,2",
+     "Lỗi biên dịch",
+     "13,3",
+     "Không xác định",
+     "13,2"
+    ],
+    "multi": false,
+    "answer": 4,
+    "explanation": ""
+   },
+   {
+    "prompt": "Giả sử bạn cần cấp phát động cho một mảng arr có kích thước mxn với m hàng \nvà n cột. Hãy chọn đoạn chương trình thực hiện đúng việc cấp phát trong các \nđoạn chương trình sau đây.\nSelect one:",
+    "options": [
+     "int **arr;\narr = new int**[n];\nfor (int i = 0; i< n; i++)\narr[i] = new int*[m];",
+     "int *arr;\narr = new int[n];\nfor (int i = 0; i< m; i++)\narr[i] = new int[m];",
+     "int **arr;\narr = new int*[m];\nfor (int i = 0; i< m; i++)\narr[i] = new int [n];",
+     "int **arr;\narr = new int*[n];\nfor (int i = 0; i< m; i++)\narr[i] = new int[m];",
+     "int *arr;\narr = new int[m];\nfor (int i = 0; i< n; i++)\narr[i] = new int[n];"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Dòng kết quả thứ ba khi chạy chương trình C++ sau là gì?\ntemplate<typename T> T maxval(T x,T y){\n  static int count=0;\n  cout<<++count<<\",\";\n  return x>y?x:y;\n}\nint main(){\n  cout<<maxval(3,7)<<endl;\n  cout<<maxval(6.34,18.523)<<endl;\n  cout<<maxval(16.34,28.523)<<endl;\n  cout<<maxval('a','6')<<endl;\n  cout<<maxval(5.2,4.5)<<endl;\n}",
+    "options": [
+     "28.523",
+     "Lỗi biên dịch",
+     "2,28.523",
+     "3,28.523",
+     "Không xác định"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Mỗi kiểu T có một biến đếm static riêng. Các lời gọi với double ở dòng kết quả 2, 3 và 5 có bộ đếm lần lượt là 1, 2 và 3."
+   },
+   {
+    "prompt": "Cho hàm int f(int a,int b){return b+a;} Đoạn lệnh sau in gì?\nint i[5]={10,12,14,16,18},*p=i+3;\nint j=f(*i,*p--); printf(\"%d\",j);",
+    "options": [
+     "Lỗi biên dịch",
+     "22",
+     "30",
+     "26"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn thứ tự ưu tiên đúng trong C/C++ từ cao xuống thấp.",
+    "options": [
+     "Dấu phẩy, %, !=, *",
+     "||, !, !=, ++ hậu tố",
+     "[], -, !=, ?:",
+     "Toán tử ! rồi != rồi || rồi /"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Đoạn mã C++ sau in gì?\nint x=1,y=2;\nauto func=[&,y](int a){x+=y++ + a;};\nfunc(10); cout<<x<<\",\"<<y;",
+    "options": [
+     "12,2",
+     "Lỗi biên dịch",
+     "13,3",
+     "Không xác định",
+     "13,2"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "y được bắt theo giá trị và lambda không có mutable nên không được tăng bản sao của y."
+   },
+   {
+    "prompt": "Theo C++17, đoạn mã sau có kết quả nào?\nint a=15,b=10;\nint *p=&a,*q=&b;\n*p++ += b ^ ~a--;\np-=2;\n*p += 2;\ncout<<a<<\",\"<<b;",
+    "options": [
+     "10,10",
+     "Không có kết quả xác định",
+     "10,12",
+     "8,10",
+     "8,12"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "p trỏ tới một biến đơn. Dịch p về trước biến đó vượt giới hạn cho phép. Không được giả định a và b nằm liền nhau theo một thứ tự cố định."
+   },
+   {
+    "prompt": "Dòng đầu tiên gây lỗi trong đoạn mã C++ sau là dòng nào?\n[4] float x=10;\n[5] const float y=10.5;\n[6] float *const ptr=&x;\n[7] *ptr=19;\n[8] *ptr+=1;\n[9] ptr+=1;",
+    "options": [
+     "In 20",
+     "Dòng 8",
+     "Dòng 6",
+     "Dòng 9"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Con trỏ hằng không thể đổi địa chỉ sau khi khởi tạo."
+   },
+   {
+    "prompt": "Các phần tử của A sau đoạn mã sau là gì?\nint A[]={2,4,6,8,10};\nint *p=A+1; *p++; *p+=3; p+=2; *p+=1;",
+    "options": [
+     "2,7,8,9,11",
+     "Chương trình có lỗi",
+     "5,6,7,8,11",
+     "2,4,7,10,14",
+     "2,4,9,8,11"
+    ],
+    "multi": false,
+    "answer": 4,
+    "explanation": "*p++ dịch p sang phần tử tiếp theo. Hai phép cộng tác động lên A[2] và A[4]."
+   },
+   {
+    "prompt": "Cho hàm int f(int a,int b){return b+a;} Đoạn lệnh sau in gì?\nint i[5]={10,12,14,16,18},*p=i;\nint j=f(*(i+4),*p++); printf(\"%d\",j);",
+    "options": [
+     "Lỗi biên dịch",
+     "24",
+     "26",
+     "28"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Đoạn mã sau in gì?\n#define INCREMENT(x) ++x\nconst char *ptr=\"DHBK-HN\"; int x=10;\nprintf(\"%s \", INCREMENT(ptr+1));\nprintf(\"%d\", INCREMENT(x+1));",
+    "options": [
+     "BK-HN 12",
+     "HBK-HN 11",
+     "Lỗi biên dịch",
+     "K-HN 13",
+     "DHBK-HN 10"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Macro thay thế trực tiếp. INCREMENT(ptr+1) thành ++ptr+1, còn INCREMENT(1+x) thành ++1+x không hợp lệ."
+   },
+   {
+    "prompt": "Đoạn mã sau in gì?\n#define MAX(x,y) ((x)>(y)?(x):(y))\nint a=0,b=1;\nint c=MAX(a++,b++);\ncout<<c;",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "0",
+     "Lỗi biên dịch"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Macro khai triển đối số b hai lần. b được tăng một lần lúc so sánh và thêm một lần trong nhánh được chọn."
+   },
+   {
+    "prompt": "Cho int M[2][3]. Lệnh nào không luôn gán đúng phần tử ở hàng i, cột j với chỉ số hợp lệ?",
+    "options": [
+     "(*(i+M))[j]=10;",
+     "i[M][j]=15;",
+     "j[M][i]=20;",
+     "*(j+*(M+i))=17;"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "j[M][i] tương đương M[j][i], có thể vượt phạm vi hàng."
+   }
+  ]
+ },
+ "kt14": {
+  "title": "Trắc nghiệm thầy Vượng",
+  "subject": "Kỹ thuật lập trình",
+  "code": "IT3040",
+  "minutes": 60,
+  "source": "Trắc nghiệm biên tập từ đề gốc · Đáp án tham khảo",
+  "questions": [
+   {
+    "prompt": "Cho các khai báo int one; double two; long four; Phép gán nào sai cú pháp?\n(I) one = 73 % 4;\n(II) 2.4 = two;\n(III) four = 2 * 3;",
+    "options": [
+     "Chỉ I",
+     "Chỉ II",
+     "II và III",
+     "Cả ba"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Không thể gán giá trị cho hằng số 2.4."
+   },
+   {
+    "prompt": "Câu lệnh nào định nghĩa một hằng nguyên ABC bằng 10 trong C++?",
+    "options": [
+     "int ABC=10;",
+     "#define ABC=10;",
+     "const int ABC=10;",
+     "#define ABC 10;"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Dấu chấm phẩy ở cuối macro cũng trở thành một phần của văn bản thay thế."
+   },
+   {
+    "prompt": "Kết quả của đoạn mã sau là gì?\nfor(int i=1;i<10;i++){ cout << i << \" \"; i++; }",
+    "options": [
+     "1 3 5 7 9",
+     "1 2 3 5 7 9",
+     "2 4 6 8",
+     "Kết quả khác"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho biết kết quả của chương trình.\nint Dau=1,S=0;\nfor(int i=1;i<=6;i++){ S+=Dau*i; Dau=-Dau; }\ncout<<S;",
+    "options": [
+     "-2",
+     "-3",
+     "-4",
+     "-5"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Dòng nào sai trong đoạn khai báo đã chuẩn hóa sau?\n[1] long x=1, *px, *py;\n[2] px=&x; *px=5;\n[3] py=6;\n[4] py=&x;",
+    "options": [
+     "[1]",
+     "[2]",
+     "[3]",
+     "[2] và [3]",
+     "Không có dòng sai"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Đề gốc bị thiếu dấu phẩy và chưa khởi tạo px. Với khai báo đã sửa, số nguyên 6 không thể gán trực tiếp cho con trỏ."
+   },
+   {
+    "prompt": "Kết quả trong C++17 là gì?\nint f(int a,int b,int& c){ a++; b+=a; c=a+b; return a+b+c; }\nint x=1,y=2,z=3;\ncout<<f(x,y,z)<<\" \"<<x+y+z;",
+    "options": [
+     "12 9",
+     "12 6",
+     "6 12",
+     "6 9"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "c tham chiếu đến z nên z tăng thành 6. x và y giữ nguyên."
+   },
+   {
+    "prompt": "Giá trị lớn nhất mà hàm sau có thể trả về với size không âm là gì?\nint numLessThanValue(const int a[], int size,int val){\n  int total=0;\n  for(int i=0;i<size;i++) if(a[i]<val)total++;\n  return total;\n}",
+    "options": [
+     "0",
+     "1",
+     "size - 1",
+     "size",
+     "size * 2"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Biểu thức sau khi chuyển thành số nguyên có giá trị nào?\n((42 && 24) || (21 && 12))",
+    "options": [
+     "0",
+     "1",
+     "4224",
+     "2112",
+     "Không hợp lệ"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chương trình sau in ra gì?\nvoid myst(int a,int *b){a*=*b; *b=2+a;}\nint u=2,v=3; myst(u,&v); cout<<u<<\" \"<<v;",
+    "options": [
+     "2 3",
+     "8 3",
+     "6 3",
+     "6 8",
+     "2 8"
+    ],
+    "multi": false,
+    "answer": 4,
+    "explanation": ""
+   },
+   {
+    "prompt": "Trong bảng mã ASCII, biểu thức '1' + '1' có giá trị nào?",
+    "options": [
+     "2",
+     "98",
+     "\"11\"",
+     "'2'",
+     "Sai cú pháp"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Ký tự '1' mang mã 49."
+   },
+   {
+    "prompt": "Hàm f đếm số ký tự trước ký tự kết thúc chuỗi. Đoạn mã sau in gì?\nconst char *s[]={\"Truong Cao Dang CN4\",\"Cao Dang CN4\",\"CN4\"};\nint a=0;\nfor(int i=1;i<3;i++) if(f(s[a])<f(s[i])) a=i;\ncout<<s[a];",
+    "options": [
+     "Truong Cao Dang CN4",
+     "Cao Dang CN4",
+     "CN4",
+     "Kết quả khác"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho biết kết quả sau.\nconst char *s=\"Ngon Ngu Lap Trinh C++\";\ns+=8; cout<<s;",
+    "options": [
+     "Ngon Ngu C++",
+     "Lap Trinh C++",
+     "Ngon Ngu Lap Trinh C++",
+     "Ngon Ngu Lap Trinh"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Đoạn mã sau in ra chuỗi nào?\nvoid function(char *s1,const char *s2){while((*s1++=*s2++));}\nchar s2[100]; const char *s1=\"Giao Trinh Ngon Ngu C++\";\nfunction(s2,s1); cout<<s2;",
+    "options": [
+     "Giao Trinh Ngon Ngu",
+     "Giao Trinh Ngon Ngu C++",
+     "Ngon Ngu C++",
+     "Giao Trinh C++"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Đoạn mã sau in ra gì?\nconst char *workdays[]={\"Monday\",\"Tuesday\",\"Wednesday\",\"Thursday\",\"Friday\"};\nconst char **work_day=workdays;\ncout<<*++work_day;",
+    "options": [
+     "Monday",
+     "Tuesday",
+     "Wednesday",
+     "Thursday"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Hàm f duyệt s, nếu gặp ký tự k thì xóa nó bằng cách dịch phần sau sang trái và xét lại vị trí vừa xóa. Với s = \"aabaccba\", sau f(s,'a') chuỗi là gì?",
+    "options": [
+     "Aabc",
+     "bccb",
+     "caba",
+     "aaaa"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Hàm sau trả về giá trị nào với mảng {0,25,-9,1,0,-5,-18,3} và n=8?\nint f(int a[],int n){\n  int m;\n  for(int i=0;i<n;i++) if(a[i]%2!=0){ m=a[i]; break; }\n  for(int i=0;i<n;i++) if(m>a[i] && a[i]%2!=0) m=a[i];\n  return m;\n}",
+    "options": [
+     "25",
+     "-9",
+     "0",
+     "-18"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Giá trị nhỏ nhất trong các số lẻ là -9."
+   },
+   {
+    "prompt": "Mảng ban đầu là {-8,0,20,15,3,4,2,5}. Mảng sau khi thực hiện vòng lặp sau là gì?\nfor(int i=0;i<n-1;i++)\n  for(int j=i+1;j<n;j++)\n    if(a[i]>a[j] && a[i]%2==0 && a[j]%2==0) swap(a[i],a[j]);",
+    "options": [
+     "-8,0,20,15,3,4,2,5",
+     "-8,0,2,15,3,4,20,5",
+     "-8,0,2,3,4,5,15,20",
+     "Kết quả khác"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Hàm f1(x) trả về 1 nếu x là số nguyên tố và 0 nếu không phải. Đoạn mã sau in gì?\nint a[]={1,5,9,23,7,12,6},t=0;\nfor(int i=0;i<7;i++) if(f1(a[i])) t+=a[i];\ncout<<t;",
+    "options": [
+     "61",
+     "35",
+     "23",
+     "1"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho a = {5,-8,0,6,9}, n=5, k=2. Mảng sau khi thực hiện đoạn mã sau là gì?\nfor(int i=k;i<n-1;i++) a[i]=a[i+1];\nn--;",
+    "options": [
+     "0,6,9,5",
+     "0,5,6,9",
+     "5,-8,6,9",
+     "-8,5,6,9"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Kết quả của đoạn mã sau là gì?\nint a[]={-2,5,3,-25,12,5},i=0;\nwhile(i<6){ if(a[i]<0) cout<<a[i]<<\" \"; i++; }",
+    "options": [
+     "-2 -25",
+     "-25 -2",
+     "-2",
+     "-25"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho mã sau. Kết quả in ra là gì?\nint values[5]={80,70,90,85,80};\nfor(int i=0;i<5;i++) cout<<values[i]<<\" \";",
+    "options": [
+     "80 70 90 85 80",
+     "70 80 80 85 90",
+     "90 85 80 80 70",
+     "Không có câu đúng"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Hàm f1 kiểm tra số nguyên tố. Tính t sau vòng lặp.\nint a[]={1,5,-9,0,2,4,3},t=0;\nfor(int i=0;i<7;i++) if(f1(a[i])==1) t++;",
+    "options": [
+     "2",
+     "3",
+     "4",
+     "1"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Giá trị in ra là gì?\nint a[]={5,4,6,7},n=4; float t=0;\nfor(int i=0;i<n;i++) t+=a[i];\nt/=n; cout<<t;",
+    "options": [
+     "10",
+     "12",
+     "5.5",
+     "Kết quả khác"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho a = {1,3,3,-9,5,3}, n=6, x=3. Mảng còn lại sau vòng lặp là gì?\nfor(int i=0;i<n;i++) if(a[i]==x){\n  for(int j=i;j<n-1;j++) a[j]=a[j+1];\n  i--; n--;\n}",
+    "options": [
+     "5 1 -9",
+     "3 3 3",
+     "1 -9 5",
+     "1 5 -9"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Đoạn mã C++ sau in gì?\nint a=1,b=5;\na+=++b+=2;\n(a>b)?cout<<++a<<\" \"<<b:cout<<b<<\" \"<<++a;",
+    "options": [
+     "2 7",
+     "3 6",
+     "9 8",
+     "10 8"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "++b cho 6, sau đó cộng 2 được 8. a trở thành 9 trước khi ++a."
+   },
+   {
+    "prompt": "Cho a={-9,-1,0,3,0,-1,-9}, n=7. Giá trị flag sau vòng lặp là gì?\nint flag=1;\nfor(int i=0;i<n/2;i++) if(a[i]!=a[n-i-1]){flag=0;break;}",
+    "options": [
+     "0",
+     "1",
+     "-1",
+     "Kết quả khác"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho a={10,9,7,-9,0,-8,1}, n=7. Mô tả nào đúng?\nint flag=1;\nfor(int i=0;i<n-1;i++) if(a[i]<a[i+1]){flag=0;break;}\ncout<<flag;",
+    "options": [
+     "In 0",
+     "Không in gì",
+     "Kiểm tra mảng có được sắp không tăng hay không",
+     "Cả A và C"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho a={-9,-1,0,3,4,10,91}, n=7. Mô tả nào đúng?\nint flag=1;\nfor(int i=0;i<n-1;i++) if(a[i]>a[i+1]){flag=0;break;}\ncout<<flag;",
+    "options": [
+     "In 0",
+     "Không in gì",
+     "Kiểm tra mảng có được sắp không giảm hay không",
+     "Cả A và C"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Đoạn mã sau cho kết quả gì?\nint a[]={1,-100,2,5,0},m=*a;\nfor(int i=1;i<5;i++) if(m<*(a+i)) m=*(a+i);\ncout<<m;",
+    "options": [
+     "-100",
+     "1",
+     "0",
+     "5"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Kết quả đoạn mã sau là gì?\nint a=2,b=4;\nswitch(b){\n  case 5:b-=2;\n  default:a=b--;\n  case 2:a--;\n}\ncout<<a<<\" \"<<b;",
+    "options": [
+     "2 4",
+     "1 3",
+     "3 3",
+     "Kết quả khác"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Không có case 4 nên chạy default rồi đi tiếp vào case 2 do thiếu break."
+   },
+   {
+    "prompt": "Đoạn mã sau in gì?\nint i=1,n=0;\nwhile(i>n){\n  while(i<4) i+=2;\n  n++; i-=3;\n}\ncout<<i<<\" \"<<n;",
+    "options": [
+     "1 2",
+     "0 1",
+     "Kết quả khác",
+     "Chương trình bị lỗi"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Sau hai lượt, cặp (i,n) lần lượt là (2,1) và (1,2)."
+   },
+   {
+    "prompt": "Kết quả đoạn mã sau là gì?\nvoid doi(int *a,int b){*a=b; *a+=b++;}\nint x,y; doi(&x,y=2); cout<<x<<\" \"<<y;",
+    "options": [
+     "4 2",
+     "2 4",
+     "Kết quả khác",
+     "Lỗi"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Hàm sau in gì khi gọi f(123)?\nvoid f(unsigned x){\n  cout<<x%10;\n  if(x/10==0)return;\n  f(x/10);\n}",
+    "options": [
+     "123",
+     "321",
+     "Kết quả khác",
+     "Lỗi gọi hàm"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chương trình C++ sau cho kết quả gì?\ndouble m=3.4,*p=&m;\ndouble r=5.6,*q=&r;\ndouble &v=q;\ncout<<*p<<\" \"<<v;",
+    "options": [
+     "3.4 5.6",
+     "5.6 3.4",
+     "Kết quả khác",
+     "Lỗi biên dịch"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "q là double*, không thể dùng để khởi tạo double&."
+   },
+   {
+    "prompt": "Đoạn mã C++ sau in ra gì?\nchar name[15]=\"Trung Tam Tin Hoc CCS\";\ncout<<name+10;",
+    "options": [
+     "Trung Tam",
+     "Tin Hoc CCS",
+     "Trung Tam Tin Hoc CCS 10",
+     "Lỗi biên dịch"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Với mã ASCII và thư viện đầy đủ, chương trình sau in gì?\nchar s[]=\"Good Luck\"; int i=0;\nwhile(s[i]!=0){\n  if(isalpha(s[i])){ if(s[i]<97) s[i]+=32; else s[i]-=32; }\n  i++;\n}\ncout<<s;",
+    "options": [
+     "Good Luck",
+     "gOOD lUCK",
+     "GOOD LUCK",
+     "good luck"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Đoạn mã sau in gì?\nfor(int num=2;num<=60;num+=(num+10)%20==0?10:2) cout<<num<<\" \";",
+    "options": [
+     "4 6 8 10 20 22 24 26 28 30 40 42 44 46 48 50 60",
+     "4 6 8 10 12 14 16 18 20 22 24 26 28 30 40 50 60",
+     "4 6 8 10 12 14 16 18 20 22 24 26 28 30 48 50 60",
+     "2 4 6 8 10 20 22 24 26 28 30 40 42 44 46 48 50 60"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Bổ sung số 2 bị thiếu trong phương án gốc. Tại 10, 30 và 50, bước tăng là 10."
+   },
+   {
+    "prompt": "Đoạn mã sau in gì?\nint a=5,b=6,c=7;\nif(a>b)\n  if(b<c)c=a;\n  else c=b;\ncout<<\"c = \"<<c;",
+    "options": [
+     "6",
+     "7",
+     "Kết quả khác",
+     "Không có kết quả"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "else thuộc if gần nhất. Vì a > b sai nên c giữ nguyên."
+   },
+   {
+    "prompt": "Đoạn mã sau in gì?\nint a=5,b=6,c=7;\nif(a>b){ if(b<c)c=a; }\nelse c=b;\ncout<<\"c = \"<<c;",
+    "options": [
+     "6",
+     "7",
+     "Kết quả khác",
+     "Không có kết quả"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Với khai báo int f(int *); double v=1.2; double *pv=&v; lời gọi f((int *)*pv); có kết quả nào trong C++ chuẩn?",
+    "options": [
+     "1",
+     "0",
+     "Giá trị khác",
+     "Lỗi biên dịch"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Không được ép trực tiếp giá trị double sang con trỏ int*."
+   },
+   {
+    "prompt": "Đoạn mã sau in gì?\nint a[]={1,2,3,4,5}; int i=3,tmp; bool swap=true;\nif(swap) tmp=a[i]; a[i]=a[i+1]; a[i+1]=tmp;\nfor(i=0;i<5;i++)cout<<a[i]<<\" \";",
+    "options": [
+     "2 3 4 5",
+     "2 3 5 4",
+     "4 3 2 1",
+     "Kết quả khác"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Chương trình in 1 2 3 5 4."
+   },
+   {
+    "prompt": "Trong C++ chuẩn, đoạn mã này có chạy được không?\nint n=12; ++n=100;\nchar *p=\"hello\";\n*p++='x'; *++p='x'; *p++='x';",
+    "options": [
+     "100 x x",
+     "12 100 hello x",
+     "12 12 hello hello",
+     "Kết quả khác",
+     "Lỗi chương trình"
+    ],
+    "multi": false,
+    "answer": 4,
+    "explanation": "Không thể gán literal chuỗi cho char* trong C++11 trở lên. Không được sửa nội dung literal."
+   },
+   {
+    "prompt": "Kết quả của đoạn mã C++ sau là gì?\ndouble m=3.4,*p,q; double r=5.6;\np=&m; q=&r; double *v=q;\ncout<<*p<<\" \"<<*v;",
+    "options": [
+     "3.4 5.6",
+     "5.6 3.4",
+     "Giá trị khác",
+     "Lỗi biên dịch"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "q là double, không phải double*."
+   },
+   {
+    "prompt": "Với x là số nguyên, switch(x) có hai case 1, 2 và default, mỗi case có break. Thay bằng if (x==1) … else if (x==2) … else … với cùng các lệnh thì sao?",
+    "options": [
+     "Kết quả giống nhau",
+     "Kết quả khác nhau",
+     "Hai cách đều không cho kết quả",
+     "Cả hai đều lỗi"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Kết quả là gì?\nint divide(int a,int b=2){return a/b;}\ncout<<divide(12)<<\" \"<<divide(20,4);",
+    "options": [
+     "12 5",
+     "6 5",
+     "Giá trị khác",
+     "Lỗi"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Đoạn mã sau có kết quả nào?\nint divide(int a,int b=2){return a/b;}\ncout<<divide(12); cout<<divide(20,,4);",
+    "options": [
+     "12 5",
+     "6 5",
+     "Giá trị khác",
+     "Lỗi biên dịch"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Kết quả đoạn mã sau là gì?\nint divide(int a,int b){return a/b;}\nfloat divide(float a,float b){return a/b;}\nint x=5,y=2; float n=5,m=2;\ncout<<divide(x,y)<<\" \"<<divide(n,m);",
+    "options": [
+     "2.5 2.5",
+     "2 2.5",
+     "Lỗi nạp chồng",
+     "Kết quả khác"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Giả sử char, short, long có kích thước đôi một khác nhau. Hàm increase(void* data, int type) dùng switch(type) và sizeof để tăng giá trị tại data thêm 1 theo đúng kiểu. Giá trị a, b, c sau các lệnh là gì?\nchar a=5; short b=9; long c=12;\nincrease(&a,sizeof(a)); increase(&b,sizeof(b)); increase(&c,sizeof(c));",
+    "options": [
+     "5,9,12",
+     "6,10,13",
+     "Kết quả khác",
+     "Lỗi"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Giá trị Test(36,21) là bao nhiêu?\nint Test(int a,int b){\n  if(a==b)return a;\n  if(a>b)return Test(a-b,b);\n  return Test(a,b-a);\n}",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "Giá trị khác"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Giá trị Test(8) bằng bao nhiêu?\nint Test(int n){ if(n==1)return 1; return Test(n-1)+n; }",
+    "options": [
+     "12",
+     "16",
+     "24",
+     "36"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Kết quả đoạn mã sau là gì?\nint number=7317,convert=0;\nfor(;number>0;number/=10) convert=convert*10+number%10;\ncout<<convert;",
+    "options": [
+     "7337",
+     "7137",
+     "Kết quả khác",
+     "Lỗi"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Đoạn mã sau in gì?\nint i=0,n=33;\nwhile(i<n-1){ i++; if(n%i==0)cout<<i<<\" \"; }",
+    "options": [
+     "3 5",
+     "5 11",
+     "1 3 11",
+     "11 33"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Giá trị flag bằng bao nhiêu?\nint a[]={-9,-1,0,3,0,-1,-9},n=7,flag=1;\nfor(int i=0;i<n/2;i++) if(a[i]==a[n-i-1]){flag=0;break;}",
+    "options": [
+     "0",
+     "1",
+     "Giá trị khác",
+     "Lỗi"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho mảng a={1,25,-9,20,0,37,-18,3}. Đoạn mã sau in gì?\nint i=0,m;\nwhile(i<8 && a[i]%2!=0)i++;\nfor(int j=i;j<8;j++) if(m<a[j] && a[j]%2==0)m=a[j];\ncout<<m;",
+    "options": [
+     "25",
+     "27",
+     "37",
+     "Không có kết quả xác định"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "m chưa được khởi tạo khi đọc lần đầu. Nếu gán m=a[i] sau vòng while thì kết quả là 20."
+   },
+   {
+    "prompt": "Kết quả đoạn mã sau là gì?\nint a[3][3]={1,2,3,4,5,6,7,8,9},t=0;\nfor(int i=0;i<3;i++)t+=a[i][i];\ncout<<t;",
+    "options": [
+     "10",
+     "13",
+     "15",
+     "16"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Kết quả đoạn mã sau là gì?\nint a[3][3]={5,-2,3,4,0,6,4,7,8},t=0;\nfor(int i=0;i<3;i++)t+=a[i][3-i-1];\ncout<<t;",
+    "options": [
+     "6",
+     "12",
+     "7",
+     "10",
+     "Kết quả khác"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho int a[3][3]={1,5,0,-9,7,12,3,15,6}; Giá trị f(a,1) là bao nhiêu?\nint f(int a[][3],int k){ int t=0; for(int i=0;i<3;i++) t+=a[k][i]; return t; }",
+    "options": [
+     "6",
+     "10",
+     "23",
+     "24"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chức năng của hàm strlen(s) với chuỗi C hợp lệ là gì?",
+    "options": [
+     "Đếm số khoảng trắng",
+     "Trả về độ dài chuỗi theo byte, không tính ký tự kết thúc",
+     "Trả về chỉ số ký tự null đầu tiên tính từ 0",
+     "Cả B và C"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Hàm strcat(s1,s2) dùng để làm gì khi s1 có đủ dung lượng?",
+    "options": [
+     "Tìm vị trí s2 trong s1",
+     "Tìm vị trí s1 trong s2",
+     "Nối s2 vào cuối s1",
+     "Trả về chỉ số ký tự null"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Kết quả đoạn mã sau là gì?\nint sum,value,inc;\nfor(int i=0;i<=10;i++){value++; sum+=value; inc++;}\ncout<<sum/inc;",
+    "options": [
+     "10",
+     "4",
+     "44",
+     "Chương trình dùng biến chưa khởi tạo nên không có kết quả xác định"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   }
+  ]
+ },
+ "kt19": {
+  "title": "Ôn tập trắc nghiệm",
+  "subject": "Kỹ thuật lập trình",
+  "code": "IT3040",
+  "minutes": 60,
+  "source": "Trắc nghiệm biên tập từ đề gốc · Đáp án tham khảo",
+  "questions": [
+   {
+    "prompt": "Chọn phát biểu ĐÚNG về hàm có tham số ngầm định trong C++",
+    "options": [
+     "Khi hàm có tham số ngầm định có prototype, thì giá trị ngầm định trong định nghĩa hàm có ý nghĩa cao hơn giá trị định nghĩa trong prototype.",
+     "Khi nạp chồng toán tử cộng hai ngôi, không được dùng đối số mặc định cho toán hạng.",
+     "Tham số ngầm định của hàm có thể nằm ở vị trí bất kỳ trong hàm có danh sách tham số nhiều hơn các tham số ngầm định.",
+     "Tất cả các phát biểu trên đều sai."
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Xét các toán tử hai ngôi thông thường. Toán tử gọi hàm operator() là một ngoại lệ."
+   },
+   {
+    "prompt": "Trong những phát biểu sau đây về sử dụng các khoảng trắng trong phong cách lập trình, phát biểu nào ĐÚNG?",
+    "options": [
+     "Sử dụng tab thay cho space để căn lề (indentation)",
+     "Sử dụng khoảng trắng để mã nguồn dễ đọc",
+     "Không nên sử dụng tính năng tự động căn lề của trình soạn thảo",
+     "Không cần phải căn lề do việc căn lề không làm thay đổi việc biên dịch chương trình"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Một biến được gọi là biến toàn cục nếu:",
+    "options": [
+     "Nó được khai báo trong tất cả các hàm, ngoại trừ hàm main().",
+     "Nó được khai báo bên trong hàm main().",
+     "Nó được khai báo ngoài tất cả các hàm, kể cả hàm main()",
+     "Nó được khai báo bên ngoài hàm main()."
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Một biến được gọi là một biến cục bộ nếu:",
+    "options": [
+     "Nó được khai báo bên trong các hàm ngoại trừ hàm main().",
+     "Nó được khai báo bên trong hàm main().",
+     "Nó được khai báo bên ngoài các hàm kể cả hàm main().",
+     "Nó được khai báo bên trong các hàm kể cả hàm main()."
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Để hiển thị fileName và lineNumber của một file mã nguồn C bất kỳ và một dòng bất kỳ, ta dùng các macro nào sau đây:",
+    "options": [
+     "Tất cả các đáp án còn lại đều sai",
+     "__NAME__ và __NUMBER__",
+     "__FILE__ và __NUM__",
+     "__FILE__ và __LINE__"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Đâu không phải là ngôn ngữ lập trình bậc cao?",
+    "options": [
+     "Python",
+     "Pascal",
+     "PHP",
+     "Assembly"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Đâu không phải là một trình biên dịch của ngôn ngữ C++?",
+    "options": [
+     "Cython",
+     "MS Visual C++",
+     "GNU GCC",
+     "Clang",
+     "Watcom C/C++"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Phát biểu nào sau về kỹ thuật Assertion là SAI?",
+    "options": [
+     "Assertion là một macro hay một chương trình con dùng trong quá trình phát triển ứng dụng, cho phép chương trình tự kiểm tra khi chạy.",
+     "Assertion có thể dùng để kiểm tra giả thiết được đưa ra trong code và loại bỏ những điều kiện không mong đợi.",
+     "Assertion là một kỹ thuật sử dụng trong lập trình phòng ngừa.",
+     "Assertion là kỹ thuật để phát hiện các lỗi liên quan tới bộ nhớ trong chương trình"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn thứ tự ưu tiên đúng của các toán tử logic trong C/C++ (Từ cao -> thấp ):",
+    "options": [
+     "NOT, OR, AND",
+     "NOT, AND, OR",
+     "AND, NOT, OR",
+     "OR, NOT, AND"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Phủ định trước, sau đó đến AND rồi OR."
+   },
+   {
+    "prompt": "Thư viện nào giúp chương trình dừng lại ngay lập tức khi vi phạm một điều kiện nào đó?",
+    "options": [
+     "Tất cả các đáp án còn lại đều đúng",
+     "exception.h",
+     "assert.h",
+     "fault.h"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Giả sử ma trận hai chiều a được khai báo như sau: int a[1000][1000]; Xét hai số nguyên i, j (0 ≤ i, j < 1000). Các chỉ số hàng và cột được đánh số từ 0. Hãy chỉ ra câu lệnh đúng để in ra giá trị phần tử hàng i cột j của ma trận. Nếu có nhiều đáp án đúng, hãy chọn tất cả các đáp án đúng. Chọn ít nhất một đáp án sai sẽ không được điểm.",
+    "options": [
+     "cout << a[i][j] << endl;",
+     "cout << *(a + i + 1) + j + 1 << endl;",
+     "cout << *(a + j) + i << endl;",
+     "cout << *(*(a + i) + j) << endl;",
+     "cout << *(a + i) + j << endl;"
+    ],
+    "multi": true,
+    "answer": "0,3",
+    "explanation": "a[i][j] tương đương *(*(a+i)+j)."
+   },
+   {
+    "prompt": "Chọn đáp án SAI trong các phát biểu sau:",
+    "options": [
+     "Biến tĩnh (static) nằm trong cùng vùng nhớ cấp phát cho biến tổng thể",
+     "Dữ liệu cấp phát động và biến trỏ nằm trong vùng nhớ heap",
+     "Biến cục bộ và tham số của hàm nằm trong vùng nhớ stack",
+     "Biến register có thể được lưu trong thanh ghi CPU."
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Con trỏ cục bộ có thể nằm trên stack dù vùng nhớ mà nó trỏ tới nằm trên heap."
+   },
+   {
+    "prompt": "Cho khai báo : int M[][] ={{1,2,3},{4,5},}; Hãy lựa chọn đáp án Đúng :",
+    "options": [
+     "M là mảng 2 chiều có kích thước 2 x 3",
+     "M là mảng 2 chiều có kích thước 3 x 3",
+     "M là mảng Không xác định",
+     "Có lỗi syntax"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Cần biết số cột để tính địa chỉ của phần tử."
+   },
+   {
+    "prompt": "Cấu trúc dữ liệu có thứ tự truy cập phần tử theo kiểu: vào sau ra trước",
+    "options": [
+     "Queue",
+     "Stack",
+     "Vector",
+     "Array"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Trong các loại sau đây, loại nào không phải là đệ quy trực tiếp",
+    "options": [
+     "Đệ quy nhị phân",
+     "Đệ quy tuyến tính",
+     "Đệ quy phi tuyến",
+     "Đệ quy tương hỗ"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Khuyến nghị ĐÚNG về quy tắc đặt tên phong cách lập trình tốt là:",
+    "options": [
+     "Dùng chuỗi ký tự ngẫu nhiên để đặt tên",
+     "Đặt tên có ý nghĩa để từ tên gọi có thể hiểu được vai trò của nó",
+     "Chỉ dùng các ký tự đơn để đặt tên giúp viết mã nguồn nhanh chóng",
+     "Đặt tên biến càng dài càng tốt"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Khi truy cập lần lượt các phần tử của mảng hai chiều kích thước 30x30, cách nào thường đem lại hiệu quả tốt hơn về tốc độ?",
+    "options": [
+     "Truy cập phần tử cuối cùng rồi giảm dần chỉ số hàng, khi đến giới hạn thì gán chỉ số cột về 29 rồi giảm chỉ số cột.",
+     "Truy cập phần tử cuối cùng rồi giảm dần chỉ số cột, khi đến giới hạn thì gán chỉ số cột về 29 rồi giảm chỉ số hàng.",
+     "Truy cập phần tử đầu tiên rồi tăng dần chỉ số hàng, khi đến giới hạn thì gán chỉ số hàng về 0 rồi tăng chỉ số cột.",
+     "Truy cập phần tử đầu tiên rồi tăng dần chỉ số cột, khi đến giới hạn thì gán chỉ số cột về 0 rồi tăng chỉ số hàng."
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Trong C và C++, các phần tử liền kề trên cùng hàng nằm liên tiếp trong bộ nhớ."
+   },
+   {
+    "prompt": "Mô tả nào sau đây đúng với khuôn mẫu hàm (function template) trong C++:",
+    "options": [
+     "Cho phép người lập trình xây dựng các hàm tổng quát",
+     "Cho phép người lập trình tạo chương trình theo mô-đun",
+     "Cho phép lập trình viên viết các đoạn mã cụ thể cho một vấn đề",
+     "Một tính năng không bổ sung bất kỳ sức mạnh nào cho ngôn ngữ"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Phương pháp nào không được dùng để khử đệ quy",
+    "options": [
+     "Khử đệ quy bằng vòng lặp",
+     "Khử đệ quy đuôi",
+     "Khử đệ quy bằng Stack",
+     "Khử đệ quy bằng Queue"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Statement coverage là phương pháp đo độ bao phủ kiểm thử. Statement coverage đạt 100% có nghĩa là:",
+    "options": [
+     "Toàn bộ chức năng đã được kiểm thử",
+     "Tất cả các dòng lệnh và tất cả các nhánh trong chương trình đã được kiểm tra ít nhất một lần",
+     "Tất cả các dòng lệnh trong mã nguồn đã được kiểm tra ít nhất một lần",
+     "Tất cả các nhánh trong chương trình đã được kiểm tra ít nhất một lần"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Bao phủ lệnh không bảo đảm đã đi qua mọi nhánh."
+   },
+   {
+    "prompt": "Các khai báo hàm nào dưới đây là hợp lệ:",
+    "options": [
+     "void MyFunc(int a = 7, float b = 2.0, int c = 5, int d)",
+     "void MyFunc(int a, float b = 2.0, int c, int d = 4)",
+     "void MyFunc(int a = 7, float b, int c = 5, int d = 4)",
+     "void MyFunc(int a, float b = 2.0, int c = 5, int d = 4)"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Đâu là tệp mô tả các đối tượng luồng vào ra chuẩn cin, cout, cerr và clog của C++?",
+    "options": [
+     "stdlib",
+     "iostream",
+     "stdio",
+     "fstream"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho khai báo nguyên mẫu hàm và các khai báo biến: float myfunct(int& a, float b); int x = 10; float y = 4.5; lệnh gọi hàm nào sau đây sẽ đúng về mặt cú pháp?",
+    "options": [
+     "y = myfunct(24, 4.5);",
+     "y = 0.5 * myfunct(x, 4.5);",
+     "myfunct(4.5, y);",
+     "y = myfunct(x + 5, y);"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Đối số truyền cho tham chiếu int& phải là một biến int có thể thay đổi."
+   },
+   {
+    "prompt": "Đây là dạng đệ quy nào?\nint f(int n){\n if (n < 3) return 1;\n else return f(n - 1) + 2*f(n - 2);\n}",
+    "options": [
+     "Đệ quy tương hỗ",
+     "Đệ quy nhị phân",
+     "Đệ quy tuyến tính",
+     "Đệ quy phi tuyến"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn đáp án SAI : trong C++, vế trái của phép gán có thể là :",
+    "options": [
+     "Một mảng",
+     "Một biểu thức",
+     "Một biến",
+     "Một Hàm"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Trong cách đặt tên hàm sau đây, cách nào là cách nên dùng? Biết rằng hàm này có nhiệm vụ căn cứ vào khóa trong bảng băm để xóa đi một phần tử.",
+    "options": [
+     "void deletedKeys",
+     "void xoaKhoa",
+     "void xoaKey",
+     "void removeByKey"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn đáp án SAI về biến tĩnh (static variable )",
+    "options": [
+     "Biến tĩnh là biến cục bộ của 1 hàm nên được cấp phát bộ nhớ trong vùng nhớ stack",
+     "Biến tĩnh được cấp phát bộ nhớ trong cùng vùng nhớ với biến tổng thể",
+     "Biến tĩnh không được giải phóng khi hàm chứa nó được thực hiện xong",
+     "Giá trị của biến tĩnh chỉ được khởi tạo ở lần gọi hàm đầu tiên"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho một danh sách móc nối với các phần tử trong danh sách có kiểu S1 được \nđịnh nghĩa như sau:\nstruct S1{int info; struct S1 *next;} *head;\nBiết con trỏ head lưu địa chỉ của phần tử đầu tiên trong danh sách. Nhóm câu \nlệnh nào sau đây thêm một phần tử mới p vào đầu danh sách:",
+    "options": [
+     "head->next = p; p = head;",
+     "p->next = head; head = p;",
+     "p->next = head; head = p-> next;",
+     "Không có phương án nào đúng"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Nối p với đầu cũ trước khi đổi head để không mất phần còn lại."
+   },
+   {
+    "prompt": "Phát biểu nào dưới đây là chính xác về phong cách lập trình:",
+    "options": [
+     "Phong cách lập trình tốt giúp chương trình rõ ràng, đơn giản, dễ đọc , dễ hiểu",
+     "Phong cách lập trình chỉ áp dụng cho ngôn ngữ lập trình C++ và Java",
+     "Phong cách lập trình giúp tăng tốc độ thực thi của chương trình",
+     "Phong cách lập trình chỉ bao gồm quy tắc liên quan đến các chú thích của mã nguồn"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Phương án nào liệt kê đầy đủ nhất các tính năng phổ biến của công cụ gỡ lỗi C/C++?",
+    "options": [
+     "Thực thi từng câu lệnh sau điểm dừng",
+     "Đặt điểm dừng tại một dòng lệnh thực thi",
+     "Phân tích các lỗi core-dump",
+     "Kiểm tra giá trị của các biến",
+     "Bao gồm cả bốn tính năng trên"
+    ],
+    "multi": false,
+    "answer": 4,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn phát biểu ĐÚNG về hàm trong các phát biểu sau :",
+    "options": [
+     "Trong C/C++ tên hàm phải là duy nhất",
+     "Hàm trong C/C++ chỉ có duy nhất 1 cách truyền tham số là truyền tham trị",
+     "Lời gọi hàm trong C++ có thể có số đối số ít hơn so với số tham số trong định nghĩa hàm",
+     "Trong C/C++ lời gọi hàm phải có số đối số đúng bằng và hợp tương ứng về kiểu so với tham số trong định nghĩa hàm."
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Có thể bỏ các đối số cuối nếu chúng có giá trị mặc định."
+   },
+   {
+    "prompt": "Để viết đoạn mã thực hiện việc đọc và in ký tự đến cuối tệp, đoạn mã nào sau \nđây là đúng và có phong cách viết mã tốt?\nĐoạn mã #1:\nwhile (c = getchar() != EOF)\n putchar(c);\nĐoạn mã #2:\nwhile ((c = getchar()) != EOF)\n putchar(c);\nĐoạn mã #3:\nwhile (c = (getchar() != EOF))\n putchar(c);\nĐoạn mã #4:\nwhile (c ==(getchar() != EOF))\n putchar(c);",
+    "options": [
+     "Đoạn mã #1",
+     "Đoạn mã #2",
+     "Đoạn mã #3",
+     "Đoạn mã #4"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Cần gán giá trị getchar() cho c trước khi so sánh với EOF."
+   },
+   {
+    "prompt": "Giả sử mảng arr được cấp phát động như sau: arr = new int[100]; Hãy chỉ ra đâu là câu lệnh giải phóng bộ nhớ mảng arr đúng.",
+    "options": [
+     "remove(a);",
+     "free(a);",
+     "delete a;",
+     "delete [] arr;",
+     "delete arr[] ;"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Mảng tạo bằng new[] được giải phóng bằng delete[]."
+   },
+   {
+    "prompt": "Những điều nào sau đây là ĐÚNG với tinh chỉnh mã nguồn:",
+    "options": [
+     "Chỉ thực hiện tinh chỉnh mã nguồn sau khi đã kiểm tra và gỡ rối chương trình.",
+     "Tinh chỉnh mã nguồn liên quan đến việc thay đổi thiết kế ở phạm vi rộng.",
+     "Tinh chỉnh mã nguồn là thay đổi toàn bộ mã nguồn đã chạy thông báo theo hướng hiệu quả hơn nữa.",
+     "Không thực hiện tinh chỉnh mã nguồn sau khi đã bàn giao chương trình."
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Khi có 2 vòng lặp lồng nhau thì nên:",
+    "options": [
+     "Chuyển vòng lặp ngắn ra ngoài.",
+     "Chuyển vòng lặp dài ra ngoài, nhưng cần lưu ý tránh làm mất ưu thế của bộ nhớ cache.",
+     "Chuyển vòng lặp dài ra ngoài.",
+     "Chuyển vòng lặp ngắn ra ngoài, nhưng cần lưu ý tránh làm mất ưu thế của bộ nhớ cache."
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Theo phân loại các mô thức cơ bản của học phần, những mục nào không phải tên mô thức lập trình?",
+    "options": [
+     "Hướng giải thuật",
+     "Hướng logic",
+     "Hướng đối tượng",
+     "Hướng đệ quy",
+     "Hướng mệnh lệnh",
+     "Hướng cấu trúc dữ liệu",
+     "Hướng chức năng"
+    ],
+    "multi": true,
+    "answer": "0,3,5",
+    "explanation": ""
+   },
+   {
+    "prompt": "Trường hợp nào nên dùng vector thay vì dùng deque?",
+    "options": [
+     "Không có đáp án nào đúng",
+     "Cần chèn vào phần tử ở giữa của danh sách",
+     "Cần chèn ở đầu theo kiểu FIFO",
+     "Cần chèn ở cả hai phía của danh sách"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Deque hỗ trợ thêm ở cả hai đầu. Chèn giữa không phải ưu thế của vector."
+   },
+   {
+    "prompt": "Các hàm quản lý bộ nhớ động trong C thuộc thư viện nào?",
+    "options": [
+     "dynamic",
+     "mem",
+     "stdio",
+     "stdlib"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Phương pháp \"Lính canh\" được sử dụng để làm gì?",
+    "options": [
+     "Là 1 kỹ thuật gỡ rối",
+     "Là một kỹ thuật tăng hiệu năng chương trình",
+     "Là 1 kỹ thuật kiểm thử",
+     "Là một kỹ thuật tối ưu bộ nhớ"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Kỹ thuật lính canh có thể áp dụng cho:",
+    "options": [
+     "Xâu ký tự",
+     "Cả ba phương án còn lại đều đúng",
+     "Mảng",
+     "Danh sách"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Lý do nào khiến một số lập trình viên ưa thích việc viết chương trình đệ quy?",
+    "options": [
+     "Sử dụng hiệu quả bộ nhớ Stack",
+     "Tốc độ hoạt động của chương trình nhanh0",
+     "Lập trình đơn giản, dễ hiểu và dễ bảo trì",
+     "Không gian bộ nhớ sử dụng nhỏ gọn"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn đáp án SAI về hàm nội tuyến (Inline function)",
+    "options": [
+     "Có thể giúp tiết kiệm chi phí gọi hàm",
+     "Có thể chứa các biến tĩnh",
+     "Là 1 loại hàm của C++, có từ khóa inline trước kiểu giá trị trả về của hàm",
+     "Trình biên dịch luôn bắt buộc thay lời gọi bằng thân hàm."
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "inline không buộc trình biên dịch thay lời gọi bằng thân hàm. Hàm inline có thể có biến static."
+   },
+   {
+    "prompt": "Chọn phát biểu sai: Khi định nghĩa 1 hàm với ký hiệu & ở trước tên hàm thì:",
+    "options": [
+     "Nếu là hàm định nghĩa phép toán, thì thứ tự thực hiện của phép toán đó là từ trái qua phải",
+     "Hàm trả về 1 tham chiếu",
+     "Hàm có thể đứng ở vế trái phép gán",
+     "Hàm có thể trả về tham chiếu đến một đối tượng tồn tại sau khi hàm kết thúc."
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Hàm nào yêu cầu kết thúc chương trình một cách bất thường, không cần kiểm tra điều kiện?",
+    "options": [
+     "abort(void);",
+     "assert(int num);",
+     "Tất cả đáp án còn lại đều sai",
+     "exit(int num);"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "abort kết thúc bất thường, còn exit thực hiện thủ tục kết thúc thông thường."
+   },
+   {
+    "prompt": "Chọn phát biểu đúng về đa năng hoá hàm (overloading) trong C++:",
+    "options": [
+     "Các hàm dài có chứa nhiều lệnh xử lý",
+     "Một hàm chứa một hoặc nhiều hàm khác bên trong nó",
+     "Hai hoặc nhiều hàm có cùng tên nhưng khác số lượng tham số hoặc một số tham số tương ứng có kiểu dữ liệu khác nhau",
+     "Hai hoặc nhiều hàm khác tên nhưng danh sách tham số giống nhau"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Hãy chỉ ra cặp từ khoá để bắt ngoại lệ trong C++",
+    "options": [
+     "try … throw …",
+     "try … catch …",
+     "throw … catch …",
+     "try … break …"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Phát biểu nào sau đây là đúng về phong cách lập trình tốt?",
+    "options": [
+     "Hy sinh sự rõ ràng để chương trình hiệu quả hơn",
+     "Không nên sử dụng các thủ tục đệ quy cho các cấu trúc dữ liệu đệ quy",
+     "Sử dụng nhiều biến tạm, trung gian",
+     "Để máy tính thực hiện các việc nặng nhọc (vd: tính toán)"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Trong cú pháp của lambda, toán tử nào sau đây được sử dụng để bắt tất cả các biến bên ngoài truy cập bằng tham chiếu?",
+    "options": [
+     "-",
+     "*",
+     "&",
+     "&&"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Các kỹ thuật viết code hiệu quả là:",
+    "options": [
+     "Các kỹ thuật xây dựng thuật toán tối ưu",
+     "Các kỹ thuật khử đệ quy",
+     "Các kỹ thuật làm tăng tốc độ (hiệu quả) thực hiện chương trình",
+     "Các kỹ thuật trình bày chương trình sao cho đơn giản, rõ ràng, dễ hiểu"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Liệu macro nào có thể được sử dụng để phát hiện và báo ra các vi phạm trong mã nguồn của chương trình?",
+    "options": [
+     "edom",
+     "assert",
+     "extern",
+     "lbdl_min 1e-37",
+     "exception"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Khi nói đến các khái niệm: (a) các dòng nhập chuẩn nói chung và nó thường là từ bàn phím; (b) các dòng xuất chuẩn nói chung và nó thường là xuất ra màn hình; (c) dòng xuất lỗi chuẩn nói chung và nó cũng thường xuất trực tiếp ra màn hình. Chúng ta đang đề cập lần lượt đến:",
+    "options": [
+     "stdout, stdin, stderr",
+     "stdin, stdout, stdexp",
+     "stdkey, stdcon, stderr",
+     "stdin, stdout, stderr"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Chọn đáp án sai: Khi truy cập tới phần tử ở hàng i cột j của mảng 2 chiều M, ta có thể viết:",
+    "options": [
+     "i[M][j]",
+     "*(*(M+i)+j)",
+     "M[i][j]",
+     "j[M][i]"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "i[M] tương đương M[i]. Đổi i và j làm đổi hàng và cột."
+   },
+   {
+    "prompt": "Chọn phát biểu sai: Khi đa năng hoá toán tử cộng hai ngôi (overloading operator)",
+    "options": [
+     "Có thể dùng tham số có giá trị ngầm định",
+     "Không được định nghĩa các toán tử mới: ví dụ @, $",
+     "Không được định nghĩa toán tử điều kiện ( ?: )",
+     "Phải có ít nhất 1 tham số (toán hạng) thuộc kiểu dữ liệu do người dùng định nghĩa"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho biết kết quả khi biên dịch và thực thi chương trình sau:\n#include <iostream>\nusing namespace std;\nvoid calc(int a, int b, int & c){\n a = b * c;\n b = a * c;\n c = a * b;\n}\nint main(){\n int x = 2, y =3;\n calc(x, y, y);\n cout << x << \" \" << y;\n return 0;\n}",
+    "options": [
+     "2 27",
+     "2 18",
+     "2 243",
+     "2 3"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "a = 9, b = 27 và c = 243. Chỉ c tham chiếu đến y."
+   },
+   {
+    "prompt": "Chọn kết quả ĐÚNG trên màn hình sau khi thực hiện chương trình sau ;\n#include <stdio.h>\nvoid foo(int *a, int b, int &c) {\n a+=1;\n b+=6;\n c+=7;\n}\n int main() {\n int a=5,b=6,c=7;\n foo(&b,c,a);\n printf(\"%d %d %d\",a,b,c);\n}",
+    "options": [
+     "12 6 7",
+     "Chương trình có lỗi",
+     "10 6 14",
+     "5 6 14"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Chỉ c là tham chiếu đến biến a của hàm gọi. Đã thay phép tăng con trỏ vượt biên trong bản gốc bằng phép tăng một bước hợp lệ."
+   },
+   {
+    "prompt": "Với đoạn mã sau, nếu n=13 thì các phần tử được đưa vào (push) ngăn xếp S \ntheo thứ tự nào?\nwhile (n!= 0){\n R = n % 2;\n S.push(R);\n n /= 2;\n }",
+    "options": [
+     "1 , 3 , 6",
+     "1 , 1 , 0 , 1",
+     "6 , 3 , 1",
+     "1 , 0 , 1 , 1"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Các phần dư theo thứ tự là 1, 0, 1, 1."
+   },
+   {
+    "prompt": "Cho đoạn chương trình sau:\nvoid f1(int *p, int n, int k)\n{\n if(k < n) { \n // vị trí cần điền các lệnh \n }\n}\nint main() {\nint n = 4, i, m[4] ={3,6,7,4};\nf1(m,n-1,0);\n}\nBiết rằng hàm f1 có nhiệm vụ đảo chiều mảng đầu vào (ví dụ 3,6,7,4 sẽ thành \n4,7,6,3). Đoạn mã cần điền vào vị trí trống sẽ là:",
+    "options": [
+     "int temp = *(p+k-1);\n *(p+k-1) = *(p+n-1-k);\n *(p+n-1-k) = temp;\n f1(p,n-1,k+1);",
+     "int temp = *(p+k+1);\n *(p+k+1) = *(p+n-k);\n *(p+n-k) = temp;\n f1(p,n-1,k+1);",
+     "int temp = *(p+k+1);\n *(p+k+1) = *(p+n-1-k);\n *(p+n-1-k) = temp;\n f1(p,n-1,k+1);",
+     "int temp = *(p+k);\n *(p+k) = *(p+n);\n *(p+n) = temp;\n f1(p,n-1,k+1);"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho đoạn mã định nghĩa cấu trúc Box như sau. (*)\ntypedef struct { int capacity;} Box;\nĐâu là lựa chọn chính xác để định nghĩa toán tử + cho hai đối tượng Box?",
+    "options": [
+     "Box operator + (Box b1,Box b2) {\n Box tmp;\n tmp. capacity = b1. capacity + b2. capacity;\n return tmp;\n }",
+     "Box operator + (Box b1,Box b2) {\n return b1. capacity + b2. capacity; \n }",
+     "Toán tử + không được đa năng hoá.",
+     "void operator + (Box b1,Box b2) {\n Box tmp;\n tmp. capacity = b1. capacity + b2. capacity;\n }"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Kết quả của chương trình sau là gì:\n#include <stdio.h>\nint main()\n{ \nint i,j;\nfor (i=1;i<4;i++)\nj=i;\nprintf(\"\\n%3d\",j);\nreturn 0; \n }",
+    "options": [
+     "4",
+     "3",
+     "1 2 3 4",
+     "Kết quả khác"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Chỉ j = i thuộc thân vòng lặp. Giá trị cuối của j là 3."
+   },
+   {
+    "prompt": "#include <iostream>\nusing namespace std;\nvoid func(int x, bool state = false) {\n if (state== true ) {\n cout << \"State: true, x = \" <<x/2;\n }\n else {\n cout << \"State: false, x = \" <<x;\n }\n}\nint main() {\n func(120);\n return 0;\n}",
+    "options": [
+     "State: true, x = 60",
+     "State: false, x = 60",
+     "State: false, x = 120",
+     "State: true, x = 120"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Kết quả chương trình sau là gì\n#include <stdio.h>\nvoid swapPtr(int * px, int * py){\nint *z;\nz = px;\npx = py;\npy = z;\n}\nint main(){\n int a=15, b=21;\n swapPtr(&a,&b);\n printf(\"%d %d\",a,b);\n return 0;\n};",
+    "options": [
+     "15 21",
+     "Không có kết quả do chương trình bị lỗi",
+     "21 15",
+     "Kết quả khác"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Hai con trỏ được truyền theo giá trị. Việc đổi hai bản sao không đổi hai số nguyên."
+   },
+   {
+    "prompt": "Cho biết kết quả khi biên dịch và thực thi chương trình sau:\n#include <iostream>\nusing namespace std;\nint func(int a = 10, int b) {\n int c;\n c = a + b;\n return c;\n}\nint main() {\n cout << func(10);\n return 0;\n}",
+    "options": [
+     "0",
+     "20",
+     "Lỗi biên dịch chương trình",
+     "10"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Một tham số có giá trị mặc định không thể đứng trước tham số thường chưa có mặc định ở đây."
+   },
+   {
+    "prompt": "Xét đoạn chương trình sau:\nvoid superWriteVertical(int number){\n if (number < 0) {\n cout << \"-\";\n superWriteVertical(-number);\n } else if (number < 10)\n cout << number;\n else {\n superWriteVertical(number / 10);\n cout << number % 10;\n }\n}\nHỏi giá trị nào của biến number được tính toán trực tiếp như trường hợp cơ sở \n(neo đệ quy)?",
+    "options": [
+     "number < 0",
+     "number < 10",
+     "number >10",
+     "number >= 0 && number < 10"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Kết quả đầu ra của chương trình sau là gì?\n#include<assert.h>\n#include<stdio.h>\nint main(){\nint n = 12;\nchar str[50] = \"\";\nassert(n>=10);\nprintf(\"output: %d\\n\",n);\nassert(str != NULL);\nprintf(\"output: %s\\n\", str);\n}",
+    "options": [
+     "Hai dòng output: 12 và assertion error",
+     "output: 12",
+     "Hai dòng output: 12 và output:",
+     "error"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Mảng rỗng về nội dung vẫn có địa chỉ hợp lệ."
+   },
+   {
+    "prompt": "Chọn kết quả đúng trên màn hình \n#include <stdio.h>\ninline int vd(int x, int y){\nstatic int a = 10;\nreturn (x > a || y) ? x - a + y++ : x + y;\n}\nint main(){\nint m = 5, n = 8;\nprintf(\"%d\",vd(m,n));\n}",
+    "options": [
+     "Chương trình có lỗi",
+     "13",
+     "9",
+     "3"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "y khác 0 nên chọn nhánh đầu. Hậu tố ++ dùng giá trị cũ 8, kết quả là 5 - 10 + 8 = 3."
+   },
+   {
+    "prompt": "Cho biết kết quả in ra màn hình của CT sau :\n#include <stdio.h> \nint main() { \n    int i = 10, j = 0; \n    if (i || (j = i + 10)) \n        printf(\"%d\", j); \n    return 0; \n}",
+    "options": [
+     "1",
+     "20",
+     "0",
+     "10"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Vế trái của || đã đúng nên phép gán cho j không được thực hiện."
+   },
+   {
+    "prompt": "Đoạn mã C++ sau in ra gì?\nconst char *s = \"Ngon Ngu Lap Trinh C++\";\ns += 8;\ncout << s;",
+    "options": [
+     "Lap Trinh C++",
+     "Ngon Ngu",
+     "Ngon Ngu Lap Trinh C++8",
+     "Ngon Ngu Lap Trinh C++"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": "Dịch qua tám ký tự đầu của chuỗi, kể cả hai khoảng trắng."
+   },
+   {
+    "prompt": "Kết quả đầu ra của chương trình sau là gì?\n#include<assert.h>\n#include<stdio.h>\nint main(){\nint n = 11;\nchar str[50] = \"program\";\nassert(n >= 10);\nprintf(\" output: %d\\n\", n);\nassert(str != NULL);\nprintf(\"output: %s\\n\", str);\n}",
+    "options": [
+     "output: 11",
+     "Hai dòng output: 11 và output: program",
+     "output: program",
+     "Thông báo lỗi khác"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho biết kết quả in ra màn hình khi thực thi chương trình sau:\n#include <iostream>\nusing namespace std;\nint calc(int a, int b, int c = 1) {\n return (a * b * c);\n}\nfloat calc(float a, float b, float c = 1.0) {\n return (a / b / c);\n}\nint main(){\n int x = 5, y = 1;\n float n = 5.0, m = 2.0;\n cout << calc(x, y, 2) <<\"\\t\";\n cout << calc(n, m);\n return 0;\n}",
+    "options": [
+     "10.0 5",
+     "10 5.0",
+     "5.0 2.5",
+     "10 2.5"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Lời gọi đầu dùng phiên bản int, lời gọi sau dùng phiên bản float với c = 1."
+   },
+   {
+    "prompt": "Cho biết kết quả hiển thị ra màn hình sau khi thực hiện chương trình sau:\n#include<iostream>\nusing namespace std;\nvoid myprint(int a){cout<<a<<\" \";}\nvoid myprint(int a, int b = 5){cout<<a<<\" \"<<b;}\nint main(){\nmyprint(5);\nreturn 0;\n}",
+    "options": [
+     "5 5",
+     "5 5 5",
+     "5",
+     "Chương trình bị lỗi"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": "Cả hai hàm đều khớp chính xác với một đối số int, nên lời gọi mơ hồ."
+   },
+   {
+    "prompt": "Hỏi giá trị của x và y sau khi đoạn lệnh sau được thực hiện là gì?\nint x = 5, y = 7;\nint *p = &x;\nint &r = x;\n*p += 2;\ny += r;",
+    "options": [
+     "x = 5, y = 7",
+     "x = 7, y = 14",
+     "x = 5, y = 12",
+     "x = 7, y = 12"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "p và r cùng chỉ đến x. Sau khi tăng x lên 7, y trở thành 7 + 7."
+   },
+   {
+    "prompt": "Cho đoạn code:\nint f3(int *p, int n, int k)\n{\nint s;\nif (k<n)\n{\nif (Bieu thuc kiem tra) return 0;\nelse {\ns = f3(p,n-1,k+1);\nif (!s) return 0;\n}\n}\nreturn 1;\n}\nint main(){\nint n = 8, i, m[8] = {9,3,6,77,77,6,3,9};\n//…\nif (f3(m,n-1,0)) printf(\"\\n Mang doi xung\");\nelse printf(\"\\n Mang khong doi xung\");\n}\nBiết rằng hàm f3 có nhiệm vụ kiểm tra xem mảng có đối xứng hay không, nếu có\nthì trả về 1, ngược lại thì trả về 0 (ví dụ 3,6,6,3 sẽ trả về 1 và 3,6,5,6,7 sẽ trả về 0). \nĐoạn mã cần điền vào Bieu thuc kiem tra sẽ là:",
+    "options": [
+     "*(p+k) != *(p+n-1-k)",
+     "*(p+k) != *(p+n-k)",
+     "*(p+k) != *(p+n)",
+     "*(p+k+1) != *(p+n-1-k)"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": "Hai chỉ số biên k và n cùng di chuyển về giữa sau mỗi lần gọi."
+   },
+   {
+    "prompt": "Chọn phát biểu Đúng về truyền tham chiếu khi xây dựng hàm:",
+    "options": [
+     "Các thay đổi đối với giá trị tham số trong hàm cũng ảnh hưởng đến các đối số ban đầu",
+     "Bản sao giá trị của các đối số được chuyển cho hàm để thao tác với chúng",
+     "Vị trí của biến trong bộ nhớ được chuyển cho hàm làm cho xử lý bị chậm và gây tốn kém lưu trữ",
+     "Tất cả các phương án còn lại đều đúng"
+    ],
+    "multi": false,
+    "answer": 0,
+    "explanation": ""
+   },
+   {
+    "prompt": "Các mô tả nào sau đây đúng với hàm và cơ chế truyền tham số trong C++:",
+    "options": [
+     "Có thể sử dụng cơ chế truyền tham trị hoặc tham chiếu",
+     "Chỉ có thể sử dụng cơ chế truyền tham trị (kể cả dùng địa chỉ)",
+     "Tên hàm không phải là duy nhất",
+     "Tên hàm phải là duy nhất"
+    ],
+    "multi": true,
+    "answer": "0,2",
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho mảng 2 chiều matrix kiểu float gồm 10000 hàng và 3 cột cùng đoạn code \nsau:\nsum = 0.0;\nfor (int c = 0; c<3; c++)\nfor (int r = 0; r < 10000; r++) \nsum += matrix[r][c];\nHãy chọn giải pháp tinh chỉnh ĐÚNG và TỐI ƯU NHẤT trong các giải pháp sau",
+    "options": [
+     "float *p = & matrix[0][0]; \nsum = 0.0;\nfor (int i=0; i<30000; i++) sum += *(p+i);",
+     "sum = 0.0;\nfor (int r = 0; r < 10000; r++) \nfor (int c = 0; c<3; c++)\nsum += matrix[r][c];",
+     "Giữ nguyên giải pháp ban đầu vì đã áp dụng kỹ thuật \"Đưa các vòng lặp lớn \nvào trong\"",
+     "sum = 0.0;\nfor (int i=0; i<30000; i++) sum += *(matrix+i);"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Vòng lặp trong duyệt theo cột của từng hàng nên truy cập các phần tử liên tiếp."
+   },
+   {
+    "prompt": "Tại sao trong C++ ta không thể sử dụng \"xử lý ngoại lệ\" để hoàn toàn thay thế\ncho việc dùng assert?",
+    "options": [
+     "Vì C++ không dễ dàng gọi được các hàm try/catch/throw",
+     "Không có đáp án nào đúng",
+     "Vì C++ không hỗ trợ xử lý ngoại lệ",
+     "Vì hai cách này có mục đích khác nhau"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Cho khai báo int M[][] = {1,2,3};",
+    "options": [
+     "M là mảng hai chiều có kích thước 1x3 và giá trị các phần tử tương ứng là 1,2,3",
+     "Có lỗi syntax vì trình dịch không xác định được kích thước mảng",
+     "M là mảng hai chiều có kích thước 3x1 và giá trị các phần tử tương ứng là 1,2,3",
+     "M là mảng một chiều có kích thước = 3 và giá trị các phần tử tương ứng là 1,2 và 3"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": "Không thể bỏ trống kích thước thứ hai của mảng hai chiều này."
+   },
+   {
+    "prompt": "Khi đổi một số nguyên từ hệ thập phân sang hệ nhị phân thì người ta dùng \nphép chia liên tiếp cho 2 và lấy các số dư (là các chữ số nhị phân) theo chiều \nngược lại. Cơ chế sắp xếp này chính là cơ chế hoạt động của cấu trúc dữ liệu \nnào?",
+    "options": [
+     "Cây nhị phân",
+     "Mảng",
+     "Hàng đợi",
+     "Ngăn xếp"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Giả sử bạn cần cấp phát động cho một mảng arr có kích thước mxn với m hàng \nvà n cột. Hãy chọn đoạn chương trình thực hiện đúng việc cấp phát trong các \nđoạn chương trình sau đây.\nSelect one:",
+    "options": [
+     "int **arr;\narr = new int**[n];\nfor (int i = 0; i< n; i++)\narr[i] = new int*[m];",
+     "int *arr;\narr = new int[n];\nfor (int i = 0; i< m; i++)\narr[i] = new int[m];",
+     "int **arr;\narr = new int*[m];\nfor (int i = 0; i< m; i++)\narr[i] = new int [n];",
+     "int **arr;\narr = new int*[n];\nfor (int i = 0; i< m; i++)\narr[i] = new int[m];",
+     "int *arr;\narr = new int[m];\nfor (int i = 0; i< n; i++)\narr[i] = new int[n];"
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Giá trị các phần tử của mảng A sau khi thực hiện đoạn lệnh dưới đây là:\nint A[] = {2, 5, 6, 1};\nint *p = A; \n*p++; *p+=2;\np += 2; *p+=2;",
+    "options": [
+     "5, 5, 8, 1",
+     "3, 7, 6, 3",
+     "2, 5, 6, 3",
+     "2, 7, 6, 3"
+    ],
+    "multi": false,
+    "answer": 3,
+    "explanation": ""
+   },
+   {
+    "prompt": "Phát biểu nào sai về xử lý ngoại lệ trong C++?",
+    "options": [
+     "Có thể ghi lại thông tin về lỗi khi bắt ngoại lệ.",
+     "Có thể chuyển quyền xử lý lỗi sang một hàm gọi phía ngoài.",
+     "Chương trình luôn phải dừng ngay khi ném ngoại lệ.",
+     "Có thể xử lý ngoại lệ bằng khối catch phù hợp."
+    ],
+    "multi": false,
+    "answer": 2,
+    "explanation": ""
+   },
+   {
+    "prompt": "Trong những phát biểu sau về phong cách chú thích (comment), phát biểu nào \nlà SAI?",
+    "options": [
+     "Chú thích theo đoạn (paragraph), không chú thích theo dòng (line)",
+     "Chú thích của hàm cần mô tả hàm thực hiện thế nào",
+     "Không cần chú thích khi mã nguồn rõ ràng",
+     "Chú thích phải tương ứng với mã nguồn"
+    ],
+    "multi": false,
+    "answer": 1,
+    "explanation": ""
+   }
+  ]
+ }
+});
 const storeKey='on-tap-library-2';
 let library={custom:{},sessions:{},history:[]};
 let state=null;
@@ -9109,7 +14711,7 @@ function list() {
   const cards=[];
   for (const [name,ids] of courses) {
    const code=subjects.get(name);
-   if (!normalize(name+' '+(code||'')).includes(query)) continue;
+   if (!normalize([name,code,{IT3100:'OOP',IT3040:'KTLT',IT3160:'AI NMAI',ED3220:'KNM',EM1010:'QTH QTHDC',PH1120:'VLDC2 VLĐC2'}[code]].join(' ')).includes(query)) continue;
    const pending=ids.filter(id=>library.sessions[id] && !library.sessions[id].ended).length;
    const tone=subjectTone(name);
    cards.push('<button class="card course" data-subject="'+html(name)+'">'+
@@ -9287,7 +14889,7 @@ function question(index) {
  const answerText=answers.map(i=>q.options[i]).join(', ');
  const feedback = reveal ? '<div class="feedback" role="status"><strong>'+
   (submitted ? (selected===q.answer?'Chính xác!':'Chưa chính xác.') : 'Câu này chưa được gửi.')+
-  '</strong> '+(exam.source==='Đáp án tham khảo'||(exam.code&&!exam.source)?'Đáp án tham khảo là ':'Đáp án là ')+html(answerText)+'.'+(q.explanation?'\n'+html(q.explanation):'')+'</div>'+picture(q.solution,'lời giải câu '+(index+1)) : '';
+  '</strong> '+(exam.source?.includes('Đáp án tham khảo')||(exam.code&&!exam.source)?'Đáp án tham khảo là ':'Đáp án là ')+html(answerText)+'.'+(q.explanation?'\n'+html(q.explanation):'')+'</div>'+picture(q.solution,'lời giải câu '+(index+1)) : '';
  const scan=q.pic && !q.prompt;
  return '<div class="meta"><span class="question-number" id="number-'+index+'">Câu hỏi #'+(index+1)+'</span>'+
   '<button type="button" class="btn flag-btn" data-action="flag" aria-pressed="'+Boolean(state.flags[index])+'">'+(state.flags[index]?'★ Đã đánh dấu':'☆ Đánh dấu')+'</button></div>'+
