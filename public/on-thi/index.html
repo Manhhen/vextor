@@ -1,0 +1,4797 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn Tập — Thi thử cuối kỳ</title>
+<style>
+:root{font-family:"Segoe UI",system-ui,sans-serif;color:#211d36;background:#f7f6fb;--purple:#5a3dd6;--muted:#655e76;--line:#e7e3ef;--soft:#f0ebff}
+*{box-sizing:border-box}body{margin:0}button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.48}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #876bef;outline-offset:3px}
+header{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.top,.wrap{max-width:1200px;margin:auto;padding-inline:28px}.top{height:72px;display:flex;align-items:center;gap:14px}
+.brand{font-size:21px;font-weight:800;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:11px;background:var(--purple);color:white;display:grid;place-items:center}.logo svg,.clock svg{width:20px;height:20px}
+.clock{margin-left:auto;display:flex;gap:9px;align-items:center;background:var(--soft);color:#4931b5;border-radius:10px;padding:9px 13px;font-variant-numeric:tabular-nums;font-weight:750}.clock.urgent{background:#ffebed;color:#a22138}
+.wrap{padding-top:35px;padding-bottom:45px}.intro{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px}.eyebrow{color:var(--purple);font-weight:750;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(27px,4vw,40px);letter-spacing:-.04em;margin:6px 0}p{line-height:1.55}.sub{color:var(--muted);margin:0;font-size:14px}
+.layout{display:grid;grid-template-columns:265px minmax(0,1fr);gap:22px;align-items:start}
+.card{border:1px solid var(--line);background:white;border-radius:18px;box-shadow:0 3px 12px #28204106}.side{padding:20px;position:sticky;top:94px}.side h2{font-size:17px;margin:0 0 12px}
+.progress-line{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px}.progress-line strong{color:var(--purple)}
+progress{width:100%;height:7px;display:block;appearance:none;border:0;background:#ede9f5;border-radius:9px;overflow:hidden}progress::-webkit-progress-bar{background:#ede9f5}progress::-webkit-progress-value{background:var(--purple)}progress::-moz-progress-bar{background:var(--purple)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:18px 0}.tile{aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:#faf9fc;color:#4f485f;font-weight:650;position:relative}.tile.sent{background:#e5f5ed;color:#146447;border-color:#bce5d0}.tile.current{outline:2px solid var(--purple);outline-offset:1px}.tile.flag::after{content:"";width:7px;height:7px;border-radius:50%;background:#c47711;position:absolute;right:3px;top:3px}
+.legend{display:grid;gap:8px;color:var(--muted);font-size:12px;margin-bottom:18px}.legend span{display:flex;align-items:center;gap:8px}.dot{width:10px;height:10px;border-radius:3px;background:#f5f2fa;border:1px solid #d9d2e5}.dot.green{background:#c9ecda;border-color:#a0d5b8}.dot.amber{background:#c47711;border:0;border-radius:50%;scale:.72}
+.btn{border:1px solid var(--line);border-radius:9px;padding:10px 14px;color:#342b4b;background:white;font-weight:650;font-size:14px}.btn:hover:not(:disabled),.tile:hover{border-color:#927ce7;background:#f5f1ff}.primary{background:var(--purple);color:white;border-color:var(--purple)}.primary:hover:not(:disabled){background:#4930bd;color:white}.wide{width:100%}
+.question{overflow:hidden}.content{padding:26px 30px}.meta,.actions,.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.pill{background:var(--soft);color:#4d32bd;border-radius:7px;padding:6px 10px;font-weight:750;font-size:13px}.flag-btn[aria-pressed=true]{background:#fff4df;color:#86530b;border-color:#f3dcaf}
+.prompt{margin:20px 0 6px;font-size:clamp(20px,3vw,27px);line-height:1.35;letter-spacing:-.02em}.nav{padding:15px 30px;background:#fbfafe;border-top:1px solid var(--line)}
+.feedback{margin-top:15px;border-radius:10px;padding:12px 14px;background:#f4f1fc;color:#3c2b6b;white-space:pre-line}.summary{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.stat{padding:14px;background:#f5f1ff;border-radius:10px;min-width:110px}.stat strong{display:block;font-size:25px}
+dialog{width:min(540px,calc(100% - 32px));border:1px solid var(--line);border-radius:16px;padding:22px;color:inherit}dialog::backdrop{background:#21173970}dialog h2{margin-top:0}textarea{width:100%;min-height:135px;border:1px solid var(--line);border-radius:8px;padding:10px;margin:10px 0;resize:vertical}#error{color:#a22138}
+@media(max-width:700px){.top,.wrap{padding-inline:14px}.top{height:60px}.wrap{padding-top:20px}.layout{grid-template-columns:1fr;gap:12px}.side{position:static;padding:14px}.grid{grid-template-columns:repeat(auto-fill,minmax(37px,1fr));margin:12px 0}.legend{display:flex;flex-wrap:wrap;margin-bottom:12px}.content,.nav{padding:15px}.intro{align-items:start}.intro .btn{white-space:nowrap}}
+
+#panel{min-width:0;display:grid;gap:16px;overflow-wrap:anywhere}
+#panel>*{scroll-margin-top:90px}
+.side{max-height:calc(100dvh - 110px);overflow:auto}
+.grid{padding:4px;margin:12px -4px;max-height:42vh;overflow:auto}
+.content{padding:20px 26px}
+.prompt{font-size:21px;margin:14px 0 6px}
+.flag-btn{border-color:transparent;color:var(--muted);padding:7px 9px}
+.actions{border-top:1px solid var(--line);padding-top:13px}
+.feedback{margin:0;line-height:1.5;flex:1;min-width:min(220px,100%)}
+#jump{display:none}
+@media(max-width:700px){
+ .side{max-height:none;scroll-margin-top:70px}
+ .content{padding:15px}
+ .prompt{font-size:18px}
+ #panel>*{scroll-margin-top:72px}
+ #jump{display:block;padding:7px 9px;font-size:13px}
+ .top{gap:8px}.clock{padding:8px;gap:5px}
+ .actions .primary{flex-grow:1}
+ .brand{font-size:17px}
+}
+[hidden],body:not(.testing) .clock,body:not(.testing) #jump,body:not(.testing) #back,.testing #import{display:none!important}
+#import{margin-left:auto}
+#warning{background:#fff1be;padding:10px;text-align:center}
+.welcome{position:relative;overflow:hidden;background:linear-gradient(115deg,#f0ebff,#e2dcff);padding:34px 38px;border-radius:22px}
+.welcome h1{margin:7px 0 22px}
+#search,#subjectName{padding:13px 16px;border-radius:11px;width:min(100%,440px);border:1px solid #dbd4ee;color:inherit;background:white}
+.art{position:absolute;width:210px;height:154px;right:11%;top:17%;transform:rotate(-9deg);filter:drop-shadow(8px 13px 8px #3c238429)}
+.art i{position:absolute;bottom:0;left:0;width:196px;height:43px;background:#6547d3;border-radius:16px 5px 5px 16px;box-shadow:inset 0 -5px #0001}
+.art i:after{content:"";position:absolute;inset:6px 0 6px 35px;background:repeating-linear-gradient(#fffefa 0 4px,#ede8e0 4px 5px);border-radius:12px 0 0 12px}
+.art i:nth-child(2){bottom:43px;left:20px;background:#ffaf57;transform:rotate(4deg)}
+.art i:nth-child(3){bottom:86px;left:6px;background:#1b9d94}
+.art b{position:absolute;right:-27px;top:-4px;color:#fff;background:#6140cb;border:5px solid #eeeaff;border-radius:50%;width:67px;line-height:57px;font-size:37px;text-align:center;transform:rotate(15deg)}
+.tabs,.result{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#subjects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.course{display:flex;flex-direction:column;align-items:start;gap:18px;text-align:left;padding:22px;color:inherit;overflow-wrap:anywhere}
+.course:hover{border-color:#927ce7;box-shadow:0 5px 14px #4931b510}
+.course strong{font-size:20px;line-height:1.35}
+.course .meta{margin-top:auto;width:100%;color:var(--purple);font-size:14px;font-weight:650}
+.course .pill{font-size:16px;padding:10px 12px}
+.tone3{background:#e6f2ff;color:#1956a0}
+#chooseSubject{margin-bottom:16px}
+.tabs{margin-top:20px}
+.welcome h1{max-width:65%;overflow-wrap:anywhere}
+@media(max-width:760px){.welcome h1{max-width:100%}}
+.tabs{gap:26px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.tabs button{font-size:17px;font-weight:700;border:none;background:none;padding:10px 0 13px;color:var(--muted);border-bottom:3px solid transparent}
+.tabs [aria-pressed=true]{color:var(--purple);border-color:currentColor}
+#papers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.paper,.result{padding:22px;overflow-wrap:anywhere}
+.paper{display:flex;flex-direction:column}
+.paper h2{font-size:20px;letter-spacing:-.4px;margin:18px 0 7px}
+.paper>p{margin-bottom:20px}
+.paper .actions{margin-top:auto;padding-top:16px}
+.tone1{color:#136954;background:#def6ed}
+.tone2{color:#91461a;background:#ffedda}
+.result{justify-content:space-between}
+#papers.records{grid-template-columns:1fr}
+#subjectName{display:block;margin:5px 0 14px}
+dialog input{max-width:100%}
+@media(max-width:950px){#subjects,#papers{grid-template-columns:repeat(2,minmax(0,1fr))}.art{right:5%;scale:.76}}
+@media(max-width:760px){.art{display:none}.welcome{padding:24px}.testing .brand,.testing .logo{display:none}}
+@media(max-width:620px){#subjects,#papers{grid-template-columns:1fr}.course{padding:16px;gap:10px}#subjects{gap:12px}.paper{padding:18px}.welcome{padding:20px}.welcome h1{font-size:25px}}
+.tone5{background:#ffe6f0;color:#9e325a}
+.tone6{background:#def5f7;color:#17656c}
+.empty{grid-column:1/-1;align-items:center;padding:32px;gap:16px}
+body.testing{background:white;min-height:100vh;color:#191923;--purple:#3458cf;--soft:#edf2ff;--line:#dedede}
+.testing #title{font-size:26px;letter-spacing:-.4px}
+.testing .side{box-shadow:none;border-radius:10px}
+#panel{gap:0}
+#panel>button{margin-top:22px}
+.quiz-item{padding:24px 0 20px;border-top:1px solid #ddd;font:400 17px/1.5 "Segoe UI",Arial,sans-serif}
+.question-number{background:#3258cf;color:white;display:inline-block;padding:0 10px;border-radius:20px;font-size:19px;font-weight:700;line-height:26px}
+.quiz-item .flag-btn{padding:2px 5px;font-weight:500}
+.quiz-item .points,.quiz-item .prompt,.quiz-item .instruction{margin:12px 0 0;font:inherit;letter-spacing:normal}
+.quiz-item .instruction{font-style:italic}
+.options{display:grid;gap:0;margin:0}
+.option{display:flex;align-items:baseline;gap:12px;padding:5.5px 0;cursor:pointer;overflow-wrap:anywhere}
+.option input{width:20px;height:20px;margin:0;flex:none;align-self:flex-start;transform:translateY(3px);accent-color:var(--purple)}
+.option:has(input:disabled){cursor:default}
+.option.correct{color:#107249;font-weight:600}
+.option.wrong{color:#ac283a}
+.submission{margin-top:46px}
+.submission .btn{padding:0 20px;height:44px;min-width:67px;font:500 17px "Segoe UI",Arial,sans-serif;border-radius:7px}
+.submission .btn:disabled{background:#a7a7a7;border-color:transparent;color:white;opacity:1}
+.submission:has(.feedback){margin-top:18px}
+.submission .feedback{padding:0;background:none;color:inherit;margin-bottom:8px}
+@media(max-width:700px){.quiz-item{font-size:16px}.question-number{font-size:17px}.submission{margin-top:24px}.option{padding:9px 0}.testing #title{font-size:22px}}
+ .scan{display:block;background:white;border:0;padding:0;margin:18px 0 8px;max-width:100%;cursor:zoom-in}
+.scan img{display:block;width:auto;max-width:100%;height:auto}
+.inline-options{display:flex;flex-wrap:wrap;gap:4px 24px;margin:8px 0}
+.inline-options .option{min-width:52px;padding-block:10px}
+.inline-options+.submission{margin-top:16px}
+#viewer{width:96vw;max-width:96vw;padding:10px;max-height:94dvh}
+#viewer form{position:sticky;top:0;left:0;text-align:right}
+#large{display:block;min-width:100%;height:auto;margin:auto}
+</style>
+</head>
+<body>
+<header><div class="top">
+<span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5.5c3-1.2 5.5-.7 8 1v13c-2.5-1.7-5-2.2-8-1V5.5Zm16 0c-3-1.2-5.5-.7-8 1v13c2.5-1.7 5-2.2 8-1V5.5Z"/></svg></span>
+<span class="brand">Ôn Tập</span>
+<button class="btn primary" id="import">＋ Thêm đề</button><button class="btn" id="back">← Kho đề</button><button class="btn" id="jump">Bảng câu</button><div class="clock"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5l3 1.5"/></svg><span id="clock" role="timer" aria-label="Thời gian còn lại">15:00</span></div>
+</div></header>
+<div id="warning" role="alert" hidden>Trình duyệt không lưu được tiến độ. Hãy giữ trang này mở.</div>
+<main id="home" class="wrap">
+ <button class="btn" id="chooseSubject" hidden>← Chọn môn khác</button>
+ <section class="welcome">
+  <div class="eyebrow">Ôn thi cuối kỳ</div>
+  <h1 id="heading">Hôm nay bạn ôn môn gì?</h1>
+  <input id="search" type="search" aria-label="Tìm môn học" placeholder="Tìm môn học…">
+  <div class="art" aria-hidden="true"><i></i><i></i><i></i><b>✓</b></div>
+ </section>
+ <div id="subjects" aria-label="Chọn môn học"></div>
+ <div class="tabs" id="tabs" hidden><button id="libraryTab">Kho đề</button><button id="historyTab">Lịch sử làm bài</button></div>
+ <section id="papers" aria-label="Danh sách đề"></section>
+</main>
+<main class="wrap" id="exam" hidden>
+
+<div class="intro"><div><div class="eyebrow">Luyện thi cuối kỳ</div><h1 id="title"></h1><p id="details" class="sub"></p></div></div>
+<div class="layout">
+<aside class="card side" aria-labelledby="mapTitle">
+<h2 id="mapTitle">Bảng câu hỏi</h2><div class="progress-line"><span>Đã gửi</span><strong id="count"></strong></div>
+<progress id="progress" aria-label="Tiến độ gửi câu trả lời"></progress>
+<div class="grid" id="grid"></div>
+<div class="legend"><span><i class="dot green"></i>Đã gửi</span><span><i class="dot"></i>Chưa gửi</span><span><i class="dot amber"></i>Đánh dấu</span></div>
+<button class="btn wide" id="finish">Kết thúc lượt ôn</button>
+</aside>
+<section id="panel" aria-label="Nội dung câu hỏi"></section>
+</div>
+</main>
+<dialog id="importDialog"><form id="importForm">
+<h2>Thêm đề ôn tập</h2>
+<p class="sub">Dán đề theo mẫu, cách mỗi câu bằng một dòng trống. Đặt dấu * trước đáp án đúng. Bạn cũng có thể nhập tệp JSON như trước.</p>
+<label>Môn học<input id="subjectName" required list="available" maxlength="80" placeholder="Nhập hoặc chọn môn"></label><datalist id="available"></datalist><label for="file">Tệp đề thi</label> <input type="file" id="file" accept=".txt,.json,text/plain,application/json">
+<textarea id="source" aria-label="Nội dung đề thi" spellcheck="false"></textarea>
+<p id="error" role="alert"></p>
+<div class="actions"><button class="btn" id="cancelImport" type="button">Hủy</button><button class="btn primary">Lưu vào kho đề</button></div>
+</form></dialog>
+<dialog id="finishDialog"><form method="dialog">
+<h2>Kết thúc lượt ôn?</h2><p id="finishMessage"></p>
+<div class="actions"><button class="btn" value="cancel" autofocus>Tiếp tục ôn</button><button class="btn primary" id="confirmFinish" value="finish">Xem kết quả</button></div>
+</form></dialog>
+<dialog id="viewer"><form method="dialog"><button class="btn">Đóng ×</button></form><img id="large" alt=""></dialog>
+<script type="application/json" id="pictures">{
+ "1x15": [
+  466,
+  351,
+  "/on-thi/images/1x15.webp"
+ ],
+ "1x19": [
+  547,
+  276,
+  "/on-thi/images/1x19.webp"
+ ],
+ "1x26": [
+  466,
+  351,
+  "/on-thi/images/1x26.webp"
+ ],
+ "2x0": [
+  1058,
+  472,
+  "/on-thi/images/2x0.webp"
+ ],
+ "sol0": [
+  1058,
+  560,
+  "/on-thi/images/sol0.webp"
+ ],
+ "2x1": [
+  1058,
+  457,
+  "/on-thi/images/2x1.webp"
+ ],
+ "sol1": [
+  1058,
+  354,
+  "/on-thi/images/sol1.webp"
+ ],
+ "2x2": [
+  1058,
+  276,
+  "/on-thi/images/2x2.webp"
+ ],
+ "sol2": [
+  1058,
+  397,
+  "/on-thi/images/sol2.webp"
+ ],
+ "2x3": [
+  1058,
+  403,
+  "/on-thi/images/2x3.webp"
+ ],
+ "sol3": [
+  1058,
+  787,
+  "/on-thi/images/sol3.webp"
+ ],
+ "2x4": [
+  1058,
+  502,
+  "/on-thi/images/2x4.webp"
+ ],
+ "sol4": [
+  1058,
+  425,
+  "/on-thi/images/sol4.webp"
+ ],
+ "2x5": [
+  1058,
+  304,
+  "/on-thi/images/2x5.webp"
+ ],
+ "sol5": [
+  1058,
+  302,
+  "/on-thi/images/sol5.webp"
+ ],
+ "2x6": [
+  1058,
+  359,
+  "/on-thi/images/2x6.webp"
+ ],
+ "sol6": [
+  1058,
+  474,
+  "/on-thi/images/sol6.webp"
+ ],
+ "2x7": [
+  1058,
+  386,
+  "/on-thi/images/2x7.webp"
+ ],
+ "sol7": [
+  1058,
+  384,
+  "/on-thi/images/sol7.webp"
+ ],
+ "2x8": [
+  1058,
+  438,
+  "/on-thi/images/2x8.webp"
+ ],
+ "sol8": [
+  1058,
+  740,
+  "/on-thi/images/sol8.webp"
+ ],
+ "2x9": [
+  1058,
+  372,
+  "/on-thi/images/2x9.webp"
+ ],
+ "sol9": [
+  1058,
+  347,
+  "/on-thi/images/sol9.webp"
+ ],
+ "2x10": [
+  1058,
+  261,
+  "/on-thi/images/2x10.webp"
+ ],
+ "sol10": [
+  1058,
+  206,
+  "/on-thi/images/sol10.webp"
+ ],
+ "2x11": [
+  1058,
+  286,
+  "/on-thi/images/2x11.webp"
+ ],
+ "sol11": [
+  1058,
+  407,
+  "/on-thi/images/sol11.webp"
+ ],
+ "2x13": [
+  1058,
+  276,
+  "/on-thi/images/2x13.webp"
+ ],
+ "sol13": [
+  1058,
+  293,
+  "/on-thi/images/sol13.webp"
+ ],
+ "2x14": [
+  1058,
+  275,
+  "/on-thi/images/2x14.webp"
+ ],
+ "sol14": [
+  1058,
+  183,
+  "/on-thi/images/sol14.webp"
+ ],
+ "2x15": [
+  1058,
+  276,
+  "/on-thi/images/2x15.webp"
+ ],
+ "sol15": [
+  1058,
+  183,
+  "/on-thi/images/sol15.webp"
+ ],
+ "2x16": [
+  1058,
+  276,
+  "/on-thi/images/2x16.webp"
+ ],
+ "sol16": [
+  1058,
+  241,
+  "/on-thi/images/sol16.webp"
+ ],
+ "2x17": [
+  1058,
+  414,
+  "/on-thi/images/2x17.webp"
+ ],
+ "sol17": [
+  1058,
+  259,
+  "/on-thi/images/sol17.webp"
+ ],
+ "2x18": [
+  1058,
+  303,
+  "/on-thi/images/2x18.webp"
+ ],
+ "sol18": [
+  1058,
+  361,
+  "/on-thi/images/sol18.webp"
+ ],
+ "2x19": [
+  1058,
+  276,
+  "/on-thi/images/2x19.webp"
+ ],
+ "sol19": [
+  1058,
+  183,
+  "/on-thi/images/sol19.webp"
+ ],
+ "2x20": [
+  1058,
+  376,
+  "/on-thi/images/2x20.webp"
+ ],
+ "sol20": [
+  1058,
+  490,
+  "/on-thi/images/sol20.webp"
+ ],
+ "2x21": [
+  1058,
+  275,
+  "/on-thi/images/2x21.webp"
+ ],
+ "sol21": [
+  1058,
+  388,
+  "/on-thi/images/sol21.webp"
+ ],
+ "2x22": [
+  1058,
+  477,
+  "/on-thi/images/2x22.webp"
+ ],
+ "sol22": [
+  1058,
+  248,
+  "/on-thi/images/sol22.webp"
+ ],
+ "2x23": [
+  1058,
+  321,
+  "/on-thi/images/2x23.webp"
+ ],
+ "sol23": [
+  1058,
+  266,
+  "/on-thi/images/sol23.webp"
+ ],
+ "2x24": [
+  1058,
+  257,
+  "/on-thi/images/2x24.webp"
+ ],
+ "sol24": [
+  1058,
+  178,
+  "/on-thi/images/sol24.webp"
+ ],
+ "2x25": [
+  1058,
+  373,
+  "/on-thi/images/2x25.webp"
+ ],
+ "sol25": [
+  1058,
+  220,
+  "/on-thi/images/sol25.webp"
+ ],
+ "2x26": [
+  1058,
+  418,
+  "/on-thi/images/2x26.webp"
+ ],
+ "sol26": [
+  1058,
+  367,
+  "/on-thi/images/sol26.webp"
+ ],
+ "2x27": [
+  1058,
+  399,
+  "/on-thi/images/2x27.webp"
+ ],
+ "2x28": [
+  1058,
+  275,
+  "/on-thi/images/2x28.webp"
+ ],
+ "sol28": [
+  1058,
+  183,
+  "/on-thi/images/sol28.webp"
+ ],
+ "2x29": [
+  1058,
+  279,
+  "/on-thi/images/2x29.webp"
+ ],
+ "sol29": [
+  1058,
+  210,
+  "/on-thi/images/sol29.webp"
+ ],
+ "2x30": [
+  1058,
+  276,
+  "/on-thi/images/2x30.webp"
+ ],
+ "sol30": [
+  1058,
+  321,
+  "/on-thi/images/sol30.webp"
+ ],
+ "2x31": [
+  1058,
+  276,
+  "/on-thi/images/2x31.webp"
+ ],
+ "sol31": [
+  1058,
+  306,
+  "/on-thi/images/sol31.webp"
+ ],
+ "2x32": [
+  1058,
+  344,
+  "/on-thi/images/2x32.webp"
+ ],
+ "sol32": [
+  1058,
+  405,
+  "/on-thi/images/sol32.webp"
+ ],
+ "2x33": [
+  1058,
+  350,
+  "/on-thi/images/2x33.webp"
+ ],
+ "sol33": [
+  1058,
+  283,
+  "/on-thi/images/sol33.webp"
+ ],
+ "2x34": [
+  1058,
+  266,
+  "/on-thi/images/2x34.webp"
+ ],
+ "sol34": [
+  1058,
+  293,
+  "/on-thi/images/sol34.webp"
+ ],
+ "2x35": [
+  1058,
+  579,
+  "/on-thi/images/2x35.webp"
+ ],
+ "3x0": [
+  745,
+  267,
+  "/on-thi/images/3x0.webp"
+ ],
+ "3x1": [
+  701,
+  185,
+  "/on-thi/images/3x1.webp"
+ ],
+ "3x2": [
+  590,
+  461,
+  "/on-thi/images/3x2.webp"
+ ],
+ "3x3": [
+  802,
+  289,
+  "/on-thi/images/3x3.webp"
+ ],
+ "3x5": [
+  803,
+  196,
+  "/on-thi/images/3x5.webp"
+ ],
+ "3x7": [
+  885,
+  209,
+  "/on-thi/images/3x7.webp"
+ ],
+ "3x8": [
+  909,
+  202,
+  "/on-thi/images/3x8.webp"
+ ],
+ "3x9": [
+  1077,
+  298,
+  "/on-thi/images/3x9.webp"
+ ],
+ "3x10": [
+  1036,
+  236,
+  "/on-thi/images/3x10.webp"
+ ],
+ "3x11": [
+  792,
+  283,
+  "/on-thi/images/3x11.webp"
+ ],
+ "3x12": [
+  868,
+  244,
+  "/on-thi/images/3x12.webp"
+ ],
+ "3x13": [
+  1072,
+  247,
+  "/on-thi/images/3x13.webp"
+ ],
+ "3x14": [
+  836,
+  235,
+  "/on-thi/images/3x14.webp"
+ ],
+ "3x15": [
+  995,
+  242,
+  "/on-thi/images/3x15.webp"
+ ],
+ "3x16": [
+  980,
+  267,
+  "/on-thi/images/3x16.webp"
+ ],
+ "3x17": [
+  1110,
+  302,
+  "/on-thi/images/3x17.webp"
+ ],
+ "3x18": [
+  987,
+  676,
+  "/on-thi/images/3x18.webp"
+ ],
+ "3x19": [
+  793,
+  188,
+  "/on-thi/images/3x19.webp"
+ ],
+ "3x20": [
+  1032,
+  221,
+  "/on-thi/images/3x20.webp"
+ ],
+ "3x21": [
+  997,
+  260,
+  "/on-thi/images/3x21.webp"
+ ],
+ "3x22": [
+  827,
+  201,
+  "/on-thi/images/3x22.webp"
+ ],
+ "3x23": [
+  915,
+  417,
+  "/on-thi/images/3x23.webp"
+ ],
+ "3x25": [
+  910,
+  268,
+  "/on-thi/images/3x25.webp"
+ ],
+ "3x26": [
+  1044,
+  278,
+  "/on-thi/images/3x26.webp"
+ ],
+ "3x27": [
+  1050,
+  747,
+  "/on-thi/images/3x27.webp"
+ ],
+ "3x28": [
+  880,
+  263,
+  "/on-thi/images/3x28.webp"
+ ],
+ "4x0": [
+  498,
+  171,
+  "/on-thi/images/4x0.webp"
+ ],
+ "4x1": [
+  497,
+  245,
+  "/on-thi/images/4x1.webp"
+ ],
+ "4x2": [
+  525,
+  131,
+  "/on-thi/images/4x2.webp"
+ ],
+ "4x3": [
+  472,
+  147,
+  "/on-thi/images/4x3.webp"
+ ],
+ "4x4": [
+  500,
+  176,
+  "/on-thi/images/4x4.webp"
+ ],
+ "4x5": [
+  512,
+  162,
+  "/on-thi/images/4x5.webp"
+ ],
+ "4x6": [
+  476,
+  199,
+  "/on-thi/images/4x6.webp"
+ ],
+ "4x7": [
+  459,
+  127,
+  "/on-thi/images/4x7.webp"
+ ],
+ "4x8": [
+  458,
+  153,
+  "/on-thi/images/4x8.webp"
+ ],
+ "4x9": [
+  467,
+  159,
+  "/on-thi/images/4x9.webp"
+ ],
+ "4x10": [
+  461,
+  118,
+  "/on-thi/images/4x10.webp"
+ ],
+ "4x11": [
+  469,
+  137,
+  "/on-thi/images/4x11.webp"
+ ],
+ "4x12": [
+  495,
+  143,
+  "/on-thi/images/4x12.webp"
+ ],
+ "4x13": [
+  483,
+  125,
+  "/on-thi/images/4x13.webp"
+ ],
+ "4x14": [
+  461,
+  140,
+  "/on-thi/images/4x14.webp"
+ ],
+ "4x15": [
+  498,
+  136,
+  "/on-thi/images/4x15.webp"
+ ],
+ "4x16": [
+  458,
+  157,
+  "/on-thi/images/4x16.webp"
+ ],
+ "4x17": [
+  516,
+  180,
+  "/on-thi/images/4x17.webp"
+ ],
+ "4x18": [
+  435,
+  141,
+  "/on-thi/images/4x18.webp"
+ ],
+ "4x19": [
+  486,
+  186,
+  "/on-thi/images/4x19.webp"
+ ],
+ "4x20": [
+  476,
+  173,
+  "/on-thi/images/4x20.webp"
+ ],
+ "4x21": [
+  457,
+  174,
+  "/on-thi/images/4x21.webp"
+ ],
+ "4x22": [
+  450,
+  139,
+  "/on-thi/images/4x22.webp"
+ ],
+ "4x23": [
+  460,
+  169,
+  "/on-thi/images/4x23.webp"
+ ],
+ "4x24": [
+  491,
+  175,
+  "/on-thi/images/4x24.webp"
+ ],
+ "4x25": [
+  490,
+  153,
+  "/on-thi/images/4x25.webp"
+ ],
+ "4x26": [
+  480,
+  153,
+  "/on-thi/images/4x26.webp"
+ ],
+ "4x27": [
+  511,
+  162,
+  "/on-thi/images/4x27.webp"
+ ],
+ "4x28": [
+  486,
+  245,
+  "/on-thi/images/4x28.webp"
+ ],
+ "4x29": [
+  488,
+  146,
+  "/on-thi/images/4x29.webp"
+ ],
+ "4x30": [
+  519,
+  175,
+  "/on-thi/images/4x30.webp"
+ ],
+ "4x31": [
+  490,
+  139,
+  "/on-thi/images/4x31.webp"
+ ],
+ "4x32": [
+  507,
+  230,
+  "/on-thi/images/4x32.webp"
+ ],
+ "4x33": [
+  473,
+  214,
+  "/on-thi/images/4x33.webp"
+ ],
+ "4x34": [
+  485,
+  179,
+  "/on-thi/images/4x34.webp"
+ ],
+ "4x35": [
+  476,
+  346,
+  "/on-thi/images/4x35.webp"
+ ],
+ "5x0": [
+  978,
+  412,
+  "/on-thi/images/5x0.webp"
+ ],
+ "5x1": [
+  940,
+  236,
+  "/on-thi/images/5x1.webp"
+ ],
+ "5x2": [
+  949,
+  269,
+  "/on-thi/images/5x2.webp"
+ ],
+ "5x3": [
+  944,
+  273,
+  "/on-thi/images/5x3.webp"
+ ],
+ "5x4": [
+  972,
+  229,
+  "/on-thi/images/5x4.webp"
+ ],
+ "5x5": [
+  394,
+  305,
+  "/on-thi/images/5x5.webp"
+ ],
+ "5x6": [
+  981,
+  409,
+  "/on-thi/images/5x6.webp"
+ ],
+ "5x7": [
+  731,
+  396,
+  "/on-thi/images/5x7.webp"
+ ],
+ "5x8": [
+  954,
+  628,
+  "/on-thi/images/5x8.webp"
+ ],
+ "5x9": [
+  856,
+  263,
+  "/on-thi/images/5x9.webp"
+ ],
+ "5x10": [
+  981,
+  274,
+  "/on-thi/images/5x10.webp"
+ ],
+ "5x11": [
+  636,
+  292,
+  "/on-thi/images/5x11.webp"
+ ],
+ "5x12": [
+  937,
+  256,
+  "/on-thi/images/5x12.webp"
+ ],
+ "5x13": [
+  846,
+  308,
+  "/on-thi/images/5x13.webp"
+ ],
+ "5x14": [
+  546,
+  250,
+  "/on-thi/images/5x14.webp"
+ ],
+ "5x15": [
+  822,
+  306,
+  "/on-thi/images/5x15.webp"
+ ],
+ "5x16": [
+  961,
+  268,
+  "/on-thi/images/5x16.webp"
+ ],
+ "5x17": [
+  704,
+  310,
+  "/on-thi/images/5x17.webp"
+ ],
+ "5x18": [
+  482,
+  350,
+  "/on-thi/images/5x18.webp"
+ ],
+ "5x19": [
+  620,
+  299,
+  "/on-thi/images/5x19.webp"
+ ],
+ "5x20": [
+  846,
+  319,
+  "/on-thi/images/5x20.webp"
+ ],
+ "5x21": [
+  626,
+  290,
+  "/on-thi/images/5x21.webp"
+ ],
+ "5x22": [
+  926,
+  245,
+  "/on-thi/images/5x22.webp"
+ ],
+ "5x23": [
+  720,
+  312,
+  "/on-thi/images/5x23.webp"
+ ],
+ "5x24": [
+  834,
+  330,
+  "/on-thi/images/5x24.webp"
+ ],
+ "5x25": [
+  970,
+  263,
+  "/on-thi/images/5x25.webp"
+ ],
+ "5x26": [
+  615,
+  303,
+  "/on-thi/images/5x26.webp"
+ ],
+ "5x27": [
+  353,
+  306,
+  "/on-thi/images/5x27.webp"
+ ],
+ "5x28": [
+  994,
+  660,
+  "/on-thi/images/5x28.webp"
+ ],
+ "5x29": [
+  818,
+  307,
+  "/on-thi/images/5x29.webp"
+ ],
+ "6x0": [
+  828,
+  189,
+  "/on-thi/images/6x0.webp"
+ ],
+ "6x1": [
+  821,
+  406,
+  "/on-thi/images/6x1.webp"
+ ],
+ "6x2": [
+  821,
+  185,
+  "/on-thi/images/6x2.webp"
+ ],
+ "6x3": [
+  822,
+  189,
+  "/on-thi/images/6x3.webp"
+ ],
+ "6x4": [
+  835,
+  195,
+  "/on-thi/images/6x4.webp"
+ ],
+ "6x5": [
+  827,
+  196,
+  "/on-thi/images/6x5.webp"
+ ],
+ "6x6": [
+  821,
+  188,
+  "/on-thi/images/6x6.webp"
+ ],
+ "6x7": [
+  833,
+  193,
+  "/on-thi/images/6x7.webp"
+ ],
+ "6x8": [
+  817,
+  177,
+  "/on-thi/images/6x8.webp"
+ ],
+ "6x9": [
+  825,
+  195,
+  "/on-thi/images/6x9.webp"
+ ],
+ "6x10": [
+  810,
+  429,
+  "/on-thi/images/6x10.webp"
+ ],
+ "6x11": [
+  826,
+  199,
+  "/on-thi/images/6x11.webp"
+ ],
+ "6x12": [
+  825,
+  134,
+  "/on-thi/images/6x12.webp"
+ ],
+ "6x13": [
+  814,
+  203,
+  "/on-thi/images/6x13.webp"
+ ],
+ "6x14": [
+  810,
+  191,
+  "/on-thi/images/6x14.webp"
+ ],
+ "6x15": [
+  837,
+  192,
+  "/on-thi/images/6x15.webp"
+ ],
+ "6x16": [
+  832,
+  259,
+  "/on-thi/images/6x16.webp"
+ ],
+ "6x17": [
+  830,
+  224,
+  "/on-thi/images/6x17.webp"
+ ],
+ "6x18": [
+  827,
+  134,
+  "/on-thi/images/6x18.webp"
+ ],
+ "6x19": [
+  839,
+  214,
+  "/on-thi/images/6x19.webp"
+ ],
+ "6x20": [
+  799,
+  507,
+  "/on-thi/images/6x20.webp"
+ ],
+ "6x21": [
+  831,
+  195,
+  "/on-thi/images/6x21.webp"
+ ],
+ "6x22": [
+  832,
+  244,
+  "/on-thi/images/6x22.webp"
+ ],
+ "6x23": [
+  817,
+  222,
+  "/on-thi/images/6x23.webp"
+ ],
+ "6x24": [
+  809,
+  192,
+  "/on-thi/images/6x24.webp"
+ ],
+ "6x25": [
+  812,
+  452,
+  "/on-thi/images/6x25.webp"
+ ],
+ "6x26": [
+  830,
+  199,
+  "/on-thi/images/6x26.webp"
+ ],
+ "6x27": [
+  833,
+  195,
+  "/on-thi/images/6x27.webp"
+ ],
+ "6x28": [
+  829,
+  191,
+  "/on-thi/images/6x28.webp"
+ ],
+ "6x29": [
+  823,
+  188,
+  "/on-thi/images/6x29.webp"
+ ],
+ "6x30": [
+  826,
+  193,
+  "/on-thi/images/6x30.webp"
+ ],
+ "6x31": [
+  822,
+  210,
+  "/on-thi/images/6x31.webp"
+ ],
+ "6x32": [
+  838,
+  230,
+  "/on-thi/images/6x32.webp"
+ ],
+ "6x33": [
+  881,
+  598,
+  "/on-thi/images/6x33.webp"
+ ],
+ "6x34": [
+  813,
+  184,
+  "/on-thi/images/6x34.webp"
+ ],
+ "6x35": [
+  812,
+  164,
+  "/on-thi/images/6x35.webp"
+ ],
+ "6x36": [
+  816,
+  193,
+  "/on-thi/images/6x36.webp"
+ ],
+ "6x37": [
+  830,
+  210,
+  "/on-thi/images/6x37.webp"
+ ],
+ "6x38": [
+  827,
+  209,
+  "/on-thi/images/6x38.webp"
+ ],
+ "6x39": [
+  820,
+  203,
+  "/on-thi/images/6x39.webp"
+ ],
+ "6x40": [
+  851,
+  580,
+  "/on-thi/images/6x40.webp"
+ ],
+ "6x41": [
+  831,
+  223,
+  "/on-thi/images/6x41.webp"
+ ],
+ "6x42": [
+  816,
+  215,
+  "/on-thi/images/6x42.webp"
+ ],
+ "6x43": [
+  789,
+  584,
+  "/on-thi/images/6x43.webp"
+ ],
+ "6x44": [
+  827,
+  194,
+  "/on-thi/images/6x44.webp"
+ ],
+ "6x45": [
+  817,
+  136,
+  "/on-thi/images/6x45.webp"
+ ],
+ "6x46": [
+  803,
+  210,
+  "/on-thi/images/6x46.webp"
+ ],
+ "6x47": [
+  810,
+  213,
+  "/on-thi/images/6x47.webp"
+ ],
+ "6x48": [
+  840,
+  591,
+  "/on-thi/images/6x48.webp"
+ ],
+ "6x49": [
+  804,
+  148,
+  "/on-thi/images/6x49.webp"
+ ],
+ "6x50": [
+  826,
+  203,
+  "/on-thi/images/6x50.webp"
+ ],
+ "6x51": [
+  822,
+  210,
+  "/on-thi/images/6x51.webp"
+ ],
+ "6x52": [
+  837,
+  193,
+  "/on-thi/images/6x52.webp"
+ ],
+ "6x53": [
+  826,
+  226,
+  "/on-thi/images/6x53.webp"
+ ]
+}</script>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const key = 'on-tap-cuoi-ky-v1';
+const example = 'Tên đề của bạn\n15 phút\n\n2 + 3 bằng bao nhiêu?\n4\n*5\n6\n7\n\n3 × 3 bằng bao nhiêu?\n6\n*9\n12\n15';
+function parseExam(source) {
+ const text=source.trim();
+ if (text.startsWith('{')) return JSON.parse(text);
+ const [heading,...blocks]=text.split(/\r?\n\s*\r?\n/);
+ const [title,time]=heading.split(/\r?\n/);
+ const questions=blocks.map(block=>{
+  const [prompt,...choices]=block.split(/\r?\n/).map(line=>line.trim());
+  const marked=choices.filter(choice=>choice.startsWith('*'));
+  if(marked.length!==1) throw Error();
+  return {prompt,options:choices.map(choice=>choice.replace(/^\*\s*/,'')),answer:choices.indexOf(marked[0])};
+ });
+ return {title,minutes:parseInt(time,10),questions};
+}
+function valid(exam) {
+ return exam && typeof exam.title === 'string' && exam.title.trim() && Number.isInteger(exam.minutes) && exam.minutes >= 1 && exam.minutes <= 600 &&
+ Array.isArray(exam.questions) && exam.questions.length > 0 && exam.questions.length <= 200 &&
+ exam.questions.every(q => q && typeof q.prompt === 'string' && q.prompt.trim() && Array.isArray(q.options) && q.options.length >= 2 &&
+ q.options.length <= 26 && q.options.every(option => typeof option === 'string' && option.trim()) &&
+ Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length && (q.explanation === undefined || typeof q.explanation === 'string'));
+}
+function fresh(exam) {
+ return {exam,index:0,submitted:{},draft:{},flags:{},deadline:Date.now()+exam.minutes*60000,remaining:null,ended:false};
+}
+const subjects = new Map([
+ ['Nhập môn trí tuệ nhân tạo','IT3160'],
+ ['Lập trình hướng đối tượng','OOP'],
+ ['Kỹ thuật lập trình','</>'],
+ ['Vật lý đại cương 2','⚛'],
+ ['Kỹ năng mềm','KNM'],
+ ['Quản trị học đại cương','QTH']
+]);
+function subjectTone(name) {
+ return Array.from(subjects.keys()).indexOf(name)+1;
+}
+const catalog = {
+ ai20252_1: {
+  "subject": "Nhập môn trí tuệ nhân tạo",
+  "title": "Giữa kỳ 2025.2 · Mã đề 1",
+  "code": "IT3160",
+  "minutes": 15,
+  "questions": [
+    {
+      "prompt": "Trong biểu diễn tri thức bằng frame, thủ tục IF-NEEDED được sử dụng khi nào?",
+      "options": [
+        "Khi một giá trị được thêm vào slot",
+        "Khi cần kiểm tra dữ liệu đầu vào trước khi lưu vào slot",
+        "Khi hệ thống muốn xoá một slot khỏi frame",
+        "Khi hệ thống cần truy cập giá trị của một slot nhưng chưa có sẵn"
+      ],
+      "answer": 3,
+      "explanation": "IF-NEEDED được gọi khi truy vấn một slot chưa có giá trị để tìm hoặc tính giá trị cần dùng."
+    },
+    {
+      "prompt": "Một cánh tay robot trong nhà máy lắp ráp linh kiện. Nếu robot thực hiện cùng một thao tác trong cùng điều kiện thì kết quả luôn giống nhau. Môi trường này được xem là",
+      "options": [
+        "Động",
+        "Ngẫu nhiên",
+        "Quan sát một phần",
+        "Xác định"
+      ],
+      "answer": 3,
+      "explanation": "Với cùng trạng thái và hành động, robot luôn cho cùng kết quả. Đó là tính xác định."
+    },
+    {
+      "prompt": "Trong hệ PEAS của hệ thống chẩn đoán y khoa bằng AI, “bệnh nhân và hồ sơ bệnh án” thuộc nhóm nào?",
+      "options": [
+        "Sensors",
+        "Performance measure",
+        "Actuators",
+        "Environment"
+      ],
+      "answer": 3,
+      "explanation": "Bệnh nhân và hồ sơ là các đối tượng thuộc môi trường mà hệ thống quan sát. Cảm biến là phương tiện thu nhận dữ liệu."
+    },
+    {
+      "prompt": "Một chương trình chơi cờ vua với người chơi khác. Trạng thái bàn cờ luôn nhìn thấy đầy đủ và mỗi nước đi đều có kết quả chính xác theo luật. Môi trường này là",
+      "options": [
+        "Quan sát một phần, xác định, đơn tác tử",
+        "Quan sát một phần, ngẫu nhiên, đa tác tử",
+        "Quan sát hoàn toàn, xác định, đa tác tử",
+        "Quan sát hoàn toàn, ngẫu nhiên, đơn tác tử"
+      ],
+      "answer": 2,
+      "explanation": "Cả hai người đều thấy toàn bộ bàn cờ. Luật xác định kết quả của từng nước đi và hai người chơi là hai tác tử."
+    },
+    {
+      "prompt": "Một robot hút bụi hoạt động trong căn phòng, có thể cảm nhận toàn bộ vị trí đồ vật và trạng thái sàn nhà tại mọi thời điểm. Tuy nhiên, khi di chuyển, robot có thể bị trượt bánh do mặt sàn ướt. Môi trường của robot thuộc loại nào?",
+      "options": [
+        "Quan sát một phần, xác định",
+        "Quan sát hoàn toàn, xác định",
+        "Quan sát một phần, ngẫu nhiên",
+        "Quan sát hoàn toàn, ngẫu nhiên"
+      ],
+      "answer": 3,
+      "explanation": "Robot quan sát được toàn bộ căn phòng nhưng một lệnh di chuyển có thể cho các kết quả khác nhau do trượt bánh."
+    },
+    {
+      "prompt": "Trong frame, thủ tục IF-ADDED có vai trò gì?",
+      "options": [
+        "Gợi ý giá trị khi truy vấn slot",
+        "Tự động thực hiện hành động khi một giá trị mới được gán cho slot",
+        "Tự động tạo giá trị khi slot bị bỏ trống",
+        "Xác định kiểu dữ liệu hợp lệ cho slot"
+      ],
+      "answer": 1,
+      "explanation": "IF-ADDED kích hoạt khi một giá trị mới được thêm vào slot. IF-NEEDED kích hoạt khi cần truy vấn giá trị còn thiếu."
+    },
+    {
+      "prompt": "Trong PEAS của hệ thống ATM thông minh, “màn hình hiển thị và khe xuất tiền” thuộc nhóm nào?",
+      "options": [
+        "Actuators",
+        "Sensors",
+        "Performance measure",
+        "Environment"
+      ],
+      "answer": 0,
+      "explanation": "Màn hình và khe xuất tiền là các bộ phận đầu ra giúp ATM tác động đến môi trường."
+    },
+    {
+      "prompt": "Phát biểu nào sau đây KHÔNG phải là nhược điểm của frame mà mạng ngữ nghĩa giải quyết được?",
+      "options": [
+        "Gặp khó khăn khi mở rộng hệ thống tri thức quy mô lớn",
+        "Thiếu khả năng mô tả các quan hệ động và liên kết ngữ nghĩa",
+        "Dễ gây nhầm lẫn khi biểu diễn các quan hệ phân cấp",
+        "Quá phụ thuộc vào cách thiết kế thuộc tính tĩnh"
+      ],
+      "answer": 2,
+      "explanation": "Khung đã hỗ trợ phân cấp và kế thừa thuộc tính giữa khung cha và khung con. Vì vậy khó biểu diễn phân cấp không phải là nhược điểm điển hình của khung."
+    },
+    {
+      "prompt": "Trong biểu diễn tri thức bằng khung, câu hỏi nào dưới đây có thể trả lời trực tiếp từ một khung đơn lẻ?",
+      "options": [
+        "“Màu của xe buýt là gì?”",
+        "“Có bao nhiêu xe buýt màu blue?”",
+        "Tất cả các đáp án đều đúng",
+        "“Cái gì có màu blue?”"
+      ],
+      "answer": 0,
+      "explanation": "Có thể đọc thuộc tính màu ngay trong khung của xe buýt. Việc đếm hoặc tìm mọi đối tượng cùng màu cần xét nhiều khung."
+    },
+    {
+      "prompt": "Trong mô hình PEAS của một xe tự lái, yếu tố nào thuộc nhóm Performance measure?",
+      "options": [
+        "Động cơ và hệ thống phanh",
+        "Giảm số vụ va chạm và thời gian di chuyển",
+        "Camera và cảm biến lidar",
+        "Đường phố và tín hiệu giao thông"
+      ],
+      "answer": 1,
+      "explanation": "Tiêu chí đánh giá hiệu quả đo mức độ đạt mục tiêu. Số vụ va chạm và thời gian di chuyển phản ánh độ an toàn và hiệu quả của chuyến đi."
+    }
+  ]
+},
+ ai20252_2: {
+  "subject": "Nhập môn trí tuệ nhân tạo",
+  "title": "Giữa kỳ 2025.2 · Mã đề 2",
+  "code": "IT3160",
+  "minutes": 15,
+  "questions": [
+    {
+      "prompt": "Một chương trình chơi cờ vua với người chơi khác. Trạng thái bàn cờ luôn nhìn thấy đầy đủ và mỗi nước đi đều có kết quả chính xác theo luật. Môi trường này là",
+      "options": [
+        "Quan sát một phần, ngẫu nhiên, đa tác tử",
+        "Quan sát một phần, xác định, đơn tác tử",
+        "Quan sát hoàn toàn, xác định, đa tác tử",
+        "Quan sát hoàn toàn, ngẫu nhiên, đơn tác tử"
+      ],
+      "answer": 2,
+      "explanation": "Cả hai người đều thấy toàn bộ bàn cờ. Luật xác định kết quả của từng nước đi và hai người chơi là hai tác tử."
+    },
+    {
+      "prompt": "Một robot hút bụi hoạt động trong căn phòng, có thể cảm nhận toàn bộ vị trí đồ vật và trạng thái sàn nhà tại mọi thời điểm. Tuy nhiên, khi di chuyển, robot có thể bị trượt bánh do mặt sàn ướt. Môi trường của robot thuộc loại nào?",
+      "options": [
+        "Quan sát hoàn toàn, xác định",
+        "Quan sát một phần, ngẫu nhiên",
+        "Quan sát một phần, xác định",
+        "Quan sát hoàn toàn, ngẫu nhiên"
+      ],
+      "answer": 3,
+      "explanation": "Robot quan sát được toàn bộ căn phòng nhưng một lệnh di chuyển có thể cho các kết quả khác nhau do trượt bánh."
+    },
+    {
+      "prompt": "Trong biểu diễn tri thức bằng khung, câu hỏi nào dưới đây có thể trả lời trực tiếp từ một khung đơn lẻ?",
+      "options": [
+        "“Màu của xe buýt là gì?”",
+        "“Có bao nhiêu xe buýt màu blue?”",
+        "Tất cả các đáp án đều đúng",
+        "“Cái gì có màu blue?”"
+      ],
+      "answer": 0,
+      "explanation": "Có thể đọc thuộc tính màu ngay trong khung của xe buýt. Việc đếm hoặc tìm mọi đối tượng cùng màu cần xét nhiều khung."
+    },
+    {
+      "prompt": "Một cánh tay robot trong nhà máy lắp ráp linh kiện. Nếu robot thực hiện cùng một thao tác trong cùng điều kiện thì kết quả luôn giống nhau. Môi trường này được xem là",
+      "options": [
+        "Ngẫu nhiên",
+        "Xác định",
+        "Động",
+        "Quan sát một phần"
+      ],
+      "answer": 1,
+      "explanation": "Với cùng trạng thái và hành động, robot luôn cho cùng kết quả. Đó là tính xác định."
+    },
+    {
+      "prompt": "Trong biểu diễn tri thức bằng frame, thủ tục IF-NEEDED được sử dụng khi nào?",
+      "options": [
+        "Khi một giá trị được thêm vào slot",
+        "Khi cần kiểm tra dữ liệu đầu vào trước khi lưu vào slot",
+        "Khi hệ thống muốn xoá một slot khỏi frame",
+        "Khi hệ thống cần truy cập giá trị của một slot nhưng chưa có sẵn"
+      ],
+      "answer": 3,
+      "explanation": "IF-NEEDED được gọi khi truy vấn một slot chưa có giá trị để tìm hoặc tính giá trị cần dùng."
+    },
+    {
+      "prompt": "Trong frame, thủ tục IF-ADDED có vai trò gì?",
+      "options": [
+        "Tự động tạo giá trị khi slot bị bỏ trống",
+        "Tự động thực hiện hành động khi một giá trị mới được gán cho slot",
+        "Gợi ý giá trị khi truy vấn slot",
+        "Xác định kiểu dữ liệu hợp lệ cho slot"
+      ],
+      "answer": 1,
+      "explanation": "IF-ADDED kích hoạt khi một giá trị mới được thêm vào slot. IF-NEEDED kích hoạt khi cần truy vấn giá trị còn thiếu."
+    },
+    {
+      "prompt": "Trong mô hình PEAS của một xe tự lái, yếu tố nào thuộc nhóm Performance measure?",
+      "options": [
+        "Đường phố và tín hiệu giao thông",
+        "Giảm số vụ va chạm và thời gian di chuyển",
+        "Camera và cảm biến lidar",
+        "Động cơ và hệ thống phanh"
+      ],
+      "answer": 1,
+      "explanation": "Tiêu chí đánh giá hiệu quả đo mức độ đạt mục tiêu. Số vụ va chạm và thời gian di chuyển phản ánh độ an toàn và hiệu quả của chuyến đi."
+    },
+    {
+      "prompt": "Trong PEAS của hệ thống ATM thông minh, “màn hình hiển thị và khe xuất tiền” thuộc nhóm nào?",
+      "options": [
+        "Actuators",
+        "Performance measure",
+        "Environment",
+        "Sensors"
+      ],
+      "answer": 0,
+      "explanation": "Màn hình và khe xuất tiền là các bộ phận đầu ra giúp ATM tác động đến môi trường."
+    },
+    {
+      "prompt": "Phát biểu nào sau đây KHÔNG phải là nhược điểm của frame mà mạng ngữ nghĩa giải quyết được?",
+      "options": [
+        "Dễ gây nhầm lẫn khi biểu diễn các quan hệ phân cấp",
+        "Quá phụ thuộc vào cách thiết kế thuộc tính tĩnh",
+        "Gặp khó khăn khi mở rộng hệ thống tri thức quy mô lớn",
+        "Thiếu khả năng mô tả các quan hệ động và liên kết ngữ nghĩa"
+      ],
+      "answer": 0,
+      "explanation": "Khung đã hỗ trợ phân cấp và kế thừa thuộc tính giữa khung cha và khung con. Vì vậy khó biểu diễn phân cấp không phải là nhược điểm điển hình của khung."
+    },
+    {
+      "prompt": "Trong hệ PEAS của hệ thống chẩn đoán y khoa bằng AI, “bệnh nhân và hồ sơ bệnh án” thuộc nhóm nào?",
+      "options": [
+        "Actuators",
+        "Performance measure",
+        "Environment",
+        "Sensors"
+      ],
+      "answer": 2,
+      "explanation": "Bệnh nhân và hồ sơ là các đối tượng thuộc môi trường mà hệ thống quan sát. Cảm biến là phương tiện thu nhận dữ liệu."
+    }
+  ]
+},
+};
+Object.assign(catalog,{
+  "ai104": {
+    "title": "Giữa kỳ · Thầy Dũng · Mã 104",
+    "minutes": 45,
+    "code": "IT3160",
+    "subject": "Nhập môn trí tuệ nhân tạo",
+    "source": "Đáp án theo bảng chấm",
+    "questions": [
+      {
+        "prompt": "Trong giải thuật di truyền, “đột biến” có mục đích gì?",
+        "options": [
+          "Kết hợp thông tin từ hai cá thể để tạo cá thể mới",
+          "Loại bỏ các cá thể yếu nhất",
+          "Tạo ra cá thể ngẫu nhiên không liên quan đến quần thể hiện tại",
+          "Tạo ra đột biến trong các giải pháp đang xét",
+          "Tăng sự đa dạng di truyền trong quần thể"
+        ],
+        "answer": 4,
+        "multi": false,
+        "explanation": ""
+      },
+      {
+        "prompt": "Thời kỳ khó khăn giai đoạn đầu (the first AI winter), ngành TTNT gặp phải các vấn đề nào sau đây?",
+        "options": [
+          "Thiếu sự quan tâm từ cộng đồng học thuật",
+          "Thiếu các hệ thống mạnh để thực hiện các nhiệm vụ có độ phức tạp tính toán lớn",
+          "Thiếu các nghiên cứu về hệ chuyên gia",
+          "Lý thuyết toán học, logic học chưa phát triển",
+          "Thiếu các hệ thống lưu trữ dữ liệu lớn"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": ""
+      },
+      {
+        "prompt": "Một hệ thống giám sát an ninh mạng được thiết lập với quy tắc “Nếu lưu lượng mạng tăng đột biến hoặc địa chỉ IP nằm trong danh sách đen, thì hệ thống phải kích hoạt tường lửa.” Trong một buổi trực đêm, kĩ sư phát hiện ra rằng quy tắc trên đã bị thực hiện sai. Điều gì đã thực sự xảy ra trong hệ thống tại thời điểm đó?",
+        "options": [
+          "Tường lửa đã được kích hoạt vì IP nằm trong danh sách đen, dù lưu lượng không tăng.",
+          "Lưu lượng mạng tăng đột biến và IP sạch nên hệ thống không kích hoạt tường lửa.",
+          "Hệ thống đã kích hoạt tường lửa nhưng không thấy lưu lượng tăng đột biến.",
+          "Lưu lượng mạng không tăng đột biến và IP là IP sạch nhưng hệ thống kích hoạt tường lửa.",
+          "Lưu lượng mạng không tăng và IP không nằm trong danh sách đen."
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": ""
+      },
+      {
+        "prompt": "Nguyên tắc chính của thuật toán A* là gì?",
+        "options": [
+          "Tránh xem xét lại các nút trong đồ thị.",
+          "Xem xét tất cả các khả năng có thể cùng lúc.",
+          "Chọn đường dẫn ước tính chi phí là tốt nhất.",
+          "Khám phá đường dẫn có độ dài ngắn nhất trước.",
+          "So sánh và chọn hàng xóm tốt nhất."
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": ""
+      },
+      {
+        "prompt": "Thuật toán tìm kiếm theo chiều sâu (DFS) có độ phức tạp về không gian (bộ nhớ) là bao nhiêu (với b là hệ số nhánh và m là độ sâu tối đa)?",
+        "options": [
+          "O(bm)",
+          "O(log(bᵐ))",
+          "O(bᵐ)",
+          "O(b+m)",
+          "O(mᵇ)"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": ""
+      },
+      {
+        "prompt": "Có thể dự đoán được hành động của tác tử sẽ thực hiện dựa trên (chọn đáp án đúng nhất)",
+        "options": [
+          "Hàm và nhận thức của tác tử",
+          "Các bộ phận hoạt động",
+          "Các bộ phận cảm biến",
+          "Môi trường mà tác tử thực hiện",
+          "Chương trình tác tử"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": ""
+      },
+      {
+        "prompt": "Giải thuật minimax thực hiện duyệt cây tìm kiếm theo thứ tự các nút tương tự như giải thuật nào sau đây?",
+        "options": [
+          "Tìm kiếm tốt nhất trước",
+          "Tìm kiếm theo chiều sâu",
+          "Tìm kiếm với chi phí tối thiểu",
+          "Tìm kiếm leo đồi",
+          "Tìm kiếm theo chiều rộng"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": ""
+      },
+      {
+        "prompt": "Luật nào sau đây là kết quả chuẩn hóa đúng của luật IF A THEN B ∨ C?",
+        "options": [
+          "IF A ∨ B THEN C.",
+          "IF A THEN B THEN C.",
+          "IF A ∨ ¬B THEN C.",
+          "IF A ∧ ¬B THEN C.",
+          "IF A ∧ B THEN C."
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": ""
+      },
+      {
+        "prompt": "Thuật toán tìm kiếm sâu dần (Iterative Deepening Search) được ưu tiên sử dụng khi nào?",
+        "options": [
+          "Khi không gian trạng thái nhỏ và mục tiêu ở rất sâu.",
+          "Khi cần tìm tất cả các lời giải có thể có cùng lúc.",
+          "Khi không gian trạng thái lớn, độ sâu của lời giải chưa biết và bộ nhớ hạn chế.",
+          "Khi tăng dần độ sâu tìm kiếm không phát sinh nhiều bộ nhớ lưu trữ.",
+          "Khi hàm Heuristic cực kỳ chính xác."
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": ""
+      },
+      {
+        "prompt": "Cho tập các mệnh đề C1 = (¬p ∨ ¬q), C2 = (q ∨ r), C3 = (p ∨ r). Sau khi thực hiện các bước hợp giải, ta có thể rút ra được mệnh đề đơn nào sau đây?",
+        "options": [
+          "q",
+          "r",
+          "p",
+          "¬r",
+          "{} (Mâu thuẫn)"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": ""
+      },
+      {
+        "prompt": "Theo quan điểm của Biểu diễn tri thức, Ontology được hiểu là gì?",
+        "options": [
+          "Một danh sách các thủ tục dùng để tính toán giá trị slot trong hệ thống Khung.",
+          "Một mạng ngữ nghĩa mô tả các khái niệm và quan hệ trong một lĩnh vực cụ thể.",
+          "Một bộ nhớ làm việc lưu các sự kiện tạm thời của hệ chuyên gia.",
+          "Một đặc tả hình thức và rõ ràng về các khái niệm thuộc các lĩnh vực khác nhau.",
+          "Một tập hợp các luật IF–THEN dùng để điều khiển quá trình suy diễn."
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": ""
+      },
+      {
+        "prompt": "Nội dung nào không phải là một trong các quan điểm về hệ thống trí tuệ nhân tạo?",
+        "options": [
+          "Các hệ thống suy nghĩ thông minh như con người",
+          "Các hệ thống hành động thông minh như con người",
+          "Các hệ thống suy nghĩ một cách hợp lý",
+          "Các hệ thống hành động một cách hợp lý",
+          "Các hệ thống suy nghĩ một cách hợp lý như con người"
+        ],
+        "answer": 4,
+        "multi": false,
+        "explanation": ""
+      },
+      {
+        "prompt": "Để chuyển đổi biểu thức ¬(p → ¬q) sang dạng chuẩn hội (CNF), ta thu được kết quả nào?",
+        "options": [
+          "q → ¬p",
+          "p ∧ q",
+          "p ∨ q",
+          "p ∧ ¬q",
+          "¬p ∨ q"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": ""
+      },
+      {
+        "prompt": "Biểu thức nào sau đây là một Tautology (Biểu thức đúng đắn)?",
+        "options": [
+          "p ∧ (p → q) → q",
+          "p → ¬p",
+          "(p ∨ q) ∧ ¬p",
+          "p ∨ q → q",
+          "p ∧ ¬p"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": ""
+      },
+      {
+        "prompt": "Cấu trúc dữ liệu nào được sử dụng trong giải thuật IDS?",
+        "options": [
+          "Cây",
+          "Hàng đợi ưu tiên",
+          "Tập hợp",
+          "Ngăn xếp",
+          "Hàng đợi"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": ""
+      },
+      {
+        "prompt": "Cho cây với nút gốc A và tập đích là {L, N}. Chi phí di chuyển ghi trên các cạnh, chi phí ước từ các nút đến đích ghi trong các nút. Thứ tự các nút nào phù hợp với giải thuật tìm kiếm cơ bản DLS?",
+        "options": [
+          "A B E F C G D H",
+          "A C G D H L",
+          "A B E F C G L",
+          "A B C D E F G H K L",
+          "A B E F C G D H M L"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "pic": "1x15"
+      },
+      {
+        "prompt": "Trong Mạng ngữ nghĩa, cơ chế nào cho phép hệ thống xác định mối liên hệ giữa khái niệm “Cá voi” và “Đại dương” mặc dù không có liên kết trực tiếp giữa chúng?",
+        "options": [
+          "Kế thừa",
+          "Kích hoạt thủ tục",
+          "Lan truyền tác động",
+          "Giải quyết xung đột",
+          "So khớp mẫu"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": ""
+      },
+      {
+        "prompt": "Tìm kiếm tốt nhất trước (Best-First) được triển khai bằng cách sử dụng cấu trúc dữ liệu nào?",
+        "options": [
+          "Mảng",
+          "Tập hợp",
+          "Hàng đợi",
+          "Hàng đợi ưu tiên",
+          "Ngăn xếp"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": ""
+      },
+      {
+        "prompt": "Trong các thuật toán tìm kiếm sau, thuật toán nào đảm bảo tìm được lời giải tối ưu nếu hàm Heuristic h(n) là chấp nhận được (admissible)?",
+        "options": [
+          "Tìm kiếm theo chiều sâu (DFS)",
+          "Tìm kiếm tham lam (Greedy Best-First Search)",
+          "Tìm kiếm A*",
+          "Tìm kiếm sâu dần (IDS)",
+          "Tìm kiếm Di truyền (GA)"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": ""
+      },
+      {
+        "prompt": "Xét cây tìm kiếm sau với các giá trị ước lượng khi chạy Minimax. Các nút con được xét từ trái sang phải. Nút ở hàng dưới cùng nào được cắt tỉa đầu tiên khi sử dụng cắt tỉa Alpha-Beta?",
+        "options": [
+          "Nút 5",
+          "Nút 3",
+          "Nút 7",
+          "Nút 4",
+          "Nút 6"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "1x19"
+      },
+      {
+        "prompt": "Ưu điểm của tìm kiếm cục bộ là gì?",
+        "options": [
+          "Tìm lời giải trong không gian rộng lớn vô tận",
+          "Đi theo các điểm lân cận tốt hơn để tìm được tối ưu toàn cục",
+          "Có tính hoàn chỉnh",
+          "Tìm được lời giải tối ưu",
+          "Duyệt theo chiều sâu nên tiết kiệm bộ nhớ"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": ""
+      },
+      {
+        "prompt": "Thủ tục nào trong hệ thống Khung được kích hoạt khi một giá trị mới được gán cho một thuộc tính, từ đó có thể dẫn đến việc khởi tạo các khung liên quan khác?",
+        "options": [
+          "IS-A",
+          "Backward Chaining",
+          "IF-NEEDED",
+          "INSTANCE-OF",
+          "IF-ADDED"
+        ],
+        "answer": 4,
+        "multi": false,
+        "explanation": ""
+      },
+      {
+        "prompt": "Đặc điểm nào sau đây mô tả đúng nhất về môi trường “quan sát được hoàn toàn” (Fully Observable)?",
+        "options": [
+          "Môi trường quan sát không thay đổi khi tác tử đang thực hiện suy diễn.",
+          "Môi trường chỉ có duy nhất một tác tử hoạt động.",
+          "Các hành động của tác tử luôn diễn ra trong phạm vi quan sát được.",
+          "Tác tử có thể dự đoán được tương lai của môi trường.",
+          "Cảm biến của tác tử cho phép truy cập toàn bộ trạng thái của môi trường tại mỗi thời điểm."
+        ],
+        "answer": 4,
+        "multi": false,
+        "explanation": ""
+      },
+      {
+        "prompt": "Trong phương pháp chứng minh phản chứng sử dụng hợp giải (Resolution), mục tiêu là chứng minh tập hợp các mệnh đề nào sau đây là không thể thỏa mãn (unsatisfiable)?",
+        "options": [
+          "KB ∨ ¬α",
+          "¬KB ∧ α",
+          "KB ∧ α",
+          "KB ∧ ¬α",
+          "KB → ¬α"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": ""
+      },
+      {
+        "prompt": "Loại tác tử AI nào giúp bạn ra khỏi mê cung (chọn câu trả lời phù hợp nhất)?",
+        "options": [
+          "Tác tử ngẫu nhiên",
+          "Tác tử phản xạ đơn giản",
+          "Tác tử dựa trên mô hình",
+          "Tác tử dựa trên lợi ích",
+          "Tác tử dựa trên mục tiêu"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": ""
+      },
+      {
+        "prompt": "Phép toán nào trong Giải thuật di truyền giúp thuật toán thoát khỏi các cực trị địa phương và khám phá các vùng không gian mới?",
+        "options": [
+          "Lai ghép (Crossover)",
+          "Chọn lọc (Selection)",
+          "Tính hàm thích nghi (Fitness)",
+          "Đột biến (Mutation)",
+          "Khởi tạo quần thể (Initialization)"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": ""
+      },
+      {
+        "prompt": "Cho cây với nút gốc A và tập đích {L, N}. Chi phí di chuyển ghi trên các cạnh, chi phí ước từ các nút đến đích ghi trong các nút. Thứ tự các nút nào phù hợp với giải thuật tìm kiếm tham lam?",
+        "options": [
+          "A B E K F D H N",
+          "A B E F C G D H M L",
+          "A B C D E F G H K L",
+          "A B E F C G L",
+          "A B E F C G D H"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "pic": "1x26"
+      },
+      {
+        "prompt": "Cho biểu thức A = (p → q) ∧ (q → r) và biết rằng p đúng và r sai. Bạn rút ra được điều gì?",
+        "options": [
+          "A thỏa mãn được",
+          "Không xác định được giá trị của A",
+          "A luôn sai",
+          "A phụ thuộc vào q",
+          "A luôn đúng"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": ""
+      },
+      {
+        "prompt": "Đối với bài toán tìm đường đi ngắn nhất trên bản đồ giao thông thực tế, yếu tố nào đóng vai trò là hàm Heuristic h(n) phù hợp nhất cho thuật toán A*?",
+        "options": [
+          "Khoảng cách ước lượng chấp nhận được từ điểm xuất phát đến vị trí hiện tại.",
+          "Khoảng cách thực tế đã đi từ điểm xuất phát.",
+          "Tổng thời gian dự kiến để đi hết toàn bộ quãng đường.",
+          "Khoảng cách đường thẳng từ vị trí hiện tại đến đích.",
+          "Số lượng các ngã rẽ đã đi qua."
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": ""
+      },
+      {
+        "prompt": "Kiểu môi trường nào sau đây phù hợp đối với tác tử thi đấu cờ vua?",
+        "options": [
+          "Ngẫu nhiên",
+          "Động",
+          "Bán động",
+          "Tĩnh",
+          "Liên tục"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": ""
+      }
+    ]
+  },
+  "ai241": {
+    "title": "Cuối kỳ 2024.1",
+    "minutes": 60,
+    "code": "IT3160",
+    "subject": "Nhập môn trí tuệ nhân tạo",
+    "source": "Đáp án theo tài liệu, có hiệu chỉnh",
+    "questions": [
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x0",
+        "solution": "sol0"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x1",
+        "solution": "sol1"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x2",
+        "solution": "sol2"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x3",
+        "solution": "sol3"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x4",
+        "solution": "sol4"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x5",
+        "solution": "sol5"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x6",
+        "solution": "sol6"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x7",
+        "solution": "sol7"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x8",
+        "solution": "sol8"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x9",
+        "solution": "sol9"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x10",
+        "solution": "sol10"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x11",
+        "solution": "sol11"
+      },
+      {
+        "prompt": "Cho b là hệ số phân nhánh tối đa, d là độ sâu lời giải nông nhất khi chi phí mỗi bước bằng 1, m là độ sâu tối đa. Độ phức tạp bộ nhớ của BFS, DFS và IDS theo thứ tự là gì?",
+        "options": [
+          "O(bᵐ), O(d + 1), O(bd)",
+          "O(bᵈ⁺¹), O(bd), O(bdm)",
+          "O(bd), O(bᵈ⁺¹), O(bdm)",
+          "O(bᵈ⁺¹), O(bm), O(bd)"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "BFS có thể sinh tới b^(d+1) nút. DFS dùng O(bm) và IDS dùng O(bd). Phương án D được hiệu chỉnh theo cách tính này.",
+        "adapted": "Đã sửa phương án D vì bản in thiếu bộ ba độ phức tạp chuẩn."
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x13",
+        "solution": "sol13"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x14",
+        "solution": "sol14"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x15",
+        "solution": "sol15"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x16",
+        "solution": "sol16"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x17",
+        "solution": "sol17"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x18",
+        "solution": "sol18"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x19",
+        "solution": "sol19"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x20",
+        "solution": "sol20"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x21",
+        "solution": "sol21"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x22",
+        "solution": "sol22"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x23",
+        "solution": "sol23"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x24",
+        "solution": "sol24"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x25",
+        "solution": "sol25"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x26",
+        "solution": "sol26"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "Nếu đổi AB thành BA trước, ta được ACBAEB. Bỏ E rồi đổi AB thành BA và BB thành C dẫn đến ACCA, sau đó là ACE, bị kẹt. Ngược lại, xóa E ngay từ đầu cho ACABB → AEBB → ABB → BAB → BBA → CA → E. BB chưa xuất hiện ở bước đầu.",
+        "pic": "2x27"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x28",
+        "solution": "sol28"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x29",
+        "solution": "sol29"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x30",
+        "solution": "sol30"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x31",
+        "solution": "sol31"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x32",
+        "solution": "sol32"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x33",
+        "solution": "sol33"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "2x34",
+        "solution": "sol34"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "F phải bằng 1 do nhớ sang hàng nghìn. O không thể là 1 vì trùng F, cũng không thể là 0 vì khi đó R = O. Với O từ 2 đến 9, R = 2O mod 10 cho 8 cách. Đây mới là bước 1.",
+        "pic": "2x35"
+      }
+    ]
+  },
+  "ai232": {
+    "title": "Cuối kỳ 2023.2",
+    "minutes": 45,
+    "code": "IT3160",
+    "subject": "Nhập môn trí tuệ nhân tạo",
+    "source": "Đáp án tham khảo",
+    "questions": [
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "pic": "3x0"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "pic": "3x1"
+      },
+      {
+        "prompt": "Xét cây tìm kiếm có tập đích gồm G1 và G2. Thứ tự duyệt các nút đến khi gặp đích bằng tìm kiếm độ sâu giới hạn l = 2 (gốc ở độ sâu 0) là gì?",
+        "options": [
+          "A, B, D, E, C, G2",
+          "A, B, D, E, H, C, F, G1",
+          "A, B, D, E, C, F, G2",
+          "A, B, C, D, E, F, G2",
+          "A, B, D, E, H, C, F, G1, G2"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "3x2",
+        "adapted": "Phương án bổ sung từ câu cùng sơ đồ trong đề 2022.1."
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "3x3"
+      },
+      {
+        "prompt": "Trong bài toán thỏa mãn ràng buộc, biến ràng buộc nhiều nhất là gì?",
+        "options": [
+          "Biến còn lại ít giá trị hợp lệ nhất có thể gán.",
+          "Biến còn lại nhiều giá trị hợp lệ nhất có thể gán.",
+          "Biến ràng buộc ít biến khác nhất (chưa được gán giá trị).",
+          "Biến bị ràng buộc với số lượng biến khác nhiều nhất (chưa được gán giá trị)."
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "Theo heuristic bậc, chọn biến có nhiều ràng buộc nhất với các biến chưa gán. Tiêu chí ít giá trị hợp lệ nhất thuộc heuristic MRV."
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "pic": "3x5"
+      },
+      {
+        "prompt": "Câu nào là dạng logic vị từ của “All students study at least one branch”?",
+        "options": [
+          "∀x∀y: Student(x) ∧ Branch(y) → StudyBranch(x,y)",
+          "∀x∃y: Student(x) ∧ Branch(y) → StudyBranch(x,y)",
+          "∀x: Student(x) → ∃y (Branch(y) ∧ StudyBranch(x,y))",
+          "∀x: Student(x) → ∀y (Branch(y) ∧ StudyBranch(x,y))"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": ""
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "3x7"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "pic": "3x8"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": "0,1",
+        "multi": true,
+        "explanation": "",
+        "pic": "3x9"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "3x10"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "pic": "3x11"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": "0,1",
+        "multi": true,
+        "explanation": "",
+        "pic": "3x12"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "pic": "3x13"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "3x14"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "3x15"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "answer": "1",
+        "multi": true,
+        "explanation": "",
+        "pic": "3x16"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "3x17"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "3x18"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "3x19"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "3x20"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "3x21"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "3x22"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "answer": "1,2,4",
+        "multi": true,
+        "explanation": "",
+        "pic": "3x23"
+      },
+      {
+        "prompt": "Hàm đánh giá trong giải thuật tìm kiếm A* là gì?",
+        "options": [
+          "Chi phí đường đi từ nút bắt đầu đến nút hiện tại cộng chi phí ước lượng đến mục tiêu",
+          "Chi phí trung bình trên mỗi bước đi",
+          "Chỉ chi phí đã đi từ nút bắt đầu",
+          "Chỉ chi phí ước lượng đến đích"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "adapted": "Ảnh thiếu phương án. Các lựa chọn B–D được biên soạn để luyện tập."
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "answer": "1,3,4",
+        "multi": true,
+        "explanation": "",
+        "pic": "3x25"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "3x26"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "3x27"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "pic": "3x28"
+      },
+      {
+        "prompt": "Cho tập biểu thức {A, (A ∧ B) → C, (A ∨ B) → (¬C ∨ D)}. Biểu thức nào không thể thu được bằng cách loại bỏ dấu suy ra và áp dụng quy tắc hợp giải trực tiếp?",
+        "options": [
+          "¬A ∨ ¬B ∨ D",
+          "¬B ∨ C ∨ D",
+          "A ∨ ¬B ∨ D",
+          "¬B ∨ D"
+        ],
+        "answer": "1,2",
+        "multi": true,
+        "explanation": "Theo cách đọc công thức từ ảnh: các mệnh đề gồm A, ¬A ∨ ¬B ∨ C, ¬A ∨ ¬C ∨ D và ¬B ∨ ¬C ∨ D. Hợp giải theo C rồi A cho phương án A và D. Hai phương án B và C không xuất hiện nếu chỉ dùng hợp giải, không thêm literal bằng quy tắc làm yếu.",
+        "adapted": "Ảnh mờ. Câu này được diễn giải thành bài chọn nhiều đáp án."
+      }
+    ]
+  },
+  "ai231": {
+    "title": "Cuối kỳ 2023.1",
+    "minutes": 60,
+    "code": "IT3160",
+    "subject": "Nhập môn trí tuệ nhân tạo",
+    "source": "Đáp án tham khảo",
+    "questions": [
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x0"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x1"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x2"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x3"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x4"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x5"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "Với 3, 9 và 15 láng giềng, số phiếu C1 so với C2 lần lượt là 2–1, 4–5 và 8–7. Đề này có điểm (6,5) thuộc C2.",
+        "pic": "4x6"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x7"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x8"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "b → (a ∧ d) tách thành hai mệnh đề ¬b ∨ a và ¬b ∨ d. (a ∨ b) ∧ c cũng tách thành hai mệnh đề.",
+        "pic": "4x9"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x10"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x11"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x12"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x13"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x14"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x15"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x16"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x17"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x18"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x19"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x20"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "Nếu đổi AB thành BA trước, ta được ACBAEB. Bỏ E rồi đổi AB thành BA và BB thành C dẫn đến ACCA, sau đó là ACE, bị kẹt. Ngược lại, xóa E ngay từ đầu cho ACABB → AEBB → ABB → BAB → BBA → CA → E. BB chưa xuất hiện ở bước đầu.",
+        "pic": "4x21"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x22"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x23"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x24"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x25"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x26"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x27"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x28"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x29"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x30"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x31"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "BFS lưu lớp biên tới b^(d+1), DFS lưu các nhánh chờ tới độ sâu m, IDS thực hiện từng lượt DFS tới độ sâu d.",
+        "pic": "4x32"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x33"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "pic": "4x34"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "F phải bằng 1 do nhớ sang hàng nghìn. O không thể là 1 vì trùng F, cũng không thể là 0 vì khi đó R = O. Với O từ 2 đến 9, R = 2O mod 10 cho 8 cách. Đây mới là bước 1.",
+        "pic": "4x35"
+      }
+    ]
+  },
+  "ai211": {
+    "title": "Cuối kỳ 2021.1",
+    "minutes": 45,
+    "code": "IT3160",
+    "subject": "Nhập môn trí tuệ nhân tạo",
+    "source": "Đáp án tham khảo",
+    "questions": [
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": "2",
+        "multi": true,
+        "explanation": "SA chỉ còn màu lam. NSW cũng có thể chọn lam nên giá trị đó không có màu hỗ trợ bên SA. NT và T không có ràng buộc kề nhau.",
+        "pic": "5x0"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "5x1"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "K-NN lưu các mẫu khi học và chủ yếu tính khoảng cách, tìm láng giềng khi dự đoán. Không có quy luật tăng k luôn làm tăng độ chính xác.",
+        "pic": "5x2"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": "0",
+        "multi": true,
+        "explanation": "",
+        "pic": "5x3"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "5x4"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "pic": "5x5"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "5x6"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "answer": "2,3,4",
+        "multi": true,
+        "explanation": "",
+        "pic": "5x7"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "5x8"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "answer": "0,1",
+        "multi": true,
+        "explanation": "",
+        "pic": "5x9"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "5x10"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "answer": "1",
+        "multi": true,
+        "explanation": "",
+        "pic": "5x11"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "5x12"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "5x13"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "pic": "5x14"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "5x15"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": "0,1",
+        "multi": true,
+        "explanation": "",
+        "pic": "5x16"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": "1,3",
+        "multi": true,
+        "explanation": "",
+        "pic": "5x17"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "5x18"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "5x19"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "5x20"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": "0,1",
+        "multi": true,
+        "explanation": "",
+        "pic": "5x21"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "5x22"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": "0,2",
+        "multi": true,
+        "explanation": "",
+        "pic": "5x23"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": "1,2",
+        "multi": true,
+        "explanation": "",
+        "pic": "5x24"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "5x25"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "5x26"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": "2,3",
+        "multi": true,
+        "explanation": "A và B cùng đúng thì tương đương. A ↔ B cũng kéo theo A → B, tức ¬A ∨ B. Hai mệnh đề cùng sai là phản ví dụ cho hai lựa chọn đầu.",
+        "pic": "5x27"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "answer": "0,2,4,5",
+        "multi": true,
+        "explanation": "A* và UCS đi qua C tới G với chi phí 2. Tìm kiếm tham lam chọn D có h = 0. DFS theo thứ tự chữ cái gặp F trước khi sang nhánh C.",
+        "pic": "5x28"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "5x29"
+      }
+    ]
+  },
+  "ai221": {
+    "title": "Cuối kỳ 2022.1",
+    "minutes": 75,
+    "code": "IT3160",
+    "subject": "Nhập môn trí tuệ nhân tạo",
+    "source": "Đáp án tham khảo",
+    "questions": [
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": "1,3",
+        "multi": true,
+        "explanation": "Trên miền khác rỗng, mỗi x thích một y nên tồn tại ít nhất một cặp. Phủ định của công thức là tồn tại x không thích bất kỳ y nào.",
+        "pic": "6x0"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x1"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x2"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x3"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x4"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x5"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x6"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x7"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x8"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x9"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x10"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x11"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x12"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": "1,3",
+        "multi": true,
+        "explanation": "",
+        "pic": "6x13"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x14"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x15"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "answer": "0,4,5",
+        "multi": true,
+        "explanation": "x là biến. Car là ký hiệu quan hệ một ngôi và Car(x) là công thức nguyên tử, không thể dùng làm hạng thức.",
+        "pic": "6x16"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x17"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x18"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "Khử phép kéo theo rồi dùng De Morgan. ¬(¬P(x) ∧ Q(x,y)) ∨ R(x) tương đương P(x) ∨ ¬Q(x,y) ∨ R(x).",
+        "pic": "6x19"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x20"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x21"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "answer": "0,3",
+        "multi": true,
+        "explanation": "",
+        "pic": "6x22"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x23"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x24"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "Từ A, f(C) = 6, f(B) = 7 và f(D) = 8. Sau khi mở C rồi B, D được xét trước H có f = 9. H là đích tiếp theo.",
+        "pic": "6x25"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x26"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x27"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": "3",
+        "multi": true,
+        "explanation": "Greedy best-first dùng hàm ước lượng h của bài toán. Minimax và cắt tỉa alpha-beta có thể hoạt động trực tiếp với giá trị kết thúc của trò chơi.",
+        "pic": "6x28"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "Nếu không tính thời gian vào điểm, ô chữ không tự thay đổi trong khi tác tử suy nghĩ.",
+        "pic": "6x29"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x30"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x31"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "Tính tối ưu xét chi phí lời giải. Hiệu quả tối ưu xét các nút buộc phải mở rộng khi so sánh thuật toán.",
+        "pic": "6x32"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x33"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x34"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x35"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x36"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": "1,2",
+        "multi": true,
+        "explanation": "",
+        "pic": "6x37"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": "0,3",
+        "multi": true,
+        "explanation": "",
+        "pic": "6x38"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x39"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x40"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x41"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 0,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x42"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x43"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x44"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x45"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x46"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x47"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x48"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x49"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x50"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 2,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x51"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 1,
+        "multi": false,
+        "explanation": "Tìm kiếm thông thường vẫn áp dụng được nhưng có thể duyệt quá nhiều trạng thái vì chưa tận dụng cấu trúc ràng buộc.",
+        "pic": "6x52"
+      },
+      {
+        "prompt": "",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": 3,
+        "multi": false,
+        "explanation": "",
+        "pic": "6x53"
+      }
+    ]
+  }
+});
+const storeKey='on-tap-library-2';
+let library={custom:{},sessions:{},history:[]};
+let state=null;
+let activeId;
+let subject='';
+let historyView=false;
+function persist() {
+ try { localStorage.setItem(storeKey,JSON.stringify(library)); }
+ catch { $('warning').hidden=false; }
+}
+try {
+ const stored=localStorage.getItem(storeKey);
+ if (stored) library=JSON.parse(stored);
+ else {
+  const old=JSON.parse(localStorage.getItem(key));
+  if (old && valid(old.exam) && old.submitted && old.flags && old.draft) {
+   if (old.exam.title!=='Đề mẫu · Tin học cơ bản') {
+    library.custom.previous={...old.exam,subject:'Đề của tôi'};
+    library.sessions.previous=old;
+   }
+  }
+  persist();
+ }
+} catch { $('warning').hidden=false; }
+for (const [id,exam] of Object.entries(library.custom)) {
+ if (['Tin học','Toán học','Tiếng Anh'].includes(exam.subject)) {
+  catalog[id]={...exam,subject:'Đề của tôi'};
+ } else catalog[id]=exam;
+}
+function save() {
+ library.sessions[activeId]=state;
+ persist();
+}
+function score(session) {
+ return session.exam.questions.filter((q,i)=>session.submitted[i]===q.answer).length;
+}
+function record() {
+ library.history.unshift({id:activeId,date:Date.now(),correct:score(state),total:state.exam.questions.length});
+}
+function showLibrary() {
+ if (state) {
+  if (!state.ended) {
+   state.remaining=remaining();
+   if (!state.remaining) {state.ended=true;record();}
+  }
+  save();
+  state=null;
+ }
+ document.body.classList.remove('testing');
+ $('exam').hidden=true;
+ $('home').hidden=false;
+ $('search').value='';
+ historyView=false;
+ list();
+ window.scrollTo(0,0);
+}
+function openExam(id) {
+ activeId=id;
+ const exam=catalog[id];
+ state=library.sessions[id] || fresh(exam);
+ if (!state.ended && state.remaining!=null) {
+  state.deadline=Date.now()+state.remaining*1000;
+  state.remaining=null;
+ }
+ $('home').hidden=true;
+ $('exam').hidden=false;
+ document.body.classList.add('testing');
+ window.scrollTo(0,0);
+ save();
+ render();
+ clock();
+ if (!state.ended && state.index) go(state.index);
+}
+function normalize(text) {
+ return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d');
+}
+function list() {
+ const query=normalize($('search').value.trim());
+ $('chooseSubject').hidden=!subject;
+ $('tabs').hidden=!subject;
+ $('papers').hidden=!subject;
+ $('subjects').hidden=Boolean(subject);
+ $('heading').textContent=subject || 'Hôm nay bạn ôn môn gì?';
+ const label=subject?'Tìm đề trong môn này':'Tìm tên môn hoặc mã học phần';
+ $('search').placeholder=label+'…';
+ $('search').setAttribute('aria-label',label);
+ if (!subject) {
+  $('papers').innerHTML='';
+  const courses=new Map(Array.from(subjects.keys(),name=>[name,[]]));
+  for (const [id,exam] of Object.entries(catalog)) {
+   if (!courses.has(exam.subject)) courses.set(exam.subject,[]);
+   courses.get(exam.subject).push(id);
+  }
+  const cards=[];
+  for (const [name,ids] of courses) {
+   const code=subjects.get(name);
+   if (!normalize(name+' '+(code||'')).includes(query)) continue;
+   const pending=ids.filter(id=>library.sessions[id] && !library.sessions[id].ended).length;
+   const tone=subjectTone(name);
+   cards.push('<button class="card course" data-subject="'+html(name)+'">'+
+    '<span class="pill tone'+tone+'">'+html(code||'Ôn tập')+'</span>'+
+    '<strong>'+html(name)+'</strong><span class="meta"><span class="sub">'+ids.length+' đề'+
+    (pending?' · '+pending+' đang làm':'')+'</span><span>Chọn đề →</span></span></button>');
+  }
+  $('subjects').innerHTML=cards.join('')||'<p class="sub">Không tìm thấy môn học.</p>';
+  return;
+ }
+ $('libraryTab').setAttribute('aria-pressed',!historyView);
+ $('historyTab').setAttribute('aria-pressed',historyView);
+ const matches=exam=>exam.subject===subject && normalize(exam.title).includes(query);
+ const rows=[];
+ if (historyView) {
+  for (const result of library.history) {
+   const exam=catalog[result.id];
+   if (exam && matches(exam)) rows.push('<div class="card result"><div><strong>'+html(exam.title)+'</strong><p class="sub">'+html(exam.subject)+' · '+new Date(result.date).toLocaleString('vi-VN')+'</p></div><strong>'+result.correct+' / '+result.total+' đúng</strong></div>');
+  }
+ } else {
+  for (const [id,exam] of Object.entries(catalog)) {
+   if (!matches(exam)) continue;
+   const session=library.sessions[id];
+   const total=exam.questions.length;
+   const done=session?.ended;
+   const label=!session?'Bắt đầu':done?'Xem kết quả':'Tiếp tục';
+   const count=session?Object.keys(session.submitted).length:0;
+   const status=!session?'Chưa làm':done?score(session)+'/'+total+' đúng':'Đã gửi '+count+'/'+total;
+   const color=subjectTone(exam.subject);
+   rows.push('<article class="card paper"><div class="meta"><span class="pill tone'+color+'">'+html(exam.subject)+'</span><span class="sub">'+(library.custom[id]?'Đề của tôi':html(exam.code||'Đề mẫu'))+'</span></div><h2>'+html(exam.title)+'</h2><p class="sub">'+total+' câu hỏi　·　'+exam.minutes+' phút</p><div class="actions"><span class="sub">'+status+'</span><button class="btn primary" data-open="'+id+'">'+label+' →</button></div></article>');
+  }
+ }
+ $('papers').classList.toggle('records',historyView);
+ if (!historyView && !query && !rows.length) {
+  $('papers').innerHTML='<div class="card paper empty"><p>Môn này chưa có đề thi.</p><button class="btn primary" data-add>＋ Thêm đề đầu tiên</button></div>';
+  return;
+ }
+ $('papers').innerHTML=rows.join('')||'<p class="sub">'+(historyView?'Chưa có kết quả cho lựa chọn này.':'Không tìm thấy đề phù hợp.')+'</p>';
+}
+$('subjects').onclick=event=>{
+ const course=event.target.closest('[data-subject]');
+ if (!course) return;
+ subject=course.dataset.subject;
+ showLibrary();
+};
+$('chooseSubject').onclick=()=>{
+ subject='';
+ showLibrary();
+};
+$('search').oninput=list;
+$('historyTab').onclick=()=>{historyView=true;list();};
+$('libraryTab').onclick=()=>{historyView=false;list();};
+$('papers').onclick=event=>{
+ if (event.target.matches?.('[data-add]')) return $('import').click();
+ const button=event.target.closest('[data-open]');
+ if (button) openExam(button.dataset.open);
+};
+$('back').onclick=showLibrary;
+
+function html(value) { return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char])); }
+function remaining() { return state.ended ? state.remaining : Math.max(0,Math.ceil((state.deadline-Date.now())/1000)); }
+function clock() {
+ if (!state) return;
+ const left = remaining();
+ $('clock').textContent = [Math.floor(left/60),left%60].map(x=>String(x).padStart(2,'0')).join(':');
+ $('clock').parentElement.classList.toggle('urgent',left <= 60);
+ if (!state.ended && left === 0) end();
+}
+function end() {
+ state.remaining = remaining();
+ state.ended = true;
+ record();
+
+ if ($('viewer').open) $('viewer').close();
+ if ($('finishDialog').open) $('finishDialog').close();
+ save();
+ render();
+ $("summary").scrollIntoView();
+}
+
+function highlight(index) {
+ document.querySelector('.tile.current')?.classList.remove('current');
+ document.querySelector('.tile[aria-current]')?.removeAttribute('aria-current');
+ state.index = index;
+ const tile = $('grid').children[index];
+ tile.classList.add('current');
+ tile.setAttribute('aria-current','step');
+ const grid = $('grid');
+ const box = tile.getBoundingClientRect();
+ const bounds = grid.getBoundingClientRect();
+ if (box.top < bounds.top || box.bottom > bounds.bottom) {
+  grid.scrollTop += box.top - bounds.top - grid.clientHeight / 2;
+ }
+}
+let pendingScroll = false;
+window.addEventListener('scroll', () => {
+ if (!state || pendingScroll) return;
+ pendingScroll = true;
+ requestAnimationFrame(() => {
+  pendingScroll = false;
+  if (!state) return;
+  const forms = $('panel').querySelectorAll('form');
+  const index = Array.from(forms).findIndex(form => form.getBoundingClientRect().bottom > 120);
+  if (index >= 0 && index !== state.index) highlight(index);
+ });
+}, {passive:true});
+function go(index) {
+ highlight(index);
+ $('question-'+index).scrollIntoView();
+}
+function sent(index) { return Object.hasOwn(state.submitted,index); }
+function updateMap() {
+ const {exam,index,ended} = state;
+ const total = exam.questions.length;
+ const count = Object.keys(state.submitted).length;
+ $('title').textContent = exam.title;
+ $('details').textContent = (exam.code ? exam.subject+' · '+exam.code+' · '+(exam.source||'Đáp án tham khảo')+' · ' : '') + total + ' câu hỏi · ' + exam.minutes + ' phút · Về kho đề để tạm dừng';
+ $('count').textContent = count + ' / ' + total;
+ $('progress').max = total;
+ $('progress').value = count;
+ $('finish').textContent = ended ? 'Xem kết quả' : 'Kết thúc lượt ôn';
+ $('grid').innerHTML = exam.questions.map((_,i) =>
+  '<button class="tile'+(sent(i)?' sent':'')+(i===index?' current':'')+(state.flags[i]?' flag':'')+'" data-index="'+i+'" '+(i===index?'aria-current="step"':'')+' aria-label="Câu '+(i+1)+(sent(i)?', đã gửi':', chưa gửi')+(state.flags[i]?', đã đánh dấu':'')+'">'+(i+1)+'</button>').join('');
+
+}
+function render() {
+ updateMap();
+ const {exam,ended,submitted} = state;
+ const total = exam.questions.length;
+ const count = Object.keys(submitted).length;
+ let summary = '';
+ if (ended) {
+  const correct = score(state);
+  summary = '<div id="summary" class="card content"><span class="pill">'+(state.remaining === 0?'Hết giờ':'Đã kết thúc')+'</span><h2 class="prompt">Kết quả lượt ôn</h2><div class="summary"><div class="stat"><strong>'+correct+'</strong>Đúng</div><div class="stat"><strong>'+(count-correct)+'</strong>Sai</div><div class="stat"><strong>'+(total-count)+'</strong>Chưa gửi</div></div><button class="btn primary" data-action="restart">Làm lại đề</button></div>';
+ }
+ $('panel').innerHTML = summary + exam.questions.map((q,i) =>
+  '<form class="quiz-item" id="question-'+i+'" data-index="'+i+'">'+question(i)+'</form>'
+ ).join('') + '<button class="btn" data-action="finish">'+(ended?'Xem kết quả':'Kết thúc lượt ôn')+'</button>';
+}
+const pictures=JSON.parse($('pictures').textContent);
+function picture(id,alt) {
+ if (!id || !Object.hasOwn(pictures,id)) return '';
+ const [width,height,src]=pictures[id];
+ return '<button class="scan" type="button" data-action="zoom" aria-label="Phóng to '+alt+'"><img loading="lazy" width="'+width+'" height="'+height+'" src="'+src+'" alt="'+alt+'"></button>';
+}
+function question(index) {
+ const {exam,ended} = state;
+ const q = exam.questions[index];
+ const submitted = sent(index);
+ const reveal = ended || submitted;
+ const selected = submitted ? state.submitted[index] : ended ? undefined : state.draft[index];
+ const multiple=q.multi===true;
+ const chosen=multiple ? String(selected??'').split(',').filter(Boolean).map(Number) : [selected];
+ const answers=multiple ? String(q.answer).split(',').map(Number) : [q.answer];
+ const answerText=answers.map(i=>q.options[i]).join(', ');
+ const feedback = reveal ? '<div class="feedback" role="status"><strong>'+
+  (submitted ? (selected===q.answer?'Chính xác!':'Chưa chính xác.') : 'Câu này chưa được gửi.')+
+  '</strong> '+(exam.source==='Đáp án tham khảo'||(exam.code&&!exam.source)?'Đáp án tham khảo là ':'Đáp án là ')+html(answerText)+'.'+(q.explanation?'\n'+html(q.explanation):'')+'</div>'+picture(q.solution,'lời giải câu '+(index+1)) : '';
+ const scan=q.pic && !q.prompt;
+ return '<div class="meta"><span class="question-number" id="number-'+index+'">Câu hỏi #'+(index+1)+'</span>'+
+  '<button type="button" class="btn flag-btn" data-action="flag" aria-pressed="'+Boolean(state.flags[index])+'">'+(state.flags[index]?'★ Đã đánh dấu':'☆ Đánh dấu')+'</button></div>'+
+  (q.prompt?'<h2 class="prompt">'+html(q.prompt)+'</h2>':'')+
+  picture(q.pic,'hình đề câu '+(index+1))+
+  (q.adapted?'<p class="sub">'+html(q.adapted)+'</p>':'')+
+  '<p class="instruction">'+(multiple?'Chọn tất cả đáp án đúng.':'Chọn một đáp án.')+(scan?' Các phương án tính theo thứ tự trong ảnh.':'')+'</p>'+
+  '<div class="options'+(scan?' inline-options':'')+'" role="group" aria-labelledby="number-'+index+'">'+q.options.map((option,i) =>
+   '<label class="option'+(reveal && answers.includes(i)?' correct':submitted && chosen.includes(i)?' wrong':'')+'"><input type="'+(multiple?'checkbox':'radio')+'" name="answer" value="'+i+'" '+(chosen.includes(i)?'checked ':'')+(reveal?'disabled':'')+'><span>'+html(option)+'</span></label>').join('')+'</div>'+
+  '<div class="submission">'+feedback+
+  (reveal ? '<strong class="sub">'+(submitted?'Đã gửi ✓':'Chưa gửi')+'</strong>' :
+   '<button type="submit" class="btn primary" '+(selected===undefined?'disabled':'')+'>Gửi</button>')+'</div>';
+}
+function finish() {
+ if (state.ended) {$('summary').scrollIntoView();return;}
+ const missing = state.exam.questions.length - Object.keys(state.submitted).length;
+ $('finishMessage').textContent = missing ? 'Còn '+missing+' câu chưa gửi. Kết quả chỉ tính các đáp án đã gửi.' : 'Bạn đã gửi đủ tất cả câu trả lời.';
+ $('finishDialog').showModal();
+}
+function start(exam) {state=fresh(exam);window.scrollTo(0,0);save();render();clock();}
+$('grid').addEventListener('click',event=>{const item=event.target.closest('[data-index]');if(item)go(Number(item.dataset.index));});
+$('finish').onclick=finish;
+$('confirmFinish').onclick=event=>{event.preventDefault();end();};
+
+$('jump').onclick=()=>document.querySelector('.side').scrollIntoView();
+$('panel').addEventListener('change',event=>{
+ const form = event.target.form;
+ const index = Number(form.dataset.index);
+ if (event.target.name !== 'answer' || state.ended || sent(index)) return;
+ if (state.exam.questions[index].multi) {
+  const values=Array.from(form.querySelectorAll('input:checked'),input=>input.value);
+  if (values.length) state.draft[index]=values.join(',');
+  else delete state.draft[index];
+ } else state.draft[index]=Number(event.target.value);
+ form.querySelector('[type=submit]').disabled = !Object.hasOwn(state.draft,index);
+ save();
+});
+$('panel').addEventListener('submit',event=>{
+ event.preventDefault();
+ const form = event.target;
+ const index = Number(form.dataset.index);
+ if (state.ended || sent(index) || !Object.hasOwn(state.draft,index)) return;
+ if (remaining()===0) {end();return;}
+ state.submitted[index] = state.draft[index];
+ delete state.draft[index];
+ save();
+ form.innerHTML = question(index);
+ updateMap();
+});
+$('panel').addEventListener('click',event=>{
+ const button = event.target.closest('[data-action]');
+ if (!button) return;
+ switch(button.dataset.action) {
+  case 'zoom':
+   $('large').src=button.querySelector('img').src;
+   $('large').alt=button.querySelector('img').alt;
+   $('viewer').showModal();
+   break;
+  case 'restart': start(state.exam); break;
+  case 'finish': finish(); break;
+  case 'flag': {
+   const index = Number(button.form.dataset.index);
+   const marked = !state.flags[index];
+   state.flags[index] = marked;
+   button.setAttribute('aria-pressed',String(marked));
+   button.textContent = marked?'★ Đã đánh dấu':'☆ Đánh dấu';
+   save();
+   updateMap();
+   break;
+  }
+ }
+});
+$('import').onclick=()=>{
+ $('error').textContent='';
+ $('file').value='';
+ $('available').innerHTML=[...new Set([...subjects.keys(),...Object.values(catalog).map(exam=>exam.subject)])].map(name=>'<option value="'+html(name)+'"></option>').join('');
+ $('subjectName').value=subject;
+ $('source').value=example;
+ $('importDialog').showModal();
+};
+$('cancelImport').onclick=()=>$('importDialog').close();
+$('file').onchange=async event=>{
+ const file=event.target.files[0];
+ if (!file) return;
+ try {$('source').value=await file.text();$('error').textContent='';}
+ catch {$('error').textContent='Không đọc được tệp. Bạn có thể dán nội dung đề vào ô bên dưới.';}
+};
+$('importForm').onsubmit=event=>{
+ event.preventDefault();
+ try {
+
+  const exam=parseExam($('source').value);
+  const name=$('subjectName').value.trim();
+  if (valid(exam)) {
+   for (const q of exam.questions) {
+    delete q.pic;
+    delete q.multi;
+    delete q.solution;
+   }
+  }
+  if (!valid(exam) || !name || name==='Tất cả') throw Error();
+  const id='custom'+Date.now();
+  exam.subject=name;
+  library.custom[id]=exam;
+  catalog[id]=exam;
+  persist();
+  subject=name;
+  $('importDialog').close();
+  showLibrary();
+ } catch {
+  $('error').textContent='Kiểm tra tên môn, tên đề, thời gian từ 1 đến 600 phút và mỗi câu có 2–26 lựa chọn với một đáp án đúng. Trong JSON, answer tính từ 0.';
+ }
+};
+showLibrary();
+setInterval(clock,250);
+})();
+</script>
+</body>
+</html>
