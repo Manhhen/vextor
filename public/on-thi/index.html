@@ -18,7 +18,7 @@ h1{font-size:clamp(27px,4vw,40px);letter-spacing:-.04em;margin:6px 0}p{line-heig
 .card{border:1px solid var(--line);background:white;border-radius:18px;box-shadow:0 3px 12px #28204106}.side{padding:20px;position:sticky;top:94px}.side h2{font-size:17px;margin:0 0 12px}
 .progress-line{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px}.progress-line strong{color:var(--purple)}
 progress{width:100%;height:7px;display:block;appearance:none;border:0;background:#ede9f5;border-radius:9px;overflow:hidden}progress::-webkit-progress-bar{background:#ede9f5}progress::-webkit-progress-value{background:var(--purple)}progress::-moz-progress-bar{background:var(--purple)}
-.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:18px 0}.tile{aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:#faf9fc;color:#4f485f;font-weight:650;position:relative}.tile.sent{background:#e5f5ed;color:#146447;border-color:#bce5d0}.tile.current{outline:2px solid var(--purple);outline-offset:1px}.tile.flag::after{content:"";width:7px;height:7px;border-radius:50%;background:#c47711;position:absolute;right:3px;top:3px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:18px 0}.tile{aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:#faf9fc;color:#4f485f;font-weight:650;position:relative}.tile.incorrect,.tile.incorrect:hover,.dot.red{background:#ffe1e4;color:#a3162b;border-color:#f6a4ad}.tile.correct,.tile.correct:hover{background:#e5f5ed;color:#146447;border-color:#bce5d0}.tile.current{outline:2px solid var(--purple);outline-offset:1px}.tile.flag::after{content:"";width:7px;height:7px;border-radius:50%;background:#c47711;position:absolute;right:3px;top:3px}
 .legend{display:grid;gap:8px;color:var(--muted);font-size:12px;margin-bottom:18px}.legend span{display:flex;align-items:center;gap:8px}.dot{width:10px;height:10px;border-radius:3px;background:#f5f2fa;border:1px solid #d9d2e5}.dot.green{background:#c9ecda;border-color:#a0d5b8}.dot.amber{background:#c47711;border:0;border-radius:50%;scale:.72}
 .btn{border:1px solid var(--line);border-radius:9px;padding:10px 14px;color:#342b4b;background:white;font-weight:650;font-size:14px}.btn:hover:not(:disabled),.tile:hover{border-color:#927ce7;background:#f5f1ff}.primary{background:var(--purple);color:white;border-color:var(--purple)}.primary:hover:not(:disabled){background:#4930bd;color:white}.wide{width:100%}
 .question{overflow:hidden}.content{padding:26px 30px}.meta,.actions,.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.pill{background:var(--soft);color:#4d32bd;border-radius:7px;padding:6px 10px;font-weight:750;font-size:13px}.flag-btn[aria-pressed=true]{background:#fff4df;color:#86530b;border-color:#f3dcaf}
@@ -151,7 +151,7 @@ body.testing{background:white;min-height:100vh;color:#191923;--purple:#3458cf;--
 <h2 id="mapTitle">Bảng câu hỏi</h2><div class="progress-line"><span>Đã gửi</span><strong id="count"></strong></div>
 <progress id="progress" aria-label="Tiến độ gửi câu trả lời"></progress>
 <div class="grid" id="grid"></div>
-<div class="legend"><span><i class="dot green"></i>Đã gửi</span><span><i class="dot"></i>Chưa gửi</span><span><i class="dot amber"></i>Đánh dấu</span></div>
+<div class="legend"><span><i class="dot green"></i>Đúng</span><span><i class="dot red"></i>Sai</span><span><i class="dot"></i>Chưa gửi</span><span><i class="dot amber"></i>Đánh dấu</span></div>
 <button class="btn wide" id="finish">Kết thúc lượt ôn</button>
 </aside>
 <section id="panel" aria-label="Nội dung câu hỏi"></section>
@@ -4639,8 +4639,28 @@ function updateMap() {
  $('progress').max = total;
  $('progress').value = count;
  $('finish').textContent = ended ? 'Xem kết quả' : 'Kết thúc lượt ôn';
- $('grid').innerHTML = exam.questions.map((_,i) =>
-  '<button class="tile'+(sent(i)?' sent':'')+(i===index?' current':'')+(state.flags[i]?' flag':'')+'" data-index="'+i+'" '+(i===index?'aria-current="step"':'')+' aria-label="Câu '+(i+1)+(sent(i)?', đã gửi':', chưa gửi')+(state.flags[i]?', đã đánh dấu':'')+'">'+(i+1)+'</button>').join('');
+ const grid=$('grid');
+ const scrollPosition=grid.scrollTop;
+ grid.innerHTML = exam.questions.map((question,i) => {
+  const classes=['tile'];
+  const labels=['Câu '+(i+1)];
+  if (sent(i)) {
+   const correct=state.submitted[i]===question.answer;
+   classes.push(correct?'correct':'incorrect');
+   labels.push(correct?'đúng':'sai');
+  } else {
+   labels.push('chưa gửi');
+  }
+  if (i===index) classes.push('current');
+  if (state.flags[i]) {
+   classes.push('flag');
+   labels.push('đã đánh dấu');
+  }
+  const current=i===index?' aria-current="step"':'';
+  const label=labels.join(', ');
+  return '<button class="'+classes.join(' ')+'" data-index="'+i+'"'+current+' aria-label="'+label+'" title="'+label+'">'+(i+1)+'</button>';
+ }).join('');
+ grid.scrollTop=scrollPosition;
 
 }
 function render() {
