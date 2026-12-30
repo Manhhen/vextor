@@ -163,15 +163,65 @@ body.testing{background:white;min-height:100vh;color:#191923;--purple:#3458cf;--
 .solution-image summary:hover{text-decoration:underline}
 .solution-image summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .solution-image[open] .scan{margin:.4em 0}
+.tone7{color:#0c625f;background:#ddf5ee}
+#labBack{margin-left:auto}
+#lab{max-width:1430px;margin:auto;padding:24px 30px 55px;font-size:15px}
+body:has(#lab:not([hidden])) .top{max-width:1430px}
+body:has(#lab:not([hidden])) header{z-index:4}
+.cp-head{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:0 0 16px;flex-wrap:wrap}
+.cp-layout{display:grid;grid-template-columns:minmax(0,0.79fr) minmax(0,1.21fr);gap:20px;align-items:start}
+.cp-spec{padding:24px 26px;line-height:1.6}
+#lab h1{font-size:clamp(23px,2.1vw,30px);line-height:1.25;margin:18px 0 10px}
+#lab h3{font-size:16px;margin:0 0 4px}
+#lab p{margin:0 0 16px}
+#lab .cp-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cp-duo b,.cp-duo label,#cp-detail b{font-size:14px;font-weight:650}
+#lab pre,#lab textarea{display:block;font:14px/1.55 Consolas,monospace;white-space:pre;overflow:auto;max-height:190px;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#f8f8fb;color:#211d36;margin:6px 0 0;width:100%;min-height:49px}
+#lab textarea{resize:vertical}
+#lab textarea,#lab #cp-out{height:92px;max-height:330px}
+#lab #cp-out{color:#165f51;background:#f5faf9}
+#lab #cp-log{color:#93203a;white-space:pre-wrap;overflow-wrap:anywhere}
+#lab details{border-top:1px solid var(--line);margin:17px 0 0;padding-top:14px}
+#lab summary{color:#4930bd;font-weight:650;cursor:pointer}
+#lab details p,#lab details li{margin:8px 0 0}
+#lab details ol{padding-left:22px}
+.cp-link{padding:4px;border:0;background:transparent;font-size:14px;font-weight:650;color:var(--purple)}
+.cp-code{overflow:hidden}
+.cp-bar,.cp-control{display:flex;gap:10px;align-items:center;padding:12px 17px;flex-wrap:wrap}
+.cp-bar{background:#1c202c;color:#ccd3e3;font:13px "Segoe UI",sans-serif}
+.cp-bar b{font-size:14px;color:white}.cp-mark{color:#bca7ff;margin-right:6px}
+.cp-bar span:nth-child(2){border:1px solid #545869;border-radius:6px;padding:2px 7px}
+.cp-bar button{background:none;border:0;color:#e2ddff;padding:5px 0}
+.cp-bar button:hover,.cp-link:hover{text-decoration:underline}
+.cp-bar button:first-of-type{margin-left:auto}
+#cp-editor{background:#282c34}
+#lab .cm-editor{height:clamp(305px,42vh,580px);font-size:15px}
+#lab .cm-scroller{overflow:auto;font-family:Consolas,"Courier New",monospace;line-height:1.55}
+#lab .cm-content{padding:13px 0}#lab .cm-line{padding:0 10px}
+.cp-control{justify-content:flex-end}
+#cp-saved{font-size:13px;margin-right:auto}
+#cp-stop{color:#a3162b}
+.cp-console{padding:16px 18px;margin-top:14px}
+#cp-status{padding:11px 0 0;margin-top:12px;border-top:1px solid var(--line)}
+#cp-tests{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:13px 0}
+#cp-tests button{padding:7px 0;font-size:13px;border:0;border-radius:7px}
+#cp-tests button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:1px}
+#cp-detail p{font-size:14px;margin-bottom:8px}
+#cp-detail .cp-duo{margin-top:10px}
+#lab .good{color:#08664e;font-weight:700}#lab .bad{color:#ad1f36;font-weight:700}
+#cp-tests .good{background:#def6ec}#cp-tests .bad{background:#ffe2e7}
+@media(max-width:1100px){#lab{padding:19px 16px}.cp-spec{padding:18px}.cp-layout{gap:14px}#cp-tests{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:850px){.cp-layout{grid-template-columns:minmax(0,1fr)}.cp-work{min-width:0}.cp-bar,.cp-control{padding:10px 12px}.cp-console{padding:15px}#lab .cm-editor{height:345px}#lab{padding:15px 11px 44px}#lab .cp-duo{gap:8px}#lab .cp-control .btn{padding:9px 11px}#cp-saved{flex-basis:100%}.cp-bar{gap:7px}#lab pre,#lab textarea{font-size:13px;padding:9px}}
 </style>
 </head>
 <body>
 <header><div class="top">
 <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5.5c3-1.2 5.5-.7 8 1v13c-2.5-1.7-5-2.2-8-1V5.5Zm16 0c-3-1.2-5.5-.7-8 1v13c2.5-1.7 5-2.2 8-1V5.5Z"/></svg></span>
 <span class="brand">Ôn Tập</span>
-<button class="btn primary" id="import">＋ Thêm đề</button><button class="btn" id="back">← Kho đề</button><button class="btn" id="jump">Bảng câu</button><div class="clock"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5l3 1.5"/></svg><span id="clock" role="timer" aria-label="Thời gian còn lại">15:00</span></div>
+<button class="btn" id="labBack" hidden>← Danh sách bài</button><button class="btn primary" id="import">＋ Thêm đề</button><button class="btn" id="back">← Kho đề</button><button class="btn" id="jump">Bảng câu</button><div class="clock"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5l3 1.5"/></svg><span id="clock" role="timer" aria-label="Thời gian còn lại">15:00</span></div>
 </div></header>
 <div id="warning" role="alert" hidden>Trình duyệt không lưu được tiến độ. Hãy giữ trang này mở.</div>
+<main id="lab" hidden></main>
 <main id="home" class="wrap">
  <button class="btn" id="chooseSubject" hidden>← Chọn môn khác</button>
  <section class="welcome">
@@ -247,7 +297,8 @@ const subjects = new Map([
  ['Kỹ thuật lập trình' ,'IT3040'],
  ['Vật lý đại cương 2' ,'PH1120'],
  ['Kỹ năng mềm' ,'ED3220'],
- ['Quản trị học đại cương' ,'EM1010']
+ ['Quản trị học đại cương' ,'EM1010'],
+ ['Thuật toán ứng dụng','IT3170']
 ]);
 function subjectTone(name) {
  return Array.from(subjects.keys()).indexOf(name)+1;
@@ -15169,14 +15220,84 @@ function openExam(id) {
 function normalize(text) {
  return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d');
 }
+const cppSubject='Thuật toán ứng dụng';
+const cppList=[
+ ['sum','Tổng hai số nguyên','Kiểu dữ liệu','Cơ bản'],
+ ['segment','Đoạn con có tổng lớn nhất','Duyệt mảng','Cơ bản'],
+ ['prefix','Tổng trên đoạn','Tổng tiền tố','Cơ bản'],
+ ['pairs','Đếm cặp có tổng bằng K','Sắp xếp · Hai con trỏ','Trung bình'],
+ ['schedule','Xếp lịch phòng học','Tham lam','Trung bình'],
+ ['coins','Đổi tiền ít đồng nhất','Quy hoạch động','Trung bình'],
+ ['maze','Tìm đường trong mê cung','BFS','Trung bình'],
+ ['route','Đường đi rẻ nhất','Dijkstra','Nâng cao']
+];
+function cppRead(key,fallback){
+ try{return JSON.parse(localStorage.getItem('it3170.v1.'+key))??fallback}catch{return fallback}
+}
+function cppWrite(key,value){
+ try{localStorage.setItem('it3170.v1.'+key,JSON.stringify(value));return true}
+ catch{$('warning').hidden=false;return false}
+}
+function cppRows(rows,query){
+ const records=cppRead('attempts',[]);
+ if(historyView){
+  for(const item of records){
+   const info=cppList.find(p=>p[0]===item.id);
+   if(!info||!normalize(info.join(' ')).includes(query))continue;
+   rows.push('<div class="card result"><div><strong>'+html(info[1])+'</strong><p class="sub">C++17 · '+new Date(item.date).toLocaleString('vi-VN')+'</p></div><strong>'+html(item.score)+' / 100</strong><button class="btn" data-cpp="'+info[0]+'">Mở bài →</button></div>');
+  }
+  return;
+ }
+ cppList.forEach(([id,title,tag,level],i)=>{
+  if(!normalize([id,title,tag,level,'C++17',i+1].join(' ')).includes(query))return;
+  const best=cppRead('best.'+id,null),hasDraft=cppRead('draft.'+id,null)!==null;
+  const status=best!==null?'Cao nhất '+html(best)+'/100':hasDraft?'Đang làm':'Chưa làm';
+  rows.push('<article class="card paper"><div class="meta"><span class="pill tone7">Bài 0'+(i+1)+' · C++17</span><span class="sub">'+level+'</span></div><h2>'+title+'</h2><p class="sub">'+tag+' · 10 test</p><div class="actions"><span class="sub" '+(best===100?'style="color:#107249;font-weight:700"':'')+'>'+status+'</span><button class="btn primary" data-cpp="'+id+'">'+(best===100?'Xem lại':hasDraft||best!==null?'Tiếp tục':'Làm bài')+' →</button></div></article>');
+ });
+}
+let cppClose=null,cppBoot=0;
+async function cppOpen(id){
+ const ticket=++cppBoot;
+ const root=$('lab');
+ $('home').hidden=$('import').hidden=true;
+ root.hidden=$('labBack').hidden=false;
+ root.textContent='Đang mở trình soạn thảo C++17…';
+ window.scrollTo(0,0);
+ $('labBack').onclick=()=>{
+  ++cppBoot;cppClose?.();cppClose=null;
+  root.replaceChildren();root.hidden=$('labBack').hidden=true;
+  $('home').hidden=$('import').hidden=false;
+  list();window.scrollTo(0,0);
+ };
+ try{
+  const base=new URL(location.pathname.endsWith('/on-thi')?'/on-thi/cpp/':'cpp/',location.href).href;
+  if(!window.cppMount){
+   const js=document.createElement('script');
+   const local=$('cpp-bundle');
+   if(local){
+    js.textContent=new TextDecoder().decode(Uint8Array.from(atob(local.textContent),c=>c.charCodeAt(0)));
+    document.head.append(js);js.remove();
+   }else await new Promise((resolve,reject)=>{
+    js.src=base+'lab.js?v=1';js.onload=resolve;js.onerror=reject;document.head.append(js);
+   });
+  }
+  if(ticket===cppBoot)cppClose=window.cppMount({root,id,list:cppList,read:cppRead,write:cppWrite,base,html});
+ }catch(e){
+  if(ticket===cppBoot)root.textContent='Không mở được trình soạn thảo. Hãy tải lại trang rồi thử lại.';
+  console.error(e);
+ }
+}
+
 function list() {
+ const isCpp=subject===cppSubject;
+ $('libraryTab').textContent=isCpp?'Bài tập C++':'Kho đề';
  const query=normalize($('search').value.trim());
  $('chooseSubject').hidden=!subject;
  $('tabs').hidden=!subject;
  $('papers').hidden=!subject;
  $('subjects').hidden=Boolean(subject);
  $('heading').textContent=subject || 'Hôm nay bạn ôn môn gì?';
- const label=subject?'Tìm đề trong môn này':'Tìm tên môn hoặc mã học phần';
+ const label=isCpp?'Tìm tên bài hoặc chủ đề':subject?'Tìm đề trong môn này':'Tìm tên môn hoặc mã học phần';
  $('search').placeholder=label+'…';
  $('search').setAttribute('aria-label',label);
  if (!subject) {
@@ -15189,9 +15310,14 @@ function list() {
   const cards=[];
   for (const [name,ids] of courses) {
    const code=subjects.get(name);
-   if (!normalize([name,code,{IT3100:'OOP',IT3040:'KTLT',IT3160:'AI NMAI',ED3220:'KNM',EM1010:'QTH QTHDC',PH1120:'VLDC2 VLĐC2'}[code]].join(' ')).includes(query)) continue;
+   if (!normalize([name,code,{IT3170:'C++ TTUD TTƯD',IT3100:'OOP',IT3040:'KTLT',IT3160:'AI NMAI',ED3220:'KNM',EM1010:'QTH QTHDC',PH1120:'VLDC2 VLĐC2'}[code]].join(' ')).includes(query)) continue;
    const pending=ids.filter(id=>library.sessions[id] && !library.sessions[id].ended).length;
    const tone=subjectTone(name);
+   if (name===cppSubject) {
+    const solved=cppList.filter(([id])=>cppRead('best.'+id,null)===100).length;
+    cards.push('<button class="card course" data-subject="'+html(name)+'"><span class="pill tone7">IT3170</span><strong>'+html(name)+'</strong><span class="meta"><span class="sub">'+cppList.length+' bài C++'+(solved?' · '+solved+' đã giải':'')+(ids.length?' · '+ids.length+' đề':'')+'</span><span>Chọn bài →</span></span></button>');
+    continue;
+   }
    cards.push('<button class="card course" data-subject="'+html(name)+'">'+
     '<span class="pill tone'+tone+'">'+html(code||'Ôn tập')+'</span>'+
     '<strong>'+html(name)+'</strong><span class="meta"><span class="sub">'+ids.length+' đề'+
@@ -15204,6 +15330,7 @@ function list() {
  $('historyTab').setAttribute('aria-pressed',historyView);
  const matches=exam=>exam.subject===subject && normalize(exam.title).includes(query);
  const rows=[];
+ if(isCpp)cppRows(rows,query);
  if (historyView) {
   for (const result of library.history) {
    const exam=catalog[result.id];
@@ -15243,6 +15370,8 @@ $('search').oninput=list;
 $('historyTab').onclick=()=>{historyView=true;list();};
 $('libraryTab').onclick=()=>{historyView=false;list();};
 $('papers').onclick=event=>{
+ const cppButton=event.target.closest('[data-cpp]');
+ if (cppButton?.dataset.cpp) return cppOpen(cppButton.dataset.cpp);
  if (event.target.matches?.('[data-add]')) return $('import').click();
  const button=event.target.closest('[data-open]');
  if (button) openExam(button.dataset.open);
@@ -15508,6 +15637,7 @@ $('importForm').onsubmit=event=>{
   $('error').textContent='Kiểm tra tên môn, tên đề, thời gian từ 1 đến 600 phút và mỗi câu có 2–26 lựa chọn với một đáp án đúng. Trong JSON, answer tính từ 0.';
  }
 };
+if (typeof location!=='undefined' && /[?&]mon=IT3170(?:&|$)/i.test(location.search)) subject=cppSubject;
 showLibrary();
 setInterval(clock,250);
 })();
