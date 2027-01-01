@@ -12,7 +12,7 @@ export function page(data,error=""){
   return '<article><h2>'+title+'</h2>'+ (list.length?list.map(([v,n])=>'<div class="row"><span>'+esc(v)+'</span><b>'+num(n)+'</b></div>').join(""):'<p>Chưa có hoạt động trong kỳ này.</p>')+'</article>';
  }
  const max=Math.max(1,...series.map(x=>x[1]));
- return head+`<header><b>Vextor / Quản trị</b><form method="post" action="/quan-tri/logout"><button>Đăng xuất</button></form></header>
+ return head+`<header><b>Vextor / Quản trị</b><form method="post" action="/quan-tri/logout"><input type="hidden" name="end" value="1"><button>Đăng xuất</button></form></header>
  <h1>Lưu lượng truy cập</h1><div class="row"><small>Cập nhật lúc ${at} · Giờ Việt Nam</small><a href="?days=${span}">Làm mới</a></div>
  <div class="grid">${["Đang online","Phiên hôm nay","Phiên 7 ngày","Phiên 30 ngày"].map((s,i)=>'<article><small>'+s+'</small><strong class="'+(!i?'live':'')+'">'+num([online,...visits][i])+'</strong></article>').join("")}</div>
  <nav>${[1,7,30,90].map(d=>'<a class="'+(span===d?'active':'')+'" href="?days='+d+'">'+(d===1?'Hôm nay':d+' ngày')+'</a>').join("")}</nav>

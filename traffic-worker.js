@@ -6,7 +6,7 @@ import { papers, courses, verifier } from "./traffic-config.js";
 const path="/quan-tri", name="__Host-vxowner", day=86400000;
 const date=t=>new Date(t+7*3600000).toISOString().slice(0,10);
 const hash=async x=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(x))),b=>b.toString(16).padStart(2,"0")).join("");
-const headers={"Cache-Control":"private, no-store","Referrer-Policy":"no-referrer","X-Frame-Options":"DENY","X-Content-Type-Options":"nosniff","X-Robots-Tag":"noindex, nofollow","Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"};
+const headers={"Cache-Control":"private, no-store","Referrer-Policy":"same-origin","X-Frame-Options":"DENY","X-Content-Type-Options":"nosniff","X-Robots-Tag":"noindex, nofollow","Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"};
 function response(txt,status=200,extra={}){return new Response(txt,{status,headers:{...headers,"Content-Type":"text/html;charset=utf-8",...extra}})}
 function redirect(key){return response(null,303,{Location:path,"Set-Cookie":name+"="+key+"; Secure; HttpOnly; SameSite=Strict; Path=/; Max-Age="+(key?28800:0)})}
 export class VextorTraffic extends DurableObject {
