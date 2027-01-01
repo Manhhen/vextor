@@ -13,7 +13,31 @@ export function page(data,error=""){
  }
  const max=Math.max(1,...series.map(x=>x[1]));
  return head+`<header><b>Vextor / Quản trị</b><form method="post" action="/quan-tri/logout"><input type="hidden" name="end" value="1"><button>Đăng xuất</button></form></header>
- <h1>Lưu lượng truy cập</h1><div class="row"><small>Cập nhật lúc ${at} · Giờ Việt Nam</small><a href="?days=${span}">Làm mới</a></div>
+ <h1>Lưu lượng truy cập</h1><div class="row"><small id="stamp">Cập nhật lúc ${at} · Giờ Việt Nam</small><a href="?days=${span}">Làm mới</a></div>
+ <small id="state">Online, phiên và lượt tải trang tự cập nhật mỗi 5 giây</small>
+ <script nonce="${data.nonce}">
+ addEventListener('DOMContentLoaded',()=>{
+  const state=document.getElementById('state'),label=state.textContent;
+  const fields=document.querySelectorAll('.grid article strong');
+  let busy=false;
+  async function refresh(){
+   if(document.hidden||busy)return;
+   busy=true;
+   try{
+    const r=await fetch('/quan-tri?live=1&days=${span}',{cache:'no-store',signal:AbortSignal.timeout(8000)});
+    if(r.status===401){location.replace('/quan-tri');return}
+    if(!r.ok)throw Error();
+    const m=await r.json();
+    [m.online,...m.visits,m.views].forEach((n,i)=>fields[i].textContent=n.toLocaleString('vi-VN'));
+    document.getElementById('stamp').textContent='Cập nhật lúc '+m.at+' · Giờ Việt Nam';
+    state.textContent=label;
+   }catch{state.textContent='Chưa cập nhật được số liệu. Đang tự thử lại…'}
+   finally{busy=false}
+  }
+  setInterval(refresh,5000);
+  document.addEventListener('visibilitychange',refresh);
+ });
+ </script>
  <div class="grid">${["Đang online","Phiên hôm nay","Phiên 7 ngày","Phiên 30 ngày"].map((s,i)=>'<article><small>'+s+'</small><strong class="'+(!i?'live':'')+'">'+num([online,...visits][i])+'</strong></article>').join("")}</div>
  <nav>${[1,7,30,90].map(d=>'<a class="'+(span===d?'active':'')+'" href="?days='+d+'">'+(d===1?'Hôm nay':d+' ngày')+'</a>').join("")}</nav>
  <article><h2>Trình duyệt hoạt động theo ngày</h2><div class="chart">${series.map(([d,n])=>'<div class="col" title="'+d+'">'+num(n)+'<div class="bar" style="height:'+Math.max(1,Math.round(120*n/max))+'px"></div>'+d.slice(8)+'/'+d.slice(5,7)+'</div>').join("")}</div></article>

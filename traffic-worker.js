@@ -62,13 +62,19 @@ export class VextorTraffic extends DurableObject {
    return redirect(session);
   }
   if(req.method!=="GET"||u.pathname!==path)return response(null,404);
-  if(!valid)return response(page(null));
+  const live=u.searchParams.has("live");
+  if(!valid)return live?response(null,401):response(page(null));
   const span=[1,7,30,90].includes(+u.searchParams.get("days"))?+u.searchParams.get("days"):7;
   const since=n=>date(now-(n-1)*day);
   const visits=n=>q("SELECT coalesce(sum(n),0) AS n FROM counts WHERE d>=? AND k='visits'",since(n))[0].n;
   const count=Object.fromEntries(q("SELECT k,sum(n) AS n FROM counts WHERE d>=? GROUP BY k",since(span)).map(r=>[r.k,r.n]));
   const daily=Object.fromEntries(q("SELECT d,count(*) AS n FROM people WHERE d>=? GROUP BY d",since(span)).map(r=>[r.d,r.n]));
-  return response(page({span,count,visits:[visits(1),visits(7),visits(30)],online:q("SELECT count(DISTINCT id) AS n FROM people WHERE t>=?",now-120000)[0].n,series:Array.from({length:span},(_,i)=>[since(span-i),daily[since(span-i)]||0]),at:new Date(now+25200000).toISOString().slice(0,16).replace("T"," ")}));
+  const metrics={visits:[visits(1),visits(7),visits(30)],online:q("SELECT count(DISTINCT id) AS n FROM people WHERE t>=?",now-120000)[0].n,at:new Date(now+25200000).toISOString().slice(0,19).replace("T"," ")};
+  if(live)return response(JSON.stringify({...metrics,views:count.visit||0}),200,{"Content-Type":"application/json"});
+  const nonce=crypto.randomUUID();
+  return response(page({span,count,nonce,...metrics,series:Array.from({length:span},(_,i)=>[since(span-i),daily[since(span-i)]||0])}),200,{
+   "Content-Security-Policy":headers["Content-Security-Policy"]+"; connect-src 'self'; script-src 'nonce-"+nonce+"'"
+  });
  }
 }
 export default {async fetch(req,env,ctx){
