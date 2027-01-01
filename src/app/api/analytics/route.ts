@@ -12,6 +12,7 @@ import { checkRateLimit, getClientIp, verifyDashboardToken } from "@/lib/securit
 const VALID_EVENTS = new Set<AnalyticsEventName>(["open", "start", "complete"]);
 
 export async function GET() {
+  if (!verifyDashboardToken((await cookies()).get("vt_dash_key")?.value, process.env.DASHBOARD_KEY?.trim() || "") || !process.env.DASHBOARD_KEY?.trim()) return NextResponse.json({}, {status:403});
   const summary = await getAnalyticsSummary();
   return NextResponse.json(summary, {
     headers: { "Cache-Control": "no-store" },
@@ -57,7 +58,8 @@ export async function POST(request: Request) {
 
 export async function DELETE() {
   const requiredKey = process.env.DASHBOARD_KEY?.trim();
-  if (requiredKey) {
+  if (!requiredKey) return NextResponse.json({}, { status: 403 });
+  {
     const cookieStore = await cookies();
     const token = cookieStore.get("vt_dash_key")?.value;
     if (!verifyDashboardToken(token, requiredKey)) {

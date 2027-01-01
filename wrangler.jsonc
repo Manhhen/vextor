@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "main": ".open-next/worker.js",
+  "main": "traffic-worker.js",
   "name": "vextor",
   "compatibility_date": "2026-06-01",
   "compatibility_flags": [
@@ -22,5 +22,21 @@
   },
   "observability": {
     "enabled": true
-  }
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "VX_TRAFFIC",
+        "class_name": "VextorTraffic"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "vx-traffic-1",
+      "new_sqlite_classes": [
+        "VextorTraffic"
+      ]
+    }
+  ]
 }

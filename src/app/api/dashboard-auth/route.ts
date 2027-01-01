@@ -14,7 +14,7 @@ export async function GET() {
   const requiredKey = process.env.DASHBOARD_KEY?.trim();
   if (!requiredKey) {
     return NextResponse.json(
-      { protected: false, authorized: true },
+      { protected: true, authorized: false },
       { headers: { "Cache-Control": "no-store" } }
     );
   }
@@ -33,7 +33,7 @@ export async function GET() {
 export async function POST(request: Request) {
   const requiredKey = process.env.DASHBOARD_KEY?.trim();
   if (!requiredKey) {
-    return NextResponse.json({ ok: true, authorized: true });
+    return NextResponse.json({}, { status: 403 });
   }
 
   const ip = getClientIp(request);

@@ -58,6 +58,7 @@ export default function RootLayout({
         <SiteHeader />
         <main id="noi-dung" tabIndex={-1} className="flex-1 scroll-mt-20 focus:outline-none">{children}</main>
         <SiteFooter />
+        <script src="/vx-count.js" defer />
       </body>
     </html>
   );

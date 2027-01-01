@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpDown, ArrowUpRight, ChevronDown, Clock, LayoutGrid } from "lucide-react";
-import type { AnalyticsSummary, ToolStats } from "@/lib/analytics-types";
+import type { ToolStats } from "@/lib/analytics-types";
 import {
   CATEGORY_MAP,
   TOOL_CATEGORIES,
@@ -70,7 +70,7 @@ export function HomeCatalog({ tools }: { tools: ToolMeta[] }) {
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<ToolCategoryId | "all">("all");
   const [sortMode, setSortMode] = useState<"popular" | "name">("popular");
-  const [statsBySlug, setStatsBySlug] = useState<Record<string, ToolStats>>({});
+  const [statsBySlug] = useState<Record<string, ToolStats>>({});
   const recentSlugs = useSyncExternalStore(
     subscribeStorage,
     getRecentSnapshot,
@@ -79,18 +79,6 @@ export function HomeCatalog({ tools }: { tools: ToolMeta[] }) {
   const searchRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    let cancelled = false;
-    fetch("/api/analytics", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: AnalyticsSummary | null) => {
-        if (!cancelled && data && Array.isArray(data.tools)) {
-          setStatsBySlug(Object.fromEntries(data.tools.map((item) => [item.slug, item])));
-        }
-      })
-      .catch(() => {
-        // Ignore non-critical popularity fetch failures
-      });
-
     const onKeyDown = (e: KeyboardEvent) => {
       if (
         e.key === "/" &&
@@ -103,7 +91,6 @@ export function HomeCatalog({ tools }: { tools: ToolMeta[] }) {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      cancelled = true;
       window.removeEventListener("keydown", onKeyDown);
     };
   }, []);
